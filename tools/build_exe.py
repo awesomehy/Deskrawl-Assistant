@@ -14,7 +14,7 @@ import sys
 from zipfile import ZipFile, ZIP_DEFLATED
 
 ROOT = Path(__file__).resolve().parents[1]
-NAME = 'Deskrawl装备助手-v2.0.0'
+NAME = 'Deskrawl装备助手-v2.0.1'
 
 
 def license_text(package):
@@ -67,7 +67,7 @@ def main():
         else:
             license_note += 'License: '+str(info.metadata.get('License',''))+'\n'
     (output / '第三方许可.txt').write_text(license_note, encoding='utf-8-sig')
-    report = {'name': NAME, 'version': '2.0.0', 'platform': 'Windows x64', 'presentation':'native WebView2 window',
+    report = {'name': NAME, 'version': '2.0.1', 'platform': 'Windows x64', 'presentation':'native WebView2 window',
         'python': sys.version.split()[0], 'pyinstaller': version('pyinstaller'),
         'exe_bytes': exe.stat().st_size, 'exe_sha256': hashlib.sha256(exe.read_bytes()).hexdigest(),
         'adaptation_source': 'signed_server_package_in_memory',

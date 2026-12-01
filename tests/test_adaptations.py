@@ -8,7 +8,7 @@ from pathlib import Path
 import tempfile
 from types import SimpleNamespace
 import unittest
-from unittest.mock import Mock, patch
+from unittest.mock import ANY, Mock, patch
 import zipfile
 
 from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
@@ -54,6 +54,34 @@ def rewrite(raw, name, value, *, extra=None):
         if extra:
             target.writestr(*extra)
     return output.getvalue()
+
+
+def downloaded_fixture(client, root, *, identity='test-v1', **changes):
+    """A synthetic server using the production download and verification path."""
+    root = Path(root)
+    for name in GAME_FILES:
+        path = root / name
+        if not path.exists():
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_bytes(name.encode())
+    raw, package, keys, key = fixture(identity=identity, **changes)
+    if not hasattr(client, '_fixture_archives'):
+        client._fixture_archives, client._fixture_rows = {}, {}
+        client._fixture_key = key
+        client.keys = keys
+    else:
+        raw = create_archive(package.manifest, package.files, client._fixture_key, 'test')
+        package = verify_archive(raw, client.keys)
+    client._fixture_archives[identity] = raw
+    client._fixture_rows[identity] = {'manifest': package.manifest, 'sha256': package.sha256,
+        'size': len(raw), 'recommended': True}
+    def transport(url, limit):
+        if url.endswith(('/catalogue', '/catalogue-v2')):
+            return canonical({'schema': 1, 'items': list(client._fixture_rows.values())})
+        return client._fixture_archives[url.rsplit('/', 1)[-1]]
+    client.transport = transport
+    client.game_root = root
+    return client.verify_game(client.download(identity))
 
 
 class ArchiveTests(unittest.TestCase):
@@ -130,14 +158,17 @@ class VolatileClientTests(unittest.TestCase):
         self.rows = [{'manifest': self.package.manifest, 'sha256': self.package.sha256, 'size': len(self.raw), 'recommended': True}]
         def transport(url, limit):
             self.calls.append(url)
-            return canonical({'schema': 1, 'items': self.rows}) if url.endswith('/catalogue') else self.raw
+            return canonical({'schema': 1, 'items': self.rows}) if url.endswith(('/catalogue', '/catalogue-v2')) else self.raw
         self.manager = AdaptationClient(self.root / 'user/selection.json', trusted_keys=self.keys, transport=transport)
         self.manager.game_root = self.root / 'game'
         self.addCleanup(select_package, None)
 
+    def loaded(self):
+        self.package = self.manager.verify_game(self.manager.download('test-v1'))
+        return self.package
+
     def test_download_no_disk_cache_and_next_start_fetches_again(self):
-        selected = self.manager.download('test-v1')
-        self.manager.verify_game(selected)
+        selected = self.manager.verify_game(self.manager.download('test-v1'))
         self.assertTrue(self.manager.state()['items'][0]['compatible'])
         self.manager.commit(selected)
         self.assertEqual(json.loads(self.manager.preference.read_text()), {'id': 'test-v1'})
@@ -151,7 +182,7 @@ class VolatileClientTests(unittest.TestCase):
         self.assertEqual(len(self.calls), 4)
 
     def test_changed_game_and_disabled_or_tampered_download_keep_active(self):
-        self.manager.commit(self.package)
+        self.manager.commit(self.loaded())
         previous_pref = self.manager.preference.read_bytes()
         (self.root / 'game/GameAssembly.dll').write_bytes(b'updated')
         with self.assertRaises(PackageError): self.manager.verify_game(self.package)
@@ -161,6 +192,7 @@ class VolatileClientTests(unittest.TestCase):
         self.assertEqual(self.manager.preference.read_bytes(), previous_pref)
 
     def test_network_error_and_failed_preference_write_do_not_commit(self):
+        self.loaded()
         self.manager.transport = Mock(side_effect=OSError('offline'))
         with self.assertRaises(OSError): self.manager.download('test-v1')
         with patch('deskrawl_assistant.adaptation_client.os.replace', side_effect=OSError('denied')):
@@ -170,23 +202,31 @@ class VolatileClientTests(unittest.TestCase):
         # Even the interrupted atomic preference file contains only the ID.
         self.assertEqual(json.loads(self.manager.preference.with_suffix('.tmp').read_text()), {'id': 'test-v1'})
 
-    def test_read_uses_memory_and_custom_files_still_use_disk(self):
-        self.manager.commit(self.package, remember=False)
+    def test_read_uses_memory_and_rejects_custom_disk_sources(self):
+        self.manager.commit(self.loaded(), remember=False)
         self.assertEqual(read_game_json(RESOURCE_ROOT / 'data/carriage-types.json'), {})
         path = self.root / 'custom.json'; path.write_text('{"custom":true}')
-        self.assertEqual(read_game_json(path), {'custom': True})
+        with self.assertRaises(PackageError):
+            read_game_json(path)
         self.manager.commit(None, remember=False)
-        self.assertIsInstance(read_game_json(RESOURCE_ROOT / 'data/carriage-types.json'), list)
+        with self.assertRaisesRegex(PackageError, '尚未获取'):
+            read_game_json(RESOURCE_ROOT / 'data/carriage-types.json')
         self.assertIs(self.manager.previous, self.package)
+        state = self.manager.state()
+        self.assertEqual(state['notice']['status'], 'unavailable')
+        self.assertIsNone(state['active']['game_version'])
+        self.assertFalse(state['builtin_available'])
+        self.assertIn('已停用', state['message'])
 
     def test_business_data_and_material_labels_stay_bundled(self):
         from deskrawl_assistant.loot_plan_reader import _labels
         before = _labels()['collectibles']
-        self.manager.commit(self.package, remember=False)
+        self.manager.commit(self.loaded(), remember=False)
         self.assertEqual(_labels()['collectibles'], before)
         for name in ('game-catalog.json', 'item-ui.json', 'equipment-ui.json', 'affix-groups-static.json',
                      'synthesis-catalog.json', 'steam-market-catalog.json', 'recommendation-catalog.json'):
-            self.assertEqual(read_game_json(RESOURCE_ROOT / 'data' / name), json.loads((RESOURCE_ROOT / 'data' / name).read_bytes()))
+            with self.assertRaises(PackageError):
+                read_game_json(RESOURCE_ROOT / 'data' / name)
 
     def test_loot_business_labels_do_not_require_a_local_interface_file(self):
         from deskrawl_assistant.loot_plan_reader import _labels
@@ -223,7 +263,6 @@ class VolatileClientTests(unittest.TestCase):
         self.assertEqual(self.manager.startup_package().manifest['id'], 'test-v1')
 
     def test_first_start_selects_matching_server_package_without_writing_content(self):
-        self.manager.builtin_version = None
         package = self.manager.startup_package()
         self.manager.commit(package, remember=False)
         self.assertIs(active_package(), package)
@@ -239,24 +278,43 @@ class VolatileClientTests(unittest.TestCase):
         self.assertEqual(self.manager.startup_package().manifest['id'], 'test-v1')
 
     def test_no_match_or_unsupported_client_never_uses_unsigned_fallback(self):
-        self.manager.builtin_version = None
         for rows in ([], [dict(self.rows[0], manifest=dict(self.package.manifest, helper_min='9.0.0'))]):
             self.rows[:] = rows
             with self.assertRaises(PackageError): self.manager.startup_package()
             self.assertIsNone(active_package())
         self.assertFalse(self.manager.preference.parent.exists())
 
-    def test_server_only_build_reports_missing_adapter_and_blocks_process_open(self):
+    def test_source_and_frozen_clients_block_process_open_without_server_package(self):
+        import sys
         from deskrawl_assistant.runtime_client import RuntimeClient
-        missing = self.root / 'empty-resources'
-        with patch('deskrawl_assistant.adaptation_client.RESOURCE_ROOT', missing):
-            self.assertIsNone(AdaptationClient.bundled_version())
-        with patch('deskrawl_assistant.game_data.RESOURCE_ROOT', missing), \
-             patch('deskrawl_assistant.paths.RESOURCE_ROOT', missing), \
-             patch('deskrawl_assistant.native_memory.ProcessMemory') as memory:
-            with self.assertRaisesRegex(PackageError, '尚未获取'):
-                RuntimeClient().connect()
-            memory.assert_not_called()
+        resources = self.root / 'resources'
+        (resources / 'data').mkdir(parents=True)
+        (resources / 'data/runtime-type-hints.json').write_text('{"local":"not allowed"}')
+        for frozen in (False, True):
+            with self.subTest(frozen=frozen), patch.object(sys, 'frozen', frozen, create=True), \
+                 patch('deskrawl_assistant.game_data.RESOURCE_ROOT', resources), \
+                 patch('deskrawl_assistant.paths.RESOURCE_ROOT', resources), \
+                 patch('deskrawl_assistant.native_memory.game_pids') as processes, \
+                 patch('deskrawl_assistant.native_memory.ProcessMemory') as memory:
+                with self.assertRaisesRegex(PackageError, '尚未获取'):
+                    RuntimeClient().connect()
+                processes.assert_not_called()
+                memory.assert_not_called()
+
+    def test_initial_state_never_reads_local_interface_data_or_claims_available(self):
+        original = Path.read_text
+        def without_local_interface(path, *args, **kwargs):
+            if path.name in DATA_FILES:
+                raise AssertionError('Local maintenance interfaces must not be loaded')
+            return original(path, *args, **kwargs)
+        with patch.object(Path, 'read_text', without_local_interface):
+            client = AdaptationClient(self.root / 'fresh/selection.json', trusted_keys=self.keys,
+                                      transport=self.manager.transport)
+        state = client.state()
+        self.assertFalse(state['builtin_available'])
+        self.assertEqual(state['active'], {'id': None, 'game_version': None})
+        self.assertEqual(state['notice']['status'], 'unavailable')
+        self.assertNotIn('内置', state['message'])
 
     def test_packaging_excludes_all_real_interface_resources(self):
         import ast
@@ -266,20 +324,27 @@ class VolatileClientTests(unittest.TestCase):
         self.assertFalse(DATA_FILES.intersection(ast.literal_eval(assets)))
         self.assertIn('adaptation-trust.json', ast.literal_eval(assets))
 
-    def test_frozen_client_rejects_even_planted_local_interface_files(self):
+    def test_source_and_frozen_clients_reject_planted_local_interface_files(self):
         import sys
-        path = RESOURCE_ROOT / 'data/runtime-type-hints.json'
-        self.assertTrue(path.is_file())
-        with patch.object(sys, 'frozen', True, create=True):
-            self.assertIsNone(AdaptationClient.bundled_version())
-            with self.assertRaisesRegex(PackageError, '尚未获取'):
-                read_game_json(path)
-            self.manager.commit(self.package, remember=False)
-            self.assertEqual(read_game_json(path), json.loads(self.package.files[path.name]))
+        resources = self.root / 'planted-resources'
+        (resources / 'data').mkdir(parents=True)
+        for name in DATA_FILES:
+            (resources / 'data' / name).write_text('{"local":"not allowed"}')
+        for frozen in (False, True):
+            with self.subTest(frozen=frozen), patch.object(sys, 'frozen', frozen, create=True), \
+                 patch('deskrawl_assistant.game_data.RESOURCE_ROOT', resources):
+                self.manager.clear()
+                for name in DATA_FILES:
+                    with self.assertRaisesRegex(PackageError, '尚未获取'):
+                        read_game_json(resources / 'data' / name)
+                self.manager.commit(self.loaded(), remember=False)
+                for name in DATA_FILES:
+                    self.assertEqual(read_game_json(resources / 'data' / name), json.loads(self.package.files[name]))
 
     def test_new_revision_notifies_without_switching_or_downloading(self):
         self.manager.check()
-        self.manager.commit(self.package, remember=False)
+        self.manager.commit(self.loaded(), remember=False)
+        self.calls.clear()
         self.assertEqual(self.manager.state()['notice']['status'], 'ready')
         row = deepcopy(self.rows[0])
         row['manifest'].update(id='test-v2', revision=2)
@@ -289,11 +354,11 @@ class VolatileClientTests(unittest.TestCase):
         self.assertEqual(state['notice']['status'], 'update')
         self.assertEqual(state['update']['id'], 'test-v2')
         self.assertIs(self.manager.active, self.package)
-        self.assertTrue(all(url.endswith('/catalogue') for url in self.calls))
+        self.assertTrue(all(url.endswith(('/catalogue', '/catalogue-v2')) for url in self.calls))
 
     def test_old_or_unsupported_packages_do_not_prompt_as_new(self):
         self.manager.check()
-        self.manager.commit(self.package, remember=False)
+        self.manager.commit(self.loaded(), remember=False)
         old = deepcopy(self.rows[0])
         old['manifest'].update(id='test-old', game_build='0')
         unsupported = deepcopy(self.rows[0])
@@ -304,14 +369,14 @@ class VolatileClientTests(unittest.TestCase):
         self.assertEqual(self.manager.state()['notice']['status'], 'ready')
 
     def test_unlisted_active_package_remains_usable_with_warning(self):
-        self.manager.commit(self.package, remember=False)
+        self.manager.commit(self.loaded(), remember=False)
         self.rows.clear()
         self.manager.check()
         self.assertEqual(self.manager.state()['notice']['status'], 'warning')
         self.assertIs(active_package(), self.package)
 
     def test_changed_game_files_warn_before_next_connection(self):
-        self.manager.commit(self.package, remember=False)
+        self.manager.commit(self.loaded(), remember=False)
         (self.root / 'game/GameAssembly.dll').write_bytes(b'new game')
         self.manager.check()
         self.assertEqual(self.manager.state()['notice']['status'], 'unavailable')
@@ -326,13 +391,29 @@ class ServiceTests(unittest.TestCase):
         self.client = FakeClient([])
         self.service = AssistantService(self.client, Path(self.tmp.name) / 'rules.json', steam_client_profile=Mock())
         self.addCleanup(self.service.close)
-        self.raw, self.package, self.keys, _ = fixture()
+        self.game_root = Path(self.tmp.name) / 'game'
+        self.package = downloaded_fixture(self.service.adaptations, self.game_root)
+
+    def test_untrusted_or_unverified_selection_does_not_close_or_publish_data(self):
+        self.service.adaptations.commit(self.package, remember=False)
+        _, external, _, _ = fixture(identity='not-downloaded')
+        unverified = self.service.adaptations.download(self.package.manifest['id'])
+        for package in (external, unverified):
+            with self.subTest(identity=package.manifest['id']), \
+                 patch.object(self.client, 'close') as close, \
+                 patch('deskrawl_assistant.adaptation_service.select_package') as select:
+                with self.service.guard, self.assertRaises(PackageError):
+                    self.service._apply_adaptation(package)
+                close.assert_not_called()
+                select.assert_not_called()
+                self.assertIs(active_package(), self.package)
+                self.assertIs(self.service.adaptations.active, self.package)
 
     def test_running_and_pending_operations_block_switch(self):
         for field, value in (('busy', True), ('monitoring', True), ('managed_synthesis_wait', {}), ('managed_auction_wait', {})):
             old = getattr(self.service, field); setattr(self.service, field, value)
             try:
-                with self.assertRaises(ValueError): self.service.adaptation_start('builtin')
+                with self.assertRaises(ValueError): self.service.adaptation_start('switch', self.package.manifest['id'])
             finally: setattr(self.service, field, old)
         self.assertTrue(self.client.connected)
 
@@ -351,9 +432,9 @@ class ServiceTests(unittest.TestCase):
         self.assertIs(self.service.catalog, old_catalog)
         self.assertIs(self.service.adaptations.active, self.package)
         self.assertIs(active_package(), self.package)
-        with self.service.guard: self.service._adaptation_connect_failed()
+        self.service._adaptation_connect_failed()
         self.assertIsNone(self.service.adaptations.active)
-        self.assertIn('回退', self.service.adaptation_error)
+        self.assertIn('已停用', self.service.adaptation_error)
 
     def test_external_pack_mismatch_stops_before_metadata_or_native_reads(self):
         from deskrawl_assistant.game_compatibility import resolve, CompatibilityError
@@ -363,18 +444,17 @@ class ServiceTests(unittest.TestCase):
             inspector.assert_not_called()
 
     def test_server_only_failure_unloads_invalid_package_without_game_writes(self):
-        self.service.adaptations.builtin_version = None
         self.service.adaptations.commit(self.package, remember=False)
-        with self.service.guard:
-            self.service._adaptation_connect_failed()
+        self.service._adaptation_connect_failed()
         self.assertIsNone(active_package())
         self.assertIsNone(self.service.adaptations.active)
         self.assertFalse(self.client.connected)
         self.assertIn('已停用', self.service.adaptation_error)
 
-    def test_server_only_build_cannot_restore_nonexistent_builtin(self):
-        self.service.adaptations.builtin_version = None
-        with self.service.guard, self.assertRaisesRegex(ValueError, '不包含本地'):
+    def test_removed_builtin_action_cannot_select_local_data(self):
+        with self.assertRaisesRegex(ValueError, '无效'):
+            self.service.adaptation_start('builtin')
+        with self.service.guard, self.assertRaisesRegex(ValueError, '从服务器获取'):
             self.service._apply_adaptation(None)
 
     def test_internal_startup_cannot_be_requested_as_public_action(self):
@@ -382,25 +462,25 @@ class ServiceTests(unittest.TestCase):
             self.service.adaptation_start('startup')
 
     def test_startup_fetches_verified_package_without_remembering_payload(self):
-        self.service.adaptations.builtin_version = None
         with patch.object(self.service.adaptations, 'startup_package', return_value=self.package), \
              patch.object(self.service.adaptations, 'verify_game'), \
              patch.object(self.service, '_apply_adaptation') as apply:
             self.service.adaptation_start('startup', startup=True)
             self.service.adaptation_task.join(5)
             self.assertFalse(self.service.adaptation_task.is_alive())
-            apply.assert_called_once_with(self.package, remember=False)
+            apply.assert_called_once_with(self.package, remember=False, prepared=ANY)
+            self.assertIsNotNone(apply.call_args.kwargs['prepared'])
             self.assertFalse(self.service.busy)
 
     def test_manual_switch_commits_the_verified_runtime_view(self):
-        from dataclasses import replace
-        view = replace(self.package, verified_game_files={'test': 'checked'})
+        view = self.service.adaptations.verify_game(self.package)
         with patch.object(self.service.adaptations, 'download', return_value=self.package), \
              patch.object(self.service.adaptations, 'verify_game', return_value=view), \
              patch.object(self.service, '_apply_adaptation') as apply:
             self.service.adaptation_start('switch', self.package.manifest['id'])
             self.service.adaptation_task.join(5)
-            apply.assert_called_once_with(view, remember=True)
+            apply.assert_called_once_with(view, remember=True, prepared=ANY)
+            self.assertIsNotNone(apply.call_args.kwargs['prepared'])
 
     def test_close_releases_current_previous_and_derived_package_references(self):
         self.service.adaptations.commit(self.package, remember=False)
@@ -410,7 +490,6 @@ class ServiceTests(unittest.TestCase):
         self.assertIsNone(self.service.adaptations.previous)
 
     def test_header_notice_distinguishes_missing_loading_and_failed_checks(self):
-        self.service.adaptations.builtin_version = None
         self.assertEqual(self.service.adaptation_notice()['status'], 'unavailable')
         self.service.adaptation_phase = 'switching'
         self.assertEqual(self.service.adaptation_notice()['status'], 'loading')

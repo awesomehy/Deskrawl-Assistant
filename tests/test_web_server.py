@@ -71,6 +71,9 @@ class HttpTests(unittest.TestCase):
         self.assertEqual(self.request('/api/adaptations',{'action':'check'},{'Origin':self.url})[0],403)
         self.assertEqual(self.request('/api/adaptations',{'action':'check'},headers)[0],200)
         self.service.adaptation_start.assert_called_once_with('check',None)
+        self.assertEqual(self.request('/api/adaptations',{'action':'detect','id':'synthetic'},headers)[0],200)
+        self.service.adaptation_start.assert_called_with('detect','synthetic')
+        self.assertEqual(self.request('/api/adaptations',{'action':'detect'},headers)[0],400)
         for value in ({'action':'switch'}, {'action':'check','id':'p'}, {'action':'check','url':'http://other'}):
             self.assertEqual(self.request('/api/adaptations',value,headers)[0],400)
         code,_,body=self.request('/game-adaptation.js')

@@ -3,7 +3,7 @@ from __future__ import annotations
 
 import threading
 
-from .adaptation_client import AdaptationClient
+from .adaptation_client import AdaptationClient, OfficialClientRequired
 from .adaptation_format import DATA_FILES
 from .game_data import read_game_json, select_package
 from .models import ValidationError
@@ -18,15 +18,23 @@ class AdaptationServiceMixin:
         self.adaptation_task = None
         self.adaptation_phase = 'idle'
         self.adaptation_error = ''
+        self.adaptation_official_download = False
         self.adaptation_watch_thread = None
 
     def adaptation_state(self):
         with self.guard:
             value = {**self.adaptations.state(), 'phase': self.adaptation_phase, 'error': self.adaptation_error}
+            value['official_download_required'] = getattr(self, 'adaptation_official_download', False)
+            from .adaptation_diagnostics import diagnostics
+            value['detection'] = diagnostics(self)
             notice = value['notice']
             compatibility = getattr(self.client, 'compatibility', {})
             if self.adaptation_phase == 'switching':
                 notice = {'status': 'loading', 'label': '加载中…', 'message': '正在下载并核验游戏适配包…'}
+            elif self.adaptation_phase == 'detecting':
+                notice = {'status': 'loading', 'label': '检测中…', 'message': '正在只读检测所选适配包，当前适配保持不变。'}
+            elif value['official_download_required']:
+                notice = {'status': 'warning', 'label': '资源不匹配', 'message': self.adaptation_error}
             elif compatibility.get('phase') in ('blocked', 'changed'):
                 notice = {'status': 'unavailable', 'label': '适配不可用',
                           'message': compatibility.get('message') or '游戏接口核验未通过，请检查游戏适配包。'}
@@ -76,9 +84,9 @@ class AdaptationServiceMixin:
                 raise ValidationError('还有原生操作待核验，不能切换适配。')
 
     def adaptation_start(self, action, identity=None, *, startup=False):
-        if action not in ('check', 'switch', 'previous', 'builtin') and not (action == 'startup' and startup):
+        if action not in ('check', 'detect', 'switch', 'previous') and not (action == 'startup' and startup):
             raise ValidationError('适配操作无效。')
-        if action == 'switch' and not isinstance(identity, str):
+        if action in ('switch', 'detect') and not isinstance(identity, str):
             raise ValidationError('请选择适配包。')
         with self.guard:
             if self.closed.is_set() or self.adaptation_phase != 'idle':
@@ -87,8 +95,9 @@ class AdaptationServiceMixin:
                 self._adaptation_idle()
                 self.busy = True
                 self.operation_kind = 'adaptation'
-            self.adaptation_phase = 'checking' if action == 'check' else 'switching'
+            self.adaptation_phase = 'checking' if action == 'check' else 'detecting' if action == 'detect' else 'switching'
             self.adaptation_error = ''
+            self.adaptation_official_download = False
             task = threading.Thread(target=self._adaptation_work, args=(action, identity, startup), daemon=True,
                                     name='game-adaptation')
             self.adaptation_task = task
@@ -104,25 +113,33 @@ class AdaptationServiceMixin:
             else:
                 if root:
                     self.adaptations.game_root = root
-                if action == 'switch':
+                if action in ('switch', 'detect'):
                     package = self.adaptations.download(identity)
                 elif action == 'startup':
                     package = self.adaptations.startup_package(root)
                     if package is None:
                         return
                 else:
-                    package = self.adaptations.previous if action == 'previous' else None
-                    if action == 'previous' and package is None:
-                        raise ValidationError('本次运行没有可回退的下载适配包，可恢复内置适配。')
+                    package = self.adaptations.previous
+                    if package is None:
+                        raise ValidationError('本次运行没有可回退的适配包，请检查服务器提供的适配包。')
+                    if package:
+                        self.adaptations.check(root)
                 if package and action != 'startup':
                     package = self.adaptations.verify_game(package)
+                if action == 'detect':
+                    # A probe retains only its result, never selects data or
+                    # disconnects the currently connected game client.
+                    return
+                prepared = self.adaptations.prepare_commit(package)
                 with self.guard:
                     if self.closed.is_set():
                         return
-                    self._apply_adaptation(package, remember=not startup)
+                    self._apply_adaptation(package, remember=not startup, prepared=prepared)
         except Exception as exc:
             with self.guard:
-                fallback = ('原适配保持可用。' if self.adaptations.active or self.adaptations.builtin_version else
+                self.adaptation_official_download = isinstance(exc, OfficialClientRequired)
+                fallback = ('原适配已保留，请重新连接核验。' if self.adaptations.active else
                             '尚未加载适配，请重新获取后连接游戏。')
                 self.adaptation_error = str(exc) if isinstance(exc, (ValueError, ValidationError)) else '无法获取适配数据，请检查网络后重试；' + fallback
         finally:
@@ -138,10 +155,13 @@ class AdaptationServiceMixin:
         # player rules remain the exact objects loaded from this client build.
         return {name: read_game_json(RESOURCE_ROOT / 'data' / name) for name in DATA_FILES}
 
-    def _apply_adaptation(self, package, *, remember=True):
+    def _apply_adaptation(self, package, *, remember=True, prepared=None):
         """Caller holds guard and owns the busy slot. No game calls are made."""
-        if package is None and self.adaptations.builtin_version is None:
-            raise ValidationError('此客户端不包含本地适配数据，请从服务器获取匹配的适配包。')
+        if package is None:
+            raise ValidationError('请从服务器获取并核验适配包后再切换。')
+        # Validate provenance before even temporarily selecting a package or
+        # closing the current idle connection. commit() checks it again.
+        self.adaptations.assert_verified(package)
         coordinator = getattr(self, 'auction_coordinator', None)
         trading = getattr(coordinator, 'trading', None)
         operation = getattr(trading, '_operation', None)
@@ -156,13 +176,17 @@ class AdaptationServiceMixin:
                 select_package(package)
                 try:
                     self._load_adaptation_resources()
-                    self.adaptations.commit(package, remember=remember)
+                    if prepared is None:
+                        self.adaptations.commit(package, remember=remember)
+                    else:
+                        self.adaptations.commit(package, remember=remember, prepared=prepared)
                 except Exception:
                     select_package(old)
                     raise
                 # A prior connection failure belongs to the old interface set.
                 # A successful switch still requires a fresh connection check.
                 self.client.compatibility = {'phase': 'idle', 'message': '适配已切换，请重新连接游戏核验。'}
+                self.adaptation_official_download = False
                 self.managed_control = {}
                 self.managed_capabilities = {}
                 self.managed_growth = {'available': False, 'reason': '切换适配后请重新连接游戏。'}
@@ -179,19 +203,65 @@ class AdaptationServiceMixin:
                 operation.release()
 
     def _adaptation_connect_failed(self):
-        if self.adaptations.active is None:
-            return
-        self.adaptations.failed_ids.add(self.adaptations.active.manifest['id'])
-        package = self.adaptations.previous
-        if package and package.manifest['id'] in self.adaptations.failed_ids:
-            package = None
-        if package is None and self.adaptations.builtin_version is None:
-            self.client.close()
-            self.adaptations.commit(None, remember=False)
-            self.adaptation_error = '连接核验未通过，已停用当前适配；请从服务器获取匹配的适配包。'
-            return
+        """The connect worker calls without guard; busy still owns its slot."""
+        with self.guard:
+            failed = self.adaptations.active
+            if (self.closed.is_set() or failed is None
+                    or self.adaptation_phase not in ('idle', 'checking')):
+                return
+            self.adaptations.mark_failed(failed, '连接时接口核验未通过。')
+            # Normally the connect worker already owns busy. Keep direct calls
+            # serialized too, without releasing the worker's slot on return.
+            owns_busy = not self.busy
+            if owns_busy:
+                self.busy = True
+            task = self.adaptation_task if self.adaptation_phase != 'idle' else None
+        reserved = False
         try:
-            self._apply_adaptation(package)
-            self.adaptation_error = '连接核验未通过，已回退上一套适配；请重新连接核验。'
-        except Exception:
-            self.adaptation_error = '连接核验未通过；未执行游戏操作，请在顶部“游戏适配”中检查或回退适配。'
+            # A periodic catalogue check may already be running. Its finalizer
+            # needs guard, so wait outside it before reserving this operation.
+            if task is not None and task is not threading.current_thread():
+                task.join()
+            with self.guard:
+                if (self.closed.is_set() or self.adaptations.active is not failed
+                        or self.adaptation_phase != 'idle'):
+                    return
+                self.adaptation_phase = 'switching'
+                reserved = True
+                previous = self.adaptations.previous
+                package = previous
+                if package and self.adaptations.is_failed(package):
+                    package = None
+                if package is None:
+                    self.client.close()
+                    self.adaptations.commit(None, remember=False)
+                    self.adaptation_error = '连接核验未通过，已停用当前适配；请从服务器获取匹配的适配包。'
+                    return
+            # The prior package was checked against a potentially older game.
+            # Network and file verification must not block UI state readers.
+            if package:
+                self.adaptations.check()
+                if self.closed.is_set():
+                    return
+                package = self.adaptations.verify_game(package)
+            if self.closed.is_set():
+                return
+            prepared = self.adaptations.prepare_commit(package)
+            with self.guard:
+                if (self.closed.is_set() or self.adaptations.active is not failed
+                        or self.adaptations.previous is not previous):
+                    return
+                self._apply_adaptation(package, remember=False, prepared=prepared)
+                self.adaptation_error = '连接核验未通过，已回退上一套适配；请重新连接核验。'
+        except Exception as exc:
+            with self.guard:
+                if not self.closed.is_set() and self.adaptations.active is failed:
+                    self.adaptation_official_download = isinstance(exc, OfficialClientRequired)
+                    self.adaptation_error = str(exc) if self.adaptation_official_download else '连接核验未通过；未执行游戏操作，请在顶部“游戏适配”中检查或回退适配。'
+        finally:
+            with self.guard:
+                if reserved:
+                    self.adaptation_phase = 'idle'
+                if owns_busy:
+                    self.busy = False
+                    self.managed_start_ready.notify_all()

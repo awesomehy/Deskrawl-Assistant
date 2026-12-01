@@ -1,7 +1,6 @@
 """Process-local, volatile game resources. Downloaded bytes never go to disk."""
 from __future__ import annotations
 
-import json
 from pathlib import Path
 import sys
 import threading
@@ -33,12 +32,15 @@ def select_package(package):
 
 
 def read_game_json(path):
+    """Resolve an internal interface name from the selected in-memory package.
+
+    The path is a logical resource identifier, never a filesystem import path.
+    Business catalogues use their own normal bundled-resource loaders.
+    """
     path = Path(path)
+    if path.parent != RESOURCE_ROOT / 'data' or path.name not in DATA_FILES:
+        raise PackageError('不支持从本地文件导入适配数据，请从服务器获取适配包。')
     with _guard:
-        # Exact resource-directory matching preserves test/custom input paths.
-        if path.parent == RESOURCE_ROOT / 'data' and path.name in DATA_FILES:
-            if _package is not None:
-                return _package.data(path.name)
-            if getattr(sys, 'frozen', False) or not path.is_file():
-                raise PackageError('尚未获取游戏适配数据，请在顶部“游戏适配”中从服务器获取匹配的适配包后连接。')
-    return json.loads(path.read_text(encoding='utf-8-sig'))
+        if _package is not None:
+            return _package.data(path.name)
+        raise PackageError('尚未获取游戏适配数据，请在顶部“游戏适配”中从服务器获取匹配的适配包后连接。')

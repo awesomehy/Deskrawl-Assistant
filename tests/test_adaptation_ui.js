@@ -10,7 +10,7 @@ function page(options={}){
   const node=()=>({value:'',textContent:'',disabled:false,open:false,hidden:false,dataset:{},attributes:{},handlers:{},addEventListener(name,fn){this.handlers[name]=fn;},
     setAttribute(name,value){this.attributes[name]=value;},showModal(){this.open=true;observer();},close(){this.open=false;observer();this.handlers.close?.();},
     replaceChildren(...children){this.children=children;this.value=children[0]?.value||'';}});
-  for(const id of ['game-adaptation','adaptation-dialog','adaptation-open','adaptation-close','adaptation-status','adaptation-notice','adaptation-notice-message','adaptation-notice-open','adaptation-current','adaptation-select','adaptation-check','adaptation-switch','adaptation-previous','adaptation-builtin','adaptation-note'])nodes[id]=node();
+  for(const id of ['game-adaptation','adaptation-dialog','adaptation-open','adaptation-close','adaptation-status','adaptation-notice','adaptation-notice-message','adaptation-notice-open','adaptation-current','adaptation-select','adaptation-check','adaptation-switch','adaptation-previous','adaptation-note','adaptation-detect','adaptation-verification','adaptation-features','adaptation-official-download'])nodes[id]=node();
   const context={document:{getElementById:id=>nodes[id],createElement:node},window:{AssistantSettingsUI:{isDirty:()=>!!options.settingsDirty}},
     hasPendingDrafts:()=>!!options.dirty,confirmAction:async()=>options.confirm!==false,
     MutationObserver:class{constructor(fn){observer=fn;}observe(){}},location:{reload(){reloads++;}},
@@ -24,7 +24,7 @@ test('top entry opens independent dialog and disables unsupported packages',asyn
   const p=page();await p.open();assert.equal(p.calls[0].path,'adaptations');
   assert.equal(p.nodes['adaptation-dialog'].open,true);assert.equal(p.nodes['adaptation-open'].attributes['aria-expanded'],'true');
   assert.equal(p.nodes['adaptation-select'].value,'right');assert.equal(p.nodes['adaptation-select'].children[0].disabled,true);
-  assert.equal(p.nodes['adaptation-previous'].disabled,true);assert.equal(p.nodes['adaptation-builtin'].disabled,true);
+  assert.equal(p.nodes['adaptation-previous'].disabled,true);
 });
 test('unsaved drafts or cancelled confirmation do not switch or reload',async()=>{
   for(const options of [{dirty:true},{settingsDirty:true},{confirm:false}]){
@@ -73,11 +73,13 @@ test('independent entry and dialog are outside assistant settings',()=>{
   assert.doesNotMatch(html.slice(html.indexOf('<dialog id="settings-dialog"'),html.indexOf('</dialog>',html.indexOf('<dialog id="settings-dialog"'))),/id="game-adaptation"/);
 });
 
-test('server-only client shows missing adapter without offering nonexistent builtin',async()=>{
+test('no local adapter entry remains even if an old server advertises one',async()=>{
   const p=page();p.value={...initial(),active:{id:null,game_version:null},builtin_available:false};
   await p.open();assert.equal(p.nodes['adaptation-current'].textContent,'尚未获取游戏适配');
-  p.value={...initial(),active:{id:'right',game_version:'1.2.3',revision:1},builtin_available:false};
-  await p.open();assert.equal(p.nodes['adaptation-builtin'].disabled,true);
+  p.value={...initial(),active:{id:null,game_version:'1.2.3'},builtin_available:true};
+  await p.timers.pop()();assert.equal(p.nodes['adaptation-current'].textContent,'尚未获取游戏适配');
+  assert.doesNotMatch(fs.readFileSync('deskrawl_assistant/web/index.html','utf8'),/adaptation-builtin|恢复内置适配/);
+  assert.doesNotMatch(source,/adaptation-builtin|内置适配/);
 });
 
 test('minor file changes remain selectable and explain interface verification',async()=>{
@@ -86,4 +88,30 @@ test('minor file changes remain selectable and explain interface verification',a
   await p.open();assert.equal(p.nodes['adaptation-select'].value,'minor');
   assert.equal(p.nodes['adaptation-select'].children[0].disabled,false);
   assert.match(p.nodes['adaptation-select'].children[0].textContent,/切换时核验接口/);
+});
+
+
+test('read-only detection neither confirms switching nor reloads the page', async()=>{
+  const p=page({dirty:true,settingsDirty:true,confirm:false});await p.open();await p.click('detect');
+  assert.deepEqual(JSON.parse(JSON.stringify(p.calls[1].data)),{action:'detect',id:'right'});
+  p.value=initial();await p.timers.pop()();await flush();assert.equal(p.reloads,0);
+});
+test('candidate status and runtime capability diagnostics stay separate',async()=>{
+  const p=page();p.value={...initial(),items:[{id:'right',compatible:true,game_version:'1.2.0',
+    distribution:{allow_future:true},verification_status:'verified',verification_message:'只读检测通过'}],
+    detection:{features:[{key:'auction',label:'拍卖行',status:'pending',reason:'连接后读取'}]}};
+  await p.open();assert.match(p.nodes['adaptation-select'].children[0].textContent,/允许后续版本检测/);
+  assert.match(p.nodes['adaptation-select'].children[0].textContent,/接口检测通过/);
+  assert.equal(p.nodes['adaptation-verification'].textContent,'只读检测通过');
+  assert.match(p.nodes['adaptation-features'].children[0].textContent,/拍卖行：待检测/);
+});
+
+test('official download guidance appears only for client resource rejection',async()=>{
+  const p=page();await p.open();assert.equal(p.nodes['adaptation-official-download'].hidden,true);
+  p.value={...initial(),official_download_required:true,error:'客户端资源不匹配，请前往 GitHub 官方仓库下载原版助手。'};
+  await p.timers.pop()();assert.equal(p.nodes['adaptation-official-download'].hidden,false);
+  p.value={...initial(),error:'网络连接失败'};
+  await p.timers.pop()();assert.equal(p.nodes['adaptation-official-download'].hidden,true);
+  const html=fs.readFileSync('deskrawl_assistant/web/index.html','utf8');
+  assert.match(html,/id="adaptation-official-download"[^>]*hidden><a href="https:\/\/github\.com\/awesomehy\/Deskrawl-Assistant\/releases\/latest"/);
 });

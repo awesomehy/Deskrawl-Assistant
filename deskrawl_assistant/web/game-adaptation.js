@@ -18,12 +18,14 @@
     state = value;
     notice(value.notice);
     const active = value.active;
-    get('adaptation-current').textContent = active.id ? `${active.game_version} · ${active.id} · 修订 ${active.revision}` : active.game_version ? `内置适配 · ${active.game_version}` : '尚未获取游戏适配';
+    get('adaptation-current').textContent = active.id ? `${active.game_version} · ${active.id} · 修订 ${active.revision}` : '尚未获取游戏适配';
     const selected = get('adaptation-select').value;
     const choices = value.items.map(item => {
       const node = document.createElement('option');
       node.value = item.id;
-      node.textContent = `${item.game_version} / build ${item.game_build} · ${item.id}${item.recommended ? ' · 推荐' : ''}${item.reason ? ' · ' + item.reason : ''}`;
+      const scope = item.distribution?.allow_future ? ' · 允许后续版本检测' : '';
+      const checked = {pending: '待检测', verified: '接口检测通过', failed: '检测未通过'}[item.verification_status];
+      node.textContent = `${item.game_version} / build ${item.game_build} · ${item.id}${item.recommended ? ' · 推荐' : ''}${scope}${checked ? ' · ' + checked : ''}${item.reason ? ' · ' + item.reason : ''}`;
       node.disabled = !item.compatible;
       return node;
     });
@@ -35,10 +37,18 @@
     get('adaptation-select').disabled = busy;
     get('adaptation-check').disabled = busy;
     get('adaptation-switch').disabled = busy || !get('adaptation-select').value;
+    get('adaptation-detect').disabled = busy || !get('adaptation-select').value;
     get('adaptation-previous').disabled = busy || !value.previous;
-    get('adaptation-builtin').hidden = value.builtin_available === false;
-    get('adaptation-builtin').disabled = busy || !active.id || value.builtin_available === false;
     get('adaptation-note').textContent = value.error || (busy ? '正在获取并核验适配数据…' : value.notice?.message || value.message);
+    get('adaptation-official-download').hidden = value.official_download_required !== true;
+    const selectedItem = value.items.find(item => item.id === get('adaptation-select').value);
+    get('adaptation-verification').textContent = selectedItem?.verification_message || '版本号用于选择候选包；实际接口检测通过后才会加载。连接及各项操作仍会核验当前游戏状态。';
+    get('adaptation-features').replaceChildren(...(value.detection?.features || []).map(feature => {
+      const row = document.createElement('p');
+      const label = {passed: '已检测', pending: '待检测', unavailable: '当前不可用', blocked: '需更新适配'}[feature.status] || '待检测';
+      row.textContent = `${feature.label}：${label}${feature.reason ? ' · ' + feature.reason : ''}`;
+      return row;
+    }));
   }
   async function read() {
     const serial = epoch;
@@ -55,20 +65,21 @@
   }
   async function run(action) {
     if (request || (state && state.phase !== 'idle')) return;
-    if (action !== 'check' && ((typeof hasPendingDrafts === 'function' && hasPendingDrafts()) || window.AssistantSettingsUI?.isDirty())) {
+    const switching = !['check', 'detect'].includes(action);
+    if (switching && ((typeof hasPendingDrafts === 'function' && hasPendingDrafts()) || window.AssistantSettingsUI?.isDirty())) {
       get('adaptation-note').textContent = '请先保存装备规则、托管和助手设置，再切换适配。'; return;
     }
-    if (action !== 'check' && await confirmAction('切换游戏适配？', '将断开当前助手与游戏的连接，并重载接口与容器适配。装备、道具等资料和玩家配置保持不变。切换后请重新连接核验。', '确认切换') !== true) return;
+    if (switching && await confirmAction('切换游戏适配？', '将断开当前助手与游戏的连接，并重载接口与容器适配。装备、道具等资料和玩家配置保持不变。切换后请重新连接核验。', '确认切换') !== true) return;
     request = true; if (state) paint(state);
     try {
-      const body = {action}; if (action === 'switch') body.id = get('adaptation-select').value;
+      const body = {action}; if (action === 'switch' || action === 'detect') body.id = get('adaptation-select').value;
       const value = await api('adaptations', body);
-      switched = action !== 'check'; request = false; paint(value);
+      switched = switching; request = false; paint(value);
       clearTimeout(timer); timer = setTimeout(read, 300);
     } catch (e) { request = false; if (state) paint(state); get('adaptation-note').textContent = e.message; }
   }
-  get('adaptation-select').addEventListener('change', () => { get('adaptation-switch').disabled = !get('adaptation-select').value || request; });
-  for (const [id, action] of [['check', 'check'], ['switch', 'switch'], ['previous', 'previous'], ['builtin', 'builtin']]) get('adaptation-' + id).addEventListener('click', () => run(action));
+  get('adaptation-select').addEventListener('change', () => { if (state) paint(state); });
+  for (const [id, action] of [['check', 'check'], ['detect', 'detect'], ['switch', 'switch'], ['previous', 'previous']]) get('adaptation-' + id).addEventListener('click', () => run(action));
   function open() {
     if (!dialog.open) dialog.showModal();
     get('adaptation-open').setAttribute('aria-expanded', 'true');

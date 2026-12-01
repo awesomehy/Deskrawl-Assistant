@@ -10,4 +10,5 @@
 .adaptation-notice[data-status=unavailable]{background:#302024;border-color:#804b53;color:var(--red)}
 .adaptation-dialog[open]{display:flex;flex-direction:column}.adaptation-dialog .settings-group{border-bottom:0}.adaptation-dialog .settings-row>div{min-width:0}
 #adaptation-current,#adaptation-note{overflow-wrap:anywhere}.adaptation-dialog .settings-row>.button{flex:none}
+#adaptation-verification{overflow-wrap:anywhere}.adaptation-actions{display:flex;gap:8px;flex-wrap:wrap}
 @media(max-width:650px){.adaptation-notice{padding:9px 16px}.adaptation-open{max-width:190px}.adaptation-open small{max-width:85px}}

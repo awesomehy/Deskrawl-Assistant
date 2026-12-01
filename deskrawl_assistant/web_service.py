@@ -1093,12 +1093,13 @@ class AssistantService(AdaptationServiceMixin, TrayStatusMixin, AuctionTrackingM
             failure_traceback = traceback.format_exc()
             if kind == 'connect':
                 from .game_compatibility import CompatibilityError
-                from .native_memory import MemoryReadError
-                if isinstance(exc, (MemoryReadError, KeyError, TypeError, ValidationError)):
+                # A not-yet-loaded character or a changing inventory does not
+                # invalidate an otherwise verified interface package.
+                if isinstance(exc, CompatibilityError):
+                    self._adaptation_connect_failed()
                     with self.guard:
-                        self._adaptation_connect_failed()
-                    if isinstance(exc, CompatibilityError) and self.adaptation_phase == 'idle':
-                        self.adaptation_start('check')
+                        if not self.closed.is_set() and self.adaptation_phase == 'idle':
+                            self.adaptation_start('check')
             if kind=='managed' and isinstance(exc,GameBusyError):
                 self._managed_defer(None,str(exc),'game_busy')
                 return

@@ -176,7 +176,7 @@ def make_handler(service, token):
                 elif path=='/api/adaptations':
                     if urlsplit(self.path).query or set(data) - {'action','id'} or 'action' not in data:
                         raise ValueError('适配参数无效。')
-                    if (data['action']=='switch') != ('id' in data): raise ValueError('适配参数无效。')
+                    if (data['action'] in ('switch', 'detect')) != ('id' in data): raise ValueError('适配参数无效。')
                     return self.reply(service.adaptation_start(data['action'],data.get('id')))
                 elif path=='/api/settings':
                     if urlsplit(self.path).query: raise ValueError('助手设置不接受查询参数。')

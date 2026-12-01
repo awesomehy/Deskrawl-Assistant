@@ -38,8 +38,8 @@ class RuntimeClient:
         return reader is not None and reader.memory.is_running()
 
     def connect(self, pid: int | None = None) -> dict[str, Any]:
-        # Require the in-memory adapter before opening a game process. Private
-        # maintainer source trees may retain legacy resources for regression.
+        # Source and packaged clients both require the in-memory server adapter
+        # before opening a game process; local maintenance files are not a fallback.
         from .game_data import read_game_json
         from .paths import RESOURCE_ROOT
         read_game_json(RESOURCE_ROOT / 'data/runtime-type-hints.json')

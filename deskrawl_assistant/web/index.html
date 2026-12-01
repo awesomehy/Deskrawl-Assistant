@@ -50,10 +50,13 @@
     <div class="settings-body"><div class="settings-group" id="game-adaptation">
       <div class="settings-row"><div><h3>当前适配</h3><p id="adaptation-current">正在读取当前适配…</p></div><button id="adaptation-check" class="button ghost" type="button">检查适配</button></div>
       <p class="settings-footnote">启动时自动获取，每 5 分钟检查新包。小更新可在接口核验通过后继续使用；新包不会自动替换运行中的适配。下载数据只在内存保留，退出后清除。</p>
-      <label class="settings-footnote" for="adaptation-select">可用适配包</label>
+      <label class="settings-footnote" for="adaptation-select">服务器提供的适配包</label>
       <select id="adaptation-select" aria-label="选择游戏适配包"><option value="">尚未检查</option></select>
       <p id="adaptation-note" class="settings-footnote" role="status"></p>
-      <div class="adaptation-actions"><button id="adaptation-switch" class="button ghost" type="button" disabled>下载并切换</button><button id="adaptation-previous" class="button ghost" type="button" disabled>回退上一套</button><button id="adaptation-builtin" class="button ghost" type="button" disabled>恢复内置适配</button></div>
+      <p id="adaptation-official-download" class="settings-footnote" hidden><a href="https://github.com/awesomehy/Deskrawl-Assistant/releases/latest" target="_blank" rel="noopener noreferrer">前往官方仓库下载原版助手 ↗</a></p>
+      <p id="adaptation-verification" class="settings-footnote" role="status"></p>
+      <details class="settings-footnote"><summary>当前连接的功能检测结果</summary><div id="adaptation-features"></div></details>
+      <div class="adaptation-actions"><button id="adaptation-detect" class="button ghost" type="button" disabled>检测可用性</button><button id="adaptation-switch" class="button ghost" type="button" disabled>下载并切换</button><button id="adaptation-previous" class="button ghost" type="button" disabled>回退上一套</button></div>
       <p class="settings-footnote">切换前请停止托管、监控和自动整理，切换后重新连接游戏。装备资料与玩家配置保持不变。</p>
     </div></div>
   </dialog>

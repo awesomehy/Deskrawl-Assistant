@@ -4,6 +4,7 @@ Pure Python translations of verified stat getters operate on copied caches.
 This module never calls game functions or writes game memory or save files.
 """
 from __future__ import annotations
+from .profile_fields import field_offset
 
 from functools import lru_cache
 import hashlib
@@ -14,6 +15,7 @@ import struct
 from .experience_reader import decode_obscured_int, decode_obscured_long
 from .native_memory import MemoryReadError, SnapshotChangedError
 from .native_reader import decode_obscured_float
+from .game_data import read_game_json
 from .paths import RESOURCE_ROOT
 from .game_compatibility import native_rva, resolved_profile
 
@@ -125,7 +127,7 @@ def fingerprint(character_id, permanent_stats, skills, extra=None):
 
 @lru_cache(maxsize=1)
 def _hints():
-    return json.loads((RESOURCE_ROOT / 'data/recommendation-types.json').read_text(encoding='utf-8'))
+    return read_game_json(RESOURCE_ROOT / 'data/recommendation-types.json')
 
 
 @lru_cache(maxsize=1)
@@ -337,11 +339,11 @@ def _effects(copy, obj, level, stats, depth=0, seen=None):
                        can_crit=copy.boolean(effect + 96),
                        damage=max(0, int(pre_type * (1 + stats[type_stat] + stats[65]))))
         elif name == 'SpawnProjectileEffect':
-            row.update(projectiles=max(1, copy.integer(effect + 92)), pierce=copy.boolean(effect + 69),
-                       max_pierce=copy.integer(effect + 72), splash_radius=copy.number(effect + 164),
-                       rehit_interval=copy.number(effect + 156))
-            row['on_hit'] = _effects(copy, copy.ptr(effect + 168), level, stats, depth + 1, nested_seen)
-            row['on_expire'] = _effects(copy, copy.ptr(effect + 176), level, stats, depth + 1, nested_seen)
+            row.update(projectiles=max(1, copy.integer(effect + field_offset(copy, 'SpawnProjectileEffect', 92))), pierce=copy.boolean(effect + field_offset(copy, 'SpawnProjectileEffect', 69)),
+                       max_pierce=copy.integer(effect + field_offset(copy, 'SpawnProjectileEffect', 72)), splash_radius=copy.number(effect + field_offset(copy, 'SpawnProjectileEffect', 164)),
+                       rehit_interval=copy.number(effect + field_offset(copy, 'SpawnProjectileEffect', 156)))
+            row['on_hit'] = _effects(copy, copy.ptr(effect + field_offset(copy, 'SpawnProjectileEffect', 168)), level, stats, depth + 1, nested_seen)
+            row['on_expire'] = _effects(copy, copy.ptr(effect + field_offset(copy, 'SpawnProjectileEffect', 176)), level, stats, depth + 1, nested_seen)
         elif name == 'EveryNthCastEffect':
             row.update(interval=max(1, copy.integer(effect + 48)), replaces=copy.boolean(effect + 64))
             row['triggered'] = _effects(copy, copy.ptr(effect + 56), level, stats, depth + 1, nested_seen)
@@ -357,10 +359,10 @@ def _effects(copy, obj, level, stats, depth=0, seen=None):
 def _skills(copy, controller, player, stats, warnings):
     book = copy.singleton(BOOK_RVA, 'PlayerAbilityBook')
     levels = copy.dictionary(copy.ptr(book + 40), 'int', 'object')
-    bonuses = copy.dictionary(copy.ptr(player + 1328), 'int', 'object')
-    global_levels = copy.integer(player + 1336)
-    cooldown_tags = copy.dictionary(copy.ptr(player + 984), 'float')
-    cooldown_abilities = copy.dictionary(copy.ptr(player + 1144), 'float', 'object')
+    bonuses = copy.dictionary(copy.ptr(player + field_offset(copy, 'Player', 1328)), 'int', 'object')
+    global_levels = copy.integer(player + field_offset(copy, 'Player', 1336))
+    cooldown_tags = copy.dictionary(copy.ptr(player + field_offset(copy, 'Player', 984)), 'float')
+    cooldown_abilities = copy.dictionary(copy.ptr(player + field_offset(copy, 'Player', 1144)), 'float', 'object')
     global_cooldown = max(0, copy.number(controller + 64))
     frequency = max(0.001, (stats[21] if stats[21] > 0 else 1.0) * (1 + max(0, stats[6])))
     slots = []
@@ -374,17 +376,17 @@ def _skills(copy, controller, player, stats, warnings):
         if level > 10000:
             raise MemoryReadError('当前技能等级异常。')
         tags = [struct.unpack('<i', raw)[0] for raw in copy.list(copy.ptr(ability + 40), 4, 'AbilityTag', 128)]
-        base_cooldown = leveled_float(copy.read(ability + 168, 40), level)
+        base_cooldown = leveled_float(copy.read(ability + field_offset(copy, 'AbilityData', 168), 40), level)
         reduction = min(0.85, stats[13] + sum(cooldown_tags.get(tag, 0) for tag in tags) + cooldown_abilities.get(ability, 0))
         cooldown = 1 / frequency if 0 in tags else max(0, base_cooldown * (1 - reduction))
         row = {'slot': slot + 1, 'ability_id': copy.reader.asset_name(ability), 'level': level,
                'tags': tags, 'cooldown': cooldown, 'cooldown_base': base_cooldown,
                'global_cooldown': global_cooldown,
-               'mana_cost': leveled_float(copy.read(ability + 128, 40), level),
-               'mana_gain': copy.number(ability + 124), 'range': leveled_float(copy.read(ability + 64, 40), level),
-               'aoe_radius': copy.number(ability + 108), 'target_count': max(1, copy.integer(ability + 120)),
-               'standing_time': copy.number(ability + 284), 'channel_duration': copy.number(ability + 212),
-               'effects': _effects(copy, copy.ptr(ability + 336), level, stats),
+               'mana_cost': leveled_float(copy.read(ability + field_offset(copy, 'AbilityData', 128), 40), level),
+               'mana_gain': copy.number(ability + field_offset(copy, 'AbilityData', 124)), 'range': leveled_float(copy.read(ability + field_offset(copy, 'AbilityData', 64), 40), level),
+               'aoe_radius': copy.number(ability + field_offset(copy, 'AbilityData', 108)), 'target_count': max(1, copy.integer(ability + field_offset(copy, 'AbilityData', 120))),
+               'standing_time': copy.number(ability + field_offset(copy, 'AbilityData', 284)), 'channel_duration': copy.number(ability + field_offset(copy, 'AbilityData', 212)),
+               'effects': _effects(copy, copy.ptr(ability + field_offset(copy, 'AbilityData', 336)), level, stats),
                'source': 'verified_game_memory_and_pure_calculation'}
         slots.append(row)
     warnings.append('技能命中、穿透、控制与目标条件伤害由时间模型估算，并在正常刷图时校准。')
@@ -667,7 +669,7 @@ def _snapshot(reader):
     status = tuple(copy.dictionary(copy.ptr(status_obj + off), 'double') for off in (64, 72, 80))
     warnings, conversions = [], []
     for off in (808, 880):
-        for raw in copy.list(copy.ptr(player + off), 24, 'ValueTuple`4'):
+        for raw in copy.list(copy.ptr(player + field_offset(copy, 'Player', off)), 24, 'ValueTuple`4'):
             source, target, coefficient, condition = struct.unpack('<iidQ', raw)
             if source not in range(67) or target not in range(67) or not math.isfinite(coefficient):
                 raise MemoryReadError('属性转换参数无效。')
@@ -675,7 +677,7 @@ def _snapshot(reader):
                 conversions.append((source, target, coefficient))
             else:
                 warnings.append('带状态条件的属性转换未计入参考属性。')
-    conditional = any(copy.integer(copy.ptr(player + off) + 24) > 0 for off in (888, 936, 960))
+    conditional = any(copy.integer(copy.ptr(player + field_offset(copy, 'Player', off)) + 24) > 0 for off in (888, 936, 960))
     if conditional:
         warnings.append('当前配装含额外条件属性，参考属性尚未计入该条件部分。')
     conditional = conditional or any('属性转换' in message for message in warnings)

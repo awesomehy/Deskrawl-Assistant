@@ -48,6 +48,7 @@
   }
   const difficultyNames={Normal:'普通',Nightmare:'噩梦',Inferno:'炼狱',Mythic:'神话裂隙'};
   const pumpkinId='WorldBossPumpkin';
+  const worldBossIds=new Set([pumpkinId,'WorldBossLeviathan']);
   const farmingEnabled=settings=>settings.farming.enabled||settings.pumpkin?.enabled===true;
   const stargazingRewards=['divine_equipment','black_mist_equipment','primary_perfect','rule_match','set_rune','legendary_rune','rare_rune','uncommon_rune','gem','silver_chest','golden_chest','mythic_chest','legendary_rein','gold_bar'];
   const fixedStargazing=new Set(['divine_equipment','black_mist_equipment','set_rune','legendary_rune']);
@@ -90,7 +91,7 @@
     const reconnect=settings.reconnect||{enabled:false,character_index:1};
     if(typeof reconnect.enabled!=='boolean'||!Number.isInteger(reconnect.character_index)||reconnect.character_index<1||reconnect.character_index>100)return '断线重连的角色列表序号须为 1 至 100 的整数。';
     const f=settings.farming,c=settings.cleanup;
-    if(settings.pumpkin&&(typeof settings.pumpkin.enabled!=='boolean'||!['current','Normal','Nightmare','Inferno'].includes(settings.pumpkin.difficulty)))return '南瓜王开关或难度配置无效。';
+    if(settings.pumpkin&&(typeof settings.pumpkin.enabled!=='boolean'||!['current','Normal','Nightmare','Inferno'].includes(settings.pumpkin.difficulty)))return '世界首领开关或难度配置无效。';
     const disabled=settings.auto_equip.disabled_slots;
     if(!Array.isArray(disabled)||disabled.some(n=>!Number.isInteger(n)||n<0||n>=12)||new Set(disabled).size!==disabled.length)return '不参与自动换装的部位无效。';
     if(f.enabled&&f.mode==='repeat'&&!f.repeat_maps.length)return '请选择重复刷图关卡。';
@@ -161,11 +162,12 @@
   }
   function duration(seconds){const n=Math.max(0,Math.floor(safeNumber(seconds)));return [Math.floor(n/3600),Math.floor(n/60)%60,n%60].map(n=>String(n).padStart(2,'0')).join(':');}
   function selectedDifficulty(settings,packet){return settings.farming.difficulty==='current'?packet?.current_difficulty:settings.farming.difficulty;}
-  function availableMaps(packet,settings,difficulty=settings.farming.difficulty){const tier=difficulty==='current'?packet?.current_difficulty:difficulty,rows=packet?.maps_by_difficulty?.[tier]||(tier==='Mythic'?[]:packet?.maps)||[];return rows.filter(row=>row.map_type!==4&&(row.map_id??row.id??row.dungeon_id)!==pumpkinId&&(tier==='Mythic'?row.unlocked===true:row.map_type!==1));}
+  function availableMaps(packet,settings,difficulty=settings.farming.difficulty){const tier=difficulty==='current'?packet?.current_difficulty:difficulty,rows=packet?.maps_by_difficulty?.[tier]||(tier==='Mythic'?[]:packet?.maps)||[];return rows.filter(row=>row.map_type!==4&&!worldBossIds.has(row.map_id??row.id??row.dungeon_id)&&(tier==='Mythic'?row.unlocked===true:row.map_type!==1));}
   function pumpkinLabel(packet,settings){
     const tier=settings.pumpkin.difficulty==='current'?packet?.current_difficulty:settings.pumpkin.difficulty;
-    const row=packet?.maps_by_difficulty?.[tier]?.find(row=>(row.map_id??row.id)===pumpkinId);
-    return row?mapOptionLabel(row):'连接游戏后读取南瓜王每日次数';
+    const rows=(packet?.maps_by_difficulty?.[tier]||[]).filter(row=>worldBossIds.has(row.map_id??row.id));
+    const row=rows.find(row=>row.world_boss?.open===true)||rows.find(row=>row.world_boss?.open!==false)||rows[0];
+    return row?mapOptionLabel(row):'连接游戏后读取世界首领每日次数';
   }
   function mapOptionLabel(row){
     let text=row.name||row.label||'关卡 '+mapIdValue(row);
@@ -217,7 +219,7 @@
     return {
       background:state(s.background.rule_monitoring||s.background.inventory_automation,`规则锁定${s.background.rule_monitoring?'开':'关'} · 自动整理${s.background.inventory_automation?'开':'关'}`),
       equip:state(s.auto_equip.enabled,`暗金限制 ${named} 部位 · 跳过 ${disabled} 部位`),
-      farming:state(farmingEnabled(s),(s.pumpkin.enabled?'优先南瓜王 · '+(difficultyNames[s.pumpkin.difficulty]||'启动时难度')+'；次数用尽后 → ':'')+(s.farming.enabled?progress+(s.farming.mode==='push'?'自动推图 · 最高已解锁关卡':maps.length?maps.join(' → '):'重复刷图 · 未选择关卡')+(s.farming.mode==='repeat'&&s.farming.stargazing.enabled?' · 观星开启':''):'原副本刷图未开启')+` · 空格 < ${s.farming.free_threshold} 回城`),
+      farming:state(farmingEnabled(s),(s.pumpkin.enabled?'优先世界首领 · '+(difficultyNames[s.pumpkin.difficulty]||'启动时难度')+'；次数用尽后 → ':'')+(s.farming.enabled?progress+(s.farming.mode==='push'?'自动推图 · 最高已解锁关卡':maps.length?maps.join(' → '):'重复刷图 · 未选择关卡')+(s.farming.mode==='repeat'&&s.farming.stargazing.enabled?' · 观星开启':''):'原副本刷图未开启')+` · 空格 < ${s.farming.free_threshold} 回城`),
       merchant:state(s.merchant.enabled,`${s.merchant.trigger_percent}% 回城 · 保留 ${s.merchant.spend_to_percent}% · ${buying.length} 部位 / 每轮 ${buying.reduce((a,b)=>a+b,0)} 件`),
       growth:state(growing.length>0,growing.length?growing.join(' / ')+'自动养成':'战斗天赋 / 生活技能 / 技能预设'),
       synthesis:state(synthesisEnabled(s),`宝石${s.synthesis.gems.enabled?' → '+gemQualities[s.synthesis.gems.max_quality-1]:'关闭'} · 符文${s.synthesis.runes.enabled?' → '+runeQualities[s.synthesis.runes.max_quality]:'关闭'} · 装备${s.synthesis.equipment.enabled?' '+Object.keys(equipmentRecipes).filter(k=>s.synthesis.equipment[k]).length+' 条配方':'关闭'} · 跳过 ${s.synthesis.runes.excluded_keys.length} 种符文`),
@@ -413,7 +415,7 @@
     const progress=$('managed-farm-progress'),showProgress=(packet?.running||packet?.paused)&&packet?.settings&&farmingEnabled(packet.settings);
     progress.hidden=!showProgress;
     if(showProgress){
-      const liveName=packet.pumpkin?.active?'南瓜王':availableMaps(packet,draft,packet.target_difficulty).find(r=>String(mapId(r))===String(packet.target_dungeon))?.name||packet.target_dungeon||'等待每日次数';
+      const liveName=packet.pumpkin?.active?((packet.maps_by_difficulty?.[packet.target_difficulty]||[]).find(r=>mapId(r)===packet.target_dungeon)?.name||'世界首领'):availableMaps(packet,draft,packet.target_difficulty).find(r=>String(mapId(r))===String(packet.target_dungeon))?.name||packet.target_dungeon||'等待每日次数';
       const repeat=!packet.pumpkin?.active&&packet.settings.farming.enabled&&packet.settings.farming.mode==='repeat'&&packet.repeat_maps?.[packet.repeat_index];
       setText('managed-farm-progress',`当前目标：${difficultyNames[packet.target_difficulty]||'当前难度'} · ${liveName}${packet.pumpkin?.active?` · 本次已通关 ${packet.pumpkin.completed} 局`:repeat?` · 图 ${packet.repeat_index+1} 本轮已完成 ${packet.repeat_completed} / ${repeat.runs} 局`:''}`);
     }

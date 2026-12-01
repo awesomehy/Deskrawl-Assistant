@@ -5,10 +5,8 @@ from PyInstaller.utils.hooks import collect_data_files, collect_dynamic_libs
 
 root = Path(SPECPATH).parent
 assets = [
+    'adaptation-trust.json',
     'game-catalog.json',
-    'experience-types.json',
-    'recommendation-types.json',
-    'loot-plan-types.json',
     'loot-item-ui.json',
     'recommendation-catalog.json',
     'progression-catalog.json',
@@ -17,13 +15,7 @@ assets = [
     'equipment-ui.json',
     'affix-groups-static.json',
     'affix-class-filters.json',
-    'runtime-type-hints.json',
-    'ui-runtime-hints.json',
-    'container-transfer-types.json',
-    'carriage-types.json',
     'item-ui.json',
-    'compatibility-baseline.json',
-    'game-actions-profile.json',
 ]
 datas = [(str(root / 'data' / name), 'data') for name in assets]
 datas += [(str(root / name), 'licenses') for name in ('LICENSE', 'CONTRIBUTING.md', 'NOTICE.md')]
@@ -61,7 +53,7 @@ exe = EXE(
     a.binaries,
     a.datas,
     [],
-    name='Deskrawl装备助手-v1.6.11',
+    name='Deskrawl装备助手-v2.0.0',
     debug=False,
     bootloader_ignore_signals=False,
     strip=False,

@@ -494,6 +494,7 @@ function renderManagedTab(packet){
 }
 function renderState(){
   window.SteamClientUI?.render(state.steam_client);
+  window.GameAdaptationUI?.render(state.adaptation);
   renderManagedTab(state.managed);
   window.ManagedModeUI?.setConnection(state.connected);
   window.ManagedModeUI?.setCharacter(state.character);

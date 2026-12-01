@@ -3,6 +3,7 @@
 New actions are separately gated by GameActions' explicit local test mode.
 No currency/rank/skill field is written by the assistant.
 """
+from .profile_fields import field_offset
 import struct
 import time
 from contextlib import contextmanager, nullcontext
@@ -130,7 +131,7 @@ class ProgressionRuntime:
         return quotes
 
     def _asset(self, copy, save, offset, type_name, target):
-        rows = copy.dictionary(copy.ptr(save + offset), 'pointer', 'object')
+        rows = copy.dictionary(copy.ptr(save + field_offset(copy, 'SaveSystem', offset)), 'pointer', 'object')
         found = [obj for key, obj in rows.items() if self.reader.string(key) == target]
         if len(found) != 1: raise MemoryReadError('目标成长资源未唯一确认。')
         obj = copy.verify(found[0], type_name)
@@ -226,7 +227,7 @@ class ProgressionRuntime:
                 # Its absence cannot invalidate independent currency/books.
                 skills = {'readable': False, 'equipped': None, 'available': [], 'reason': str(exc)}
         inventory = self._singleton(copy, 'Inventory'); save = self._singleton(copy, 'SaveSystem')
-        busy = copy.boolean(save + 194)
+        busy = copy.boolean(save + field_offset(copy, 'SaveSystem', 194))
         items = copy.dictionary(copy.ptr(save + 112), 'pointer', 'object')
         item_map = {self.reader.string(key): value for key, value in items.items()}
         soul = copy.verify(item_map.get('SoulShard'), 'ItemData')

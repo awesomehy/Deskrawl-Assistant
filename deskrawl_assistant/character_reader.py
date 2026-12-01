@@ -1,4 +1,5 @@
 """Guarded, external reads of equipped gear and current character stat layers."""
+from .profile_fields import field_offset
 from datetime import datetime, timezone
 import math
 import struct
@@ -14,7 +15,7 @@ def _conditional(copy, player, manager, status_obj, hp, maximum, warnings, fixed
     stacks = {}
     for raw in ([] if fixed_distance is not None else copy.list(copy.ptr(status_obj + 32), element=copy.types['bk']['name'], limit=512)):
         obj = copy.verify(struct.unpack('<Q', raw)[0], 'bk')
-        key, count = copy.ptr(obj + 16), copy.integer(obj + 40)
+        key, count = copy.ptr(obj + 16), copy.integer(obj + field_offset(copy, 'bk', 40))
         if count < 0 or count > 100000:
             raise MemoryReadError('状态层数无效。')
         # Native big uses List.Find: keep the first matching status instance.
@@ -80,25 +81,25 @@ def _conditional(copy, player, manager, status_obj, hp, maximum, warnings, fixed
         layers[kind][stat] = layers[kind].get(stat, 0) + value
 
     for off in (808, 880):
-        for raw in copy.list(copy.ptr(player + off), 24, 'ValueTuple`4'):
+        for raw in copy.list(copy.ptr(player + field_offset(copy, 'Player', off)), 24, 'ValueTuple`4'):
             source, target, coef, status = struct.unpack('<iidQ', raw)
             if source not in range(67) or target not in range(67) or not math.isfinite(coef):
                 raise MemoryReadError('角色转换参数无效。')
             if not status or status in active:
                 conversions.append((source, target, coef))
-    for raw in copy.list(copy.ptr(player + 888), 24, 'ValueTuple`3'):
+    for raw in copy.list(copy.ptr(player + field_offset(copy, 'Player', 888)), 24, 'ValueTuple`3'):
         status, stat, coef = struct.unpack('<Qi4xd', raw)
         add(stat, 0, coef * stacks.get(status, 0))
-    for raw in copy.list(copy.ptr(player + 960), 24, 'ValueTuple`4'):
+    for raw in copy.list(copy.ptr(player + field_offset(copy, 'Player', 960)), 24, 'ValueTuple`4'):
         status, stat, kind, coef = struct.unpack('<Qiid', raw)
         add(stat, kind, coef * stacks.get(status, 0))
-    for raw in copy.list(copy.ptr(player + 936), 32, 'ValueTuple`6'):
+    for raw in copy.list(copy.ptr(player + field_offset(copy, 'Player', 936)), 32, 'ValueTuple`6'):
         cond, radius, stat, kind, value, ability = struct.unpack('<ifiidQ', raw)
         if ability and fixed_distance is None:
             warnings.append('施放指定技能时的条件属性未计入，相关属性为参考值。')
         elif not ability and condition(cond, radius):
             add(stat, kind, value)
-    for raw in copy.list(copy.ptr(player + 944), 40, 'ValueTuple`6'):
+    for raw in copy.list(copy.ptr(player + field_offset(copy, 'Player', 944)), 40, 'ValueTuple`6'):
         cond, status, stat, kind, value, ability = struct.unpack('<i4xQiidQ', raw)
         if ability:
             warnings.append('施放指定技能时的条件属性未计入，相关属性为参考值。')

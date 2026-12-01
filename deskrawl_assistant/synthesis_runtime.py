@@ -5,6 +5,7 @@ The gem remover ignores locks and has no slot argument, so any locked/unknown
 matching stack blocks the entire recipe. Rune input is always nine fresh UIDs.
 """
 from __future__ import annotations
+from .profile_fields import field_offset
 
 from copy import deepcopy
 from functools import lru_cache
@@ -151,7 +152,7 @@ class SynthesisRuntime:
             raise GameBusyError('等待场景切换结束后合成。')
         save = read.singleton('SaveSystem')
         if not after:
-            if read.boolean(save + 193):
+            if read.boolean(save + field_offset(read, 'SaveSystem', 193)):
                 raise GameBusyError('等待游戏物品操作结束后合成。')
             # +92 only requests a later, UI-dependent town autosave. Native
             # cube eligibility does not require it to clear; waiting for it
@@ -202,7 +203,7 @@ class SynthesisRuntime:
                 target_name = self.reader.string(copy.ptr(obj + 24))
                 # 1.1.0 adds equipment recipes to this same array. They are
                 # deliberately outside automatic rune synthesis.
-                if source_name in ('BlackMist', 'Divine', 'AncientDivine', 'AncientLegendary') and target_name in ('BlackMist', 'Divine', 'AncientDivine', 'AncientLegendary'):
+                if _quality(source_name) is None or _quality(target_name) is None:
                     continue
                 source, target = _quality(source_name), _quality(target_name)
                 chance = copy.number(obj + 32)
@@ -211,7 +212,7 @@ class SynthesisRuntime:
             for raw in copy.array(copy.ptr(config + 40), 8, 'CubeRecipeConfig', limit=32):
                 obj = copy.verify(struct.unpack('<Q', raw)[0], 'CubeRecipeConfig')
                 source_kind, target_kind = copy.integer(obj + 16), copy.integer(obj + 24)
-                if source_kind in (4, 5, 6, 7) and target_kind in (4, 5, 6, 7):
+                if source_kind not in (0, 1, 2, 3) or target_kind not in (0, 1, 2, 3):
                     continue
                 qualities = {0: 'uncommon', 1: 'rare', 2: 'grand', 3: 'set'}
                 entries.append((qualities.get(source_kind), qualities.get(target_kind),
@@ -228,11 +229,11 @@ class SynthesisRuntime:
             raise MemoryReadError('符文合成解锁难度读取无效。')
         recipes, objects = [], {}
         for source, target, chance, amount, cost, obj in entries:
+            if source in RUNE_QUALITIES and target in RUNE_QUALITIES and RUNE_QUALITIES.index(target) <= RUNE_QUALITIES.index(source):
+                continue  # Rerolls have separate counts and are not upgrades.
             if (source not in RUNE_QUALITIES or target not in RUNE_QUALITIES
                     or not 0 <= chance <= 1 or amount != 9 or not 0 <= cost <= 2**31-1):
                 raise MemoryReadError('符文在线配方存在未适配的品质或概率。')
-            if RUNE_QUALITIES.index(target) <= RUNE_QUALITIES.index(source):
-                continue  # Never expose the set-to-set reroll to auto synthesis.
             if RUNE_QUALITIES.index(target) != RUNE_QUALITIES.index(source) + 1 or not chance:
                 raise MemoryReadError('符文升级配方与已核验的品质阶梯不一致。')
             recipes.append({'recipe_id': f'cube:{source}:{target}', 'input_quality': source,
@@ -728,7 +729,7 @@ class SynthesisRuntime:
         cloud = self._singleton(copy, 'CloudClient')
         ui = read.singleton('CubePanelUI')
         _, selections = self._cube_selections(read, ui)
-        idle = (not any(read.boolean(save + offset) for offset in (193, 194))
+        idle = (not any(read.boolean(save + field_offset(read, 'SaveSystem', offset)) for offset in (193, 194))
                 and not read.ptr(manager + 128) and not read.boolean(manager + 284)
                 and not copy.boolean(cloud + 289) and not copy.boolean(cloud + 290)
                 and not read.boolean(ui + 40) and not read.boolean(ui + 292) and not selections)

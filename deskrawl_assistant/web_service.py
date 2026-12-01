@@ -60,9 +60,10 @@ from .auction_service import AuctionServiceMixin
 from .manual_auction import ManualAuctionServiceMixin
 from .auction_tracking import AuctionTrackingMixin
 from .tray_status import TrayStatusMixin
+from .adaptation_service import AdaptationServiceMixin
 
 
-class AssistantService(TrayStatusMixin, AuctionTrackingMixin, ManualAuctionServiceMixin, AuctionServiceMixin, ManagedServiceMixin):
+class AssistantService(AdaptationServiceMixin, TrayStatusMixin, AuctionTrackingMixin, ManualAuctionServiceMixin, AuctionServiceMixin, ManagedServiceMixin):
     def __init__(self, client=None, config=None, *, game_lifecycle=None, steam_client_profile=None):
         self.catalog = load_catalog(BASE / 'data/game-catalog.json')
         tables = json.loads((BASE / 'data/game-catalog.json').read_text(encoding='utf-8'))['tables']
@@ -162,6 +163,10 @@ class AssistantService(TrayStatusMixin, AuctionTrackingMixin, ManualAuctionServi
         self.community = CommunityStats((self.config.parent if config else runtime_dir()) / 'community-stats.sqlite3',
             VERSION, provider=lambda: self.client.connected and not self.closed.is_set(),
             statistics_provider=lambda: self.client.statistics_snapshot())
+        self._init_adaptations()
+        if config is None:
+            self.adaptation_start('startup', startup=True)
+            self._start_adaptation_watch()
 
     def community_status(self):
         return self.community.status()
@@ -854,6 +859,7 @@ class AssistantService(TrayStatusMixin, AuctionTrackingMixin, ManualAuctionServi
                 'status':self.automation_status,'carriage':self._carriage_payload()}
             result['app_version'] = VERSION
             result['compatibility'] = dict(getattr(self.client,'compatibility',{'phase':'idle','message':'连接时自动检测游戏兼容性'}))
+            result['adaptation'] = self.adaptation_notice()
             result['managed'] = {'running':self.managed.running,'phase':self.managed.phase,'status':self.managed.status}
             result['manual_auction_availability'] = self.manual_auction_availability()
         # Projection work must not hold the service lock. Native operations
@@ -1085,6 +1091,14 @@ class AssistantService(TrayStatusMixin, AuctionTrackingMixin, ManualAuctionServi
             if kind not in ('observe','monitor','managed'): record('web_operation_finished', kind=kind)
         except Exception as exc:
             failure_traceback = traceback.format_exc()
+            if kind == 'connect':
+                from .game_compatibility import CompatibilityError
+                from .native_memory import MemoryReadError
+                if isinstance(exc, (MemoryReadError, KeyError, TypeError, ValidationError)):
+                    with self.guard:
+                        self._adaptation_connect_failed()
+                    if isinstance(exc, CompatibilityError) and self.adaptation_phase == 'idle':
+                        self.adaptation_start('check')
             if kind=='managed' and isinstance(exc,GameBusyError):
                 self._managed_defer(None,str(exc),'game_busy')
                 return
@@ -1468,6 +1482,10 @@ class AssistantService(TrayStatusMixin, AuctionTrackingMixin, ManualAuctionServi
         if monitor is not None and monitor is not threading.current_thread(): monitor.join()
         worker = self.worker
         if worker and worker is not threading.current_thread(): worker.join()
+        watcher = getattr(self, 'adaptation_watch_thread', None)
+        if watcher is not None and watcher is not threading.current_thread(): watcher.join()
+        task = getattr(self, 'adaptation_task', None)
+        if task is not None and task is not threading.current_thread(): task.join()
         if self.recommendation_thread and self.recommendation_thread is not threading.current_thread():
             self.recommendation_thread.join()
         if getattr(self, 'community', None) is not None: self.community.close()
@@ -1476,3 +1494,5 @@ class AssistantService(TrayStatusMixin, AuctionTrackingMixin, ManualAuctionServi
         if getattr(self, 'auction_coordinator', None) is not None: self.auction_coordinator.close()
         if getattr(self, 'native_steam_acceleration', None) is not None: self.native_steam_acceleration.close()
         self.client.close()
+        if getattr(self, 'adaptations', None) is not None:
+            self.adaptations.clear()

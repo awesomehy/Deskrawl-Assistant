@@ -8,6 +8,7 @@ import json
 import math
 
 from .paths import RESOURCE_ROOT
+from .game_data import read_game_json
 
 
 @lru_cache(maxsize=1)
@@ -15,14 +16,27 @@ def effect_catalog():
     data = json.loads((RESOURCE_ROOT/'data/loot-item-ui.json').read_text(encoding='utf-8'))
     if data.get('comparison_effects_schema') != 1:
         raise ValueError('装备属性特效目录尚未适配。')
-    return {'metadata':data['metadata_sha256'], 'assembly':data['comparison_game_assembly_sha256'],
+    return {'metadata':data.get('metadata_sha256'), 'assembly':data.get('comparison_game_assembly_sha256'),
+            'game_version':data.get('comparison_game_version'),
             'items':{name:row['comparison_effects'] for name,row in data['items'].items()
                      if row.get('comparison_effects')}}
 
 
 def effects_supported(profile):
     catalog = effect_catalog()
-    return (isinstance(profile, dict) and profile.get('metadataSha256') == catalog['metadata']
+    if catalog['game_version']:
+        try:
+            baseline = read_game_json(RESOURCE_ROOT / 'data/compatibility-baseline.json')
+            runtime = read_game_json(RESOURCE_ROOT / 'data/runtime-type-hints.json')
+        except (ValueError, OSError):
+            return False
+        return (baseline.get('game_version') == catalog['game_version']
+                and isinstance(profile, dict)
+                and all(isinstance(runtime.get(key), str) and len(runtime[key]) == 64
+                        and profile.get(key) == runtime[key]
+                        for key in ('metadataSha256', 'gameAssemblySha256')))
+    return (isinstance(profile, dict) and bool(catalog['metadata']) and bool(catalog['assembly'])
+            and profile.get('metadataSha256') == catalog['metadata']
             and profile.get('gameAssemblySha256') == catalog['assembly'])
 
 

@@ -48,7 +48,7 @@
       ],
       "effect_note": "符文属性随等级成长；此处显示1级基础值和每级成长，套装效果需满足件数。",
       "source_file": "resources.assets",
-      "source_path_id": 5435
+      "source_path_id": 5508
     },
     "HunterSetRune1_2": {
       "name": "设阱者的传承 II",
@@ -97,7 +97,7 @@
       ],
       "effect_note": "符文属性随等级成长；此处显示1级基础值和每级成长，套装效果需满足件数。",
       "source_file": "resources.assets",
-      "source_path_id": 5436
+      "source_path_id": 5509
     },
     "HunterSetRune1_3": {
       "name": "设阱者的传承 III",
@@ -151,7 +151,7 @@
       ],
       "effect_note": "符文属性随等级成长；此处显示1级基础值和每级成长，套装效果需满足件数。",
       "source_file": "resources.assets",
-      "source_path_id": 5437
+      "source_path_id": 5510
     },
     "HunterSetRune1_4": {
       "name": "设阱者的传承 IV",
@@ -205,7 +205,7 @@
       ],
       "effect_note": "符文属性随等级成长；此处显示1级基础值和每级成长，套装效果需满足件数。",
       "source_file": "resources.assets",
-      "source_path_id": 5438
+      "source_path_id": 5511
     },
     "HunterSetRune1_5": {
       "name": "设阱者的传承 V",
@@ -259,7 +259,7 @@
       ],
       "effect_note": "符文属性随等级成长；此处显示1级基础值和每级成长，套装效果需满足件数。",
       "source_file": "resources.assets",
-      "source_path_id": 5439
+      "source_path_id": 5512
     },
     "HunterSetRune1_6": {
       "name": "设阱者的传承 VI",
@@ -313,7 +313,7 @@
       ],
       "effect_note": "符文属性随等级成长；此处显示1级基础值和每级成长，套装效果需满足件数。",
       "source_file": "resources.assets",
-      "source_path_id": 5440
+      "source_path_id": 5513
     },
     "HunterSetRune2_1": {
       "name": "神射手的决心 I",
@@ -362,7 +362,7 @@
       ],
       "effect_note": "符文属性随等级成长；此处显示1级基础值和每级成长，套装效果需满足件数。",
       "source_file": "resources.assets",
-      "source_path_id": 5441
+      "source_path_id": 5514
     },
     "HunterSetRune2_2": {
       "name": "神射手的决心 II",
@@ -416,7 +416,7 @@
       ],
       "effect_note": "符文属性随等级成长；此处显示1级基础值和每级成长，套装效果需满足件数。",
       "source_file": "resources.assets",
-      "source_path_id": 5442
+      "source_path_id": 5515
     },
     "HunterSetRune2_3": {
       "name": "神射手的决心 III",
@@ -470,7 +470,7 @@
       ],
       "effect_note": "符文属性随等级成长；此处显示1级基础值和每级成长，套装效果需满足件数。",
       "source_file": "resources.assets",
-      "source_path_id": 5443
+      "source_path_id": 5516
     },
     "HunterSetRune2_4": {
       "name": "神射手的决心 IV",
@@ -524,7 +524,7 @@
       ],
       "effect_note": "符文属性随等级成长；此处显示1级基础值和每级成长，套装效果需满足件数。",
       "source_file": "resources.assets",
-      "source_path_id": 5444
+      "source_path_id": 5517
     },
     "HunterSetRune2_5": {
       "name": "神射手的决心 V",
@@ -578,7 +578,7 @@
       ],
       "effect_note": "符文属性随等级成长；此处显示1级基础值和每级成长，套装效果需满足件数。",
       "source_file": "resources.assets",
-      "source_path_id": 5445
+      "source_path_id": 5518
     },
     "HunterSetRune2_6": {
       "name": "神射手的决心 VI",
@@ -632,7 +632,7 @@
       ],
       "effect_note": "符文属性随等级成长；此处显示1级基础值和每级成长，套装效果需满足件数。",
       "source_file": "resources.assets",
-      "source_path_id": 5446
+      "source_path_id": 5519
     },
     "HunterSetRune3_1": {
       "name": "毒牙 I",
@@ -681,7 +681,7 @@
       ],
       "effect_note": "符文属性随等级成长；此处显示1级基础值和每级成长，套装效果需满足件数。",
       "source_file": "resources.assets",
-      "source_path_id": 5447
+      "source_path_id": 5520
     },
     "HunterSetRune3_2": {
       "name": "毒牙 II",
@@ -730,7 +730,7 @@
       ],
       "effect_note": "符文属性随等级成长；此处显示1级基础值和每级成长，套装效果需满足件数。",
       "source_file": "resources.assets",
-      "source_path_id": 5448
+      "source_path_id": 5521
     },
     "HunterSetRune3_3": {
       "name": "毒牙 III",
@@ -784,7 +784,7 @@
       ],
       "effect_note": "符文属性随等级成长；此处显示1级基础值和每级成长，套装效果需满足件数。",
       "source_file": "resources.assets",
-      "source_path_id": 5449
+      "source_path_id": 5522
     },
     "HunterSetRune3_4": {
       "name": "毒牙 IV",
@@ -838,7 +838,7 @@
       ],
       "effect_note": "符文属性随等级成长；此处显示1级基础值和每级成长，套装效果需满足件数。",
       "source_file": "resources.assets",
-      "source_path_id": 5450
+      "source_path_id": 5523
     },
     "HunterSetRune3_5": {
       "name": "毒牙 V",
@@ -892,7 +892,7 @@
       ],
       "effect_note": "符文属性随等级成长；此处显示1级基础值和每级成长，套装效果需满足件数。",
       "source_file": "resources.assets",
-      "source_path_id": 5451
+      "source_path_id": 5524
     },
     "HunterSetRune3_6": {
       "name": "毒牙 VI",
@@ -946,7 +946,7 @@
       ],
       "effect_note": "符文属性随等级成长；此处显示1级基础值和每级成长，套装效果需满足件数。",
       "source_file": "resources.assets",
-      "source_path_id": 5452
+      "source_path_id": 5525
     },
     "HunterSetRune4_1": {
       "name": "放血者之誓 I",
@@ -995,7 +995,7 @@
       ],
       "effect_note": "符文属性随等级成长；此处显示1级基础值和每级成长，套装效果需满足件数。",
       "source_file": "resources.assets",
-      "source_path_id": 5453
+      "source_path_id": 5526
     },
     "HunterSetRune4_2": {
       "name": "放血者之誓 II",
@@ -1060,7 +1060,7 @@
       ],
       "effect_note": "符文属性随等级成长；此处显示1级基础值和每级成长，套装效果需满足件数。",
       "source_file": "resources.assets",
-      "source_path_id": 5454
+      "source_path_id": 5527
     },
     "HunterSetRune4_3": {
       "name": "放血者之誓 III",
@@ -1114,7 +1114,7 @@
       ],
       "effect_note": "符文属性随等级成长；此处显示1级基础值和每级成长，套装效果需满足件数。",
       "source_file": "resources.assets",
-      "source_path_id": 5455
+      "source_path_id": 5528
     },
     "HunterSetRune4_4": {
       "name": "放血者之誓 IV",
@@ -1168,7 +1168,7 @@
       ],
       "effect_note": "符文属性随等级成长；此处显示1级基础值和每级成长，套装效果需满足件数。",
       "source_file": "resources.assets",
-      "source_path_id": 5456
+      "source_path_id": 5529
     },
     "HunterSetRune4_5": {
       "name": "放血者之誓 V",
@@ -1222,7 +1222,7 @@
       ],
       "effect_note": "符文属性随等级成长；此处显示1级基础值和每级成长，套装效果需满足件数。",
       "source_file": "resources.assets",
-      "source_path_id": 5457
+      "source_path_id": 5530
     },
     "HunterSetRune4_6": {
       "name": "放血者之誓 VI",
@@ -1276,7 +1276,7 @@
       ],
       "effect_note": "符文属性随等级成长；此处显示1级基础值和每级成长，套装效果需满足件数。",
       "source_file": "resources.assets",
-      "source_path_id": 5458
+      "source_path_id": 5531
     },
     "HunterSetRune5_1": {
       "name": "星界箭袋 I",
@@ -1319,13 +1319,13 @@
           "title": "6 件套效果",
           "values": [],
           "texts": [
-            "每第4次多重射击发射星界箭矢，命中必定暴击，并获得三倍暴击伤害加成。"
+            "每第3次多重射击发射星界箭矢，命中必定暴击，并获得四倍暴击伤害加成。"
           ]
         }
       ],
       "effect_note": "符文属性随等级成长；此处显示1级基础值和每级成长，套装效果需满足件数。",
       "source_file": "resources.assets",
-      "source_path_id": 5459
+      "source_path_id": 5532
     },
     "HunterSetRune5_2": {
       "name": "星界箭袋 II",
@@ -1384,13 +1384,13 @@
           "title": "6 件套效果",
           "values": [],
           "texts": [
-            "每第4次多重射击发射星界箭矢，命中必定暴击，并获得三倍暴击伤害加成。"
+            "每第3次多重射击发射星界箭矢，命中必定暴击，并获得四倍暴击伤害加成。"
           ]
         }
       ],
       "effect_note": "符文属性随等级成长；此处显示1级基础值和每级成长，套装效果需满足件数。",
       "source_file": "resources.assets",
-      "source_path_id": 5460
+      "source_path_id": 5533
     },
     "HunterSetRune5_3": {
       "name": "星界箭袋 III",
@@ -1438,13 +1438,13 @@
           "title": "6 件套效果",
           "values": [],
           "texts": [
-            "每第4次多重射击发射星界箭矢，命中必定暴击，并获得三倍暴击伤害加成。"
+            "每第3次多重射击发射星界箭矢，命中必定暴击，并获得四倍暴击伤害加成。"
           ]
         }
       ],
       "effect_note": "符文属性随等级成长；此处显示1级基础值和每级成长，套装效果需满足件数。",
       "source_file": "resources.assets",
-      "source_path_id": 5461
+      "source_path_id": 5534
     },
     "HunterSetRune5_4": {
       "name": "星界箭袋 IV",
@@ -1492,13 +1492,13 @@
           "title": "6 件套效果",
           "values": [],
           "texts": [
-            "每第4次多重射击发射星界箭矢，命中必定暴击，并获得三倍暴击伤害加成。"
+            "每第3次多重射击发射星界箭矢，命中必定暴击，并获得四倍暴击伤害加成。"
           ]
         }
       ],
       "effect_note": "符文属性随等级成长；此处显示1级基础值和每级成长，套装效果需满足件数。",
       "source_file": "resources.assets",
-      "source_path_id": 5462
+      "source_path_id": 5535
     },
     "HunterSetRune5_5": {
       "name": "星界箭袋 V",
@@ -1546,13 +1546,13 @@
           "title": "6 件套效果",
           "values": [],
           "texts": [
-            "每第4次多重射击发射星界箭矢，命中必定暴击，并获得三倍暴击伤害加成。"
+            "每第3次多重射击发射星界箭矢，命中必定暴击，并获得四倍暴击伤害加成。"
           ]
         }
       ],
       "effect_note": "符文属性随等级成长；此处显示1级基础值和每级成长，套装效果需满足件数。",
       "source_file": "resources.assets",
-      "source_path_id": 5463
+      "source_path_id": 5536
     },
     "HunterSetRune5_6": {
       "name": "星界箭袋 VI",
@@ -1600,13 +1600,13 @@
           "title": "6 件套效果",
           "values": [],
           "texts": [
-            "每第4次多重射击发射星界箭矢，命中必定暴击，并获得三倍暴击伤害加成。"
+            "每第3次多重射击发射星界箭矢，命中必定暴击，并获得四倍暴击伤害加成。"
           ]
         }
       ],
       "effect_note": "符文属性随等级成长；此处显示1级基础值和每级成长，套装效果需满足件数。",
       "source_file": "resources.assets",
-      "source_path_id": 5464
+      "source_path_id": 5537
     },
     "LegendaryRune_HunterBasicAttack1": {
       "name": "毒箭符文 (宏伟)",
@@ -1643,7 +1643,7 @@
       ],
       "effect_note": "符文属性随等级成长；此处显示1级基础值和每级成长，套装效果需满足件数。",
       "source_file": "resources.assets",
-      "source_path_id": 5465
+      "source_path_id": 5538
     },
     "LegendaryRune_HunterBasicAttack2": {
       "name": "奥术炸弹符文 (宏伟)",
@@ -1680,7 +1680,7 @@
       ],
       "effect_note": "符文属性随等级成长；此处显示1级基础值和每级成长，套装效果需满足件数。",
       "source_file": "resources.assets",
-      "source_path_id": 5466
+      "source_path_id": 5539
     },
     "LegendaryRune_HunterBasicAttack3": {
       "name": "飞刀连击符文 (宏伟)",
@@ -1717,7 +1717,7 @@
       ],
       "effect_note": "符文属性随等级成长；此处显示1级基础值和每级成长，套装效果需满足件数。",
       "source_file": "resources.assets",
-      "source_path_id": 5467
+      "source_path_id": 5540
     },
     "LegendaryRune_HunterBasicAttack4": {
       "name": "二连矢符文 (宏伟)",
@@ -1754,7 +1754,7 @@
       ],
       "effect_note": "符文属性随等级成长；此处显示1级基础值和每级成长，套装效果需满足件数。",
       "source_file": "resources.assets",
-      "source_path_id": 5468
+      "source_path_id": 5541
     },
     "LegendaryRune_HunterHeavyAttack1": {
       "name": "稳固射击符文 (宏伟)",
@@ -1791,7 +1791,7 @@
       ],
       "effect_note": "符文属性随等级成长；此处显示1级基础值和每级成长，套装效果需满足件数。",
       "source_file": "resources.assets",
-      "source_path_id": 5469
+      "source_path_id": 5542
     },
     "LegendaryRune_HunterHeavyAttack2": {
       "name": "多重射击符文 (宏伟)",
@@ -1828,7 +1828,7 @@
       ],
       "effect_note": "符文属性随等级成长；此处显示1级基础值和每级成长，套装效果需满足件数。",
       "source_file": "resources.assets",
-      "source_path_id": 5470
+      "source_path_id": 5543
     },
     "LegendaryRune_HunterHeavyAttack3": {
       "name": "急速射击符文 (宏伟)",
@@ -1865,7 +1865,7 @@
       ],
       "effect_note": "符文属性随等级成长；此处显示1级基础值和每级成长，套装效果需满足件数。",
       "source_file": "resources.assets",
-      "source_path_id": 5471
+      "source_path_id": 5544
     },
     "LegendaryRune_HunterHeavyAttack4": {
       "name": "剧毒弹符文 (宏伟)",
@@ -1902,7 +1902,7 @@
       ],
       "effect_note": "符文属性随等级成长；此处显示1级基础值和每级成长，套装效果需满足件数。",
       "source_file": "resources.assets",
-      "source_path_id": 5472
+      "source_path_id": 5545
     },
     "LegendaryRune_HunterSpecial1": {
       "name": "毒陷阱符文 (宏伟)",
@@ -1939,7 +1939,7 @@
       ],
       "effect_note": "符文属性随等级成长；此处显示1级基础值和每级成长，套装效果需满足件数。",
       "source_file": "resources.assets",
-      "source_path_id": 5473
+      "source_path_id": 5546
     },
     "LegendaryRune_HunterSpecial2": {
       "name": "冲击波符文 (宏伟)",
@@ -1976,7 +1976,7 @@
       ],
       "effect_note": "符文属性随等级成长；此处显示1级基础值和每级成长，套装效果需满足件数。",
       "source_file": "resources.assets",
-      "source_path_id": 5474
+      "source_path_id": 5547
     },
     "LegendaryRune_HunterSpecial3": {
       "name": "奥术陷阱符文 (宏伟)",
@@ -2013,7 +2013,7 @@
       ],
       "effect_note": "符文属性随等级成长；此处显示1级基础值和每级成长，套装效果需满足件数。",
       "source_file": "resources.assets",
-      "source_path_id": 5475
+      "source_path_id": 5548
     },
     "LegendaryRune_HunterSpecial4": {
       "name": "奥术箭雨符文 (宏伟)",
@@ -2050,7 +2050,7 @@
       ],
       "effect_note": "符文属性随等级成长；此处显示1级基础值和每级成长，套装效果需满足件数。",
       "source_file": "resources.assets",
-      "source_path_id": 5476
+      "source_path_id": 5549
     },
     "LegendaryRune_HunterSpecial5": {
       "name": "幻影形态符文 (宏伟)",
@@ -2087,7 +2087,7 @@
       ],
       "effect_note": "符文属性随等级成长；此处显示1级基础值和每级成长，套装效果需满足件数。",
       "source_file": "resources.assets",
-      "source_path_id": 5477
+      "source_path_id": 5550
     },
     "LegendaryRune_HunterSpecial6": {
       "name": "照明弹符文 (宏伟)",
@@ -2124,7 +2124,7 @@
       ],
       "effect_note": "符文属性随等级成长；此处显示1级基础值和每级成长，套装效果需满足件数。",
       "source_file": "resources.assets",
-      "source_path_id": 5478
+      "source_path_id": 5551
     },
     "LegendaryRune_MonkBasicAttack1": {
       "name": "三重击符文 (宏伟)",
@@ -2161,7 +2161,7 @@
       ],
       "effect_note": "符文属性随等级成长；此处显示1级基础值和每级成长，套装效果需满足件数。",
       "source_file": "resources.assets",
-      "source_path_id": 5479
+      "source_path_id": 5552
     },
     "LegendaryRune_MonkBasicAttack2": {
       "name": "怒拳符文 (宏伟)",
@@ -2198,7 +2198,7 @@
       ],
       "effect_note": "符文属性随等级成长；此处显示1级基础值和每级成长，套装效果需满足件数。",
       "source_file": "resources.assets",
-      "source_path_id": 5480
+      "source_path_id": 5553
     },
     "LegendaryRune_MonkBasicAttack3": {
       "name": "震地击符文 (宏伟)",
@@ -2235,7 +2235,7 @@
       ],
       "effect_note": "符文属性随等级成长；此处显示1级基础值和每级成长，套装效果需满足件数。",
       "source_file": "resources.assets",
-      "source_path_id": 5481
+      "source_path_id": 5554
     },
     "LegendaryRune_MonkBasicAttack4": {
       "name": "气弹符文 (宏伟)",
@@ -2272,7 +2272,7 @@
       ],
       "effect_note": "符文属性随等级成长；此处显示1级基础值和每级成长，套装效果需满足件数。",
       "source_file": "resources.assets",
-      "source_path_id": 5482
+      "source_path_id": 5555
     },
     "LegendaryRune_MonkHeavyAttack1": {
       "name": "圣裁之击符文 (宏伟)",
@@ -2309,7 +2309,7 @@
       ],
       "effect_note": "符文属性随等级成长；此处显示1级基础值和每级成长，套装效果需满足件数。",
       "source_file": "resources.assets",
-      "source_path_id": 5483
+      "source_path_id": 5556
     },
     "LegendaryRune_MonkHeavyAttack2": {
       "name": "穿刺突进符文 (宏伟)",
@@ -2346,7 +2346,7 @@
       ],
       "effect_note": "符文属性随等级成长；此处显示1级基础值和每级成长，套装效果需满足件数。",
       "source_file": "resources.assets",
-      "source_path_id": 5484
+      "source_path_id": 5557
     },
     "LegendaryRune_MonkHeavyAttack3": {
       "name": "旋风棍式符文 (宏伟)",
@@ -2383,7 +2383,7 @@
       ],
       "effect_note": "符文属性随等级成长；此处显示1级基础值和每级成长，套装效果需满足件数。",
       "source_file": "resources.assets",
-      "source_path_id": 5485
+      "source_path_id": 5558
     },
     "LegendaryRune_MonkHeavyAttack4": {
       "name": "双金掌符文 (宏伟)",
@@ -2420,7 +2420,7 @@
       ],
       "effect_note": "符文属性随等级成长；此处显示1级基础值和每级成长，套装效果需满足件数。",
       "source_file": "resources.assets",
-      "source_path_id": 5486
+      "source_path_id": 5559
     },
     "LegendaryRune_MonkSpecial1": {
       "name": "神圣法球符文 (宏伟)",
@@ -2457,7 +2457,7 @@
       ],
       "effect_note": "符文属性随等级成长；此处显示1级基础值和每级成长，套装效果需满足件数。",
       "source_file": "resources.assets",
-      "source_path_id": 5487
+      "source_path_id": 5560
     },
     "LegendaryRune_MonkSpecial2": {
       "name": "灵气涌流符文 (宏伟)",
@@ -2494,7 +2494,7 @@
       ],
       "effect_note": "符文属性随等级成长；此处显示1级基础值和每级成长，套装效果需满足件数。",
       "source_file": "resources.assets",
-      "source_path_id": 5488
+      "source_path_id": 5561
     },
     "LegendaryRune_MonkSpecial3": {
       "name": "冲锋符文 (宏伟)",
@@ -2531,7 +2531,7 @@
       ],
       "effect_note": "符文属性随等级成长；此处显示1级基础值和每级成长，套装效果需满足件数。",
       "source_file": "resources.assets",
-      "source_path_id": 5489
+      "source_path_id": 5562
     },
     "LegendaryRune_MonkSpecial4": {
       "name": "灵体分身符文 (宏伟)",
@@ -2568,7 +2568,7 @@
       ],
       "effect_note": "符文属性随等级成长；此处显示1级基础值和每级成长，套装效果需满足件数。",
       "source_file": "resources.assets",
-      "source_path_id": 5490
+      "source_path_id": 5563
     },
     "LegendaryRune_MonkSpecial5": {
       "name": "踏风步符文 (宏伟)",
@@ -2605,7 +2605,7 @@
       ],
       "effect_note": "符文属性随等级成长；此处显示1级基础值和每级成长，套装效果需满足件数。",
       "source_file": "resources.assets",
-      "source_path_id": 5491
+      "source_path_id": 5564
     },
     "LegendaryRune_MonkSpecial6": {
       "name": "神圣雷霆符文 (宏伟)",
@@ -2642,7 +2642,7 @@
       ],
       "effect_note": "符文属性随等级成长；此处显示1级基础值和每级成长，套装效果需满足件数。",
       "source_file": "resources.assets",
-      "source_path_id": 5492
+      "source_path_id": 5565
     },
     "LegendaryRune_SorcererBasicAttack1": {
       "name": "火球符文 (宏伟)",
@@ -2679,7 +2679,7 @@
       ],
       "effect_note": "符文属性随等级成长；此处显示1级基础值和每级成长，套装效果需满足件数。",
       "source_file": "resources.assets",
-      "source_path_id": 5493
+      "source_path_id": 5566
     },
     "LegendaryRune_SorcererBasicAttack2": {
       "name": "冰碎片符文 (宏伟)",
@@ -2716,7 +2716,7 @@
       ],
       "effect_note": "符文属性随等级成长；此处显示1级基础值和每级成长，套装效果需满足件数。",
       "source_file": "resources.assets",
-      "source_path_id": 5494
+      "source_path_id": 5567
     },
     "LegendaryRune_SorcererBasicAttack3": {
       "name": "电击符文 (宏伟)",
@@ -2753,7 +2753,7 @@
       ],
       "effect_note": "符文属性随等级成长；此处显示1级基础值和每级成长，套装效果需满足件数。",
       "source_file": "resources.assets",
-      "source_path_id": 5495
+      "source_path_id": 5568
     },
     "LegendaryRune_SorcererBasicAttack4": {
       "name": "烈焰雷电符文 (宏伟)",
@@ -2790,7 +2790,7 @@
       ],
       "effect_note": "符文属性随等级成长；此处显示1级基础值和每级成长，套装效果需满足件数。",
       "source_file": "resources.assets",
-      "source_path_id": 5496
+      "source_path_id": 5569
     },
     "LegendaryRune_SorcererSpecial1": {
       "name": "冰霜新星符文 (宏伟)",
@@ -2827,7 +2827,7 @@
       ],
       "effect_note": "符文属性随等级成长；此处显示1级基础值和每级成长，套装效果需满足件数。",
       "source_file": "resources.assets",
-      "source_path_id": 5497
+      "source_path_id": 5570
     },
     "LegendaryRune_SorcererSpecial2": {
       "name": "火元素符文 (宏伟)",
@@ -2864,7 +2864,7 @@
       ],
       "effect_note": "符文属性随等级成长；此处显示1级基础值和每级成长，套装效果需满足件数。",
       "source_file": "resources.assets",
-      "source_path_id": 5498
+      "source_path_id": 5571
     },
     "LegendaryRune_SorcererSpecial3": {
       "name": "寒冰屏障符文 (宏伟)",
@@ -2901,7 +2901,7 @@
       ],
       "effect_note": "符文属性随等级成长；此处显示1级基础值和每级成长，套装效果需满足件数。",
       "source_file": "resources.assets",
-      "source_path_id": 5499
+      "source_path_id": 5572
     },
     "LegendaryRune_SorcererSpecial4": {
       "name": "火陨石符文 (宏伟)",
@@ -2938,7 +2938,7 @@
       ],
       "effect_note": "符文属性随等级成长；此处显示1级基础值和每级成长，套装效果需满足件数。",
       "source_file": "resources.assets",
-      "source_path_id": 5500
+      "source_path_id": 5573
     },
     "LegendaryRune_SorcererSpecial5": {
       "name": "烈焰光环符文 (宏伟)",
@@ -2975,7 +2975,7 @@
       ],
       "effect_note": "符文属性随等级成长；此处显示1级基础值和每级成长，套装效果需满足件数。",
       "source_file": "resources.assets",
-      "source_path_id": 5501
+      "source_path_id": 5574
     },
     "LegendaryRune_SorcererSpecial6": {
       "name": "雷云符文 (宏伟)",
@@ -3012,7 +3012,7 @@
       ],
       "effect_note": "符文属性随等级成长；此处显示1级基础值和每级成长，套装效果需满足件数。",
       "source_file": "resources.assets",
-      "source_path_id": 5502
+      "source_path_id": 5575
     },
     "LegendaryRune_SorcererStrongAttack1": {
       "name": "烈焰吐息符文 (宏伟)",
@@ -3049,7 +3049,7 @@
       ],
       "effect_note": "符文属性随等级成长；此处显示1级基础值和每级成长，套装效果需满足件数。",
       "source_file": "resources.assets",
-      "source_path_id": 5503
+      "source_path_id": 5576
     },
     "LegendaryRune_SorcererStrongAttack2": {
       "name": "冰陨石符文 (宏伟)",
@@ -3086,7 +3086,7 @@
       ],
       "effect_note": "符文属性随等级成长；此处显示1级基础值和每级成长，套装效果需满足件数。",
       "source_file": "resources.assets",
-      "source_path_id": 5504
+      "source_path_id": 5577
     },
     "LegendaryRune_SorcererStrongAttack3": {
       "name": "闪电风暴符文 (宏伟)",
@@ -3123,7 +3123,7 @@
       ],
       "effect_note": "符文属性随等级成长；此处显示1级基础值和每级成长，套装效果需满足件数。",
       "source_file": "resources.assets",
-      "source_path_id": 5505
+      "source_path_id": 5578
     },
     "LegendaryRune_SorcererStrongAttack4": {
       "name": "冰霜光束符文 (宏伟)",
@@ -3160,7 +3160,7 @@
       ],
       "effect_note": "符文属性随等级成长；此处显示1级基础值和每级成长，套装效果需满足件数。",
       "source_file": "resources.assets",
-      "source_path_id": 5506
+      "source_path_id": 5579
     },
     "LegendaryRune_WarriorBasicAttack": {
       "name": "英勇打击符文 (宏伟)",
@@ -3197,7 +3197,7 @@
       ],
       "effect_note": "符文属性随等级成长；此处显示1级基础值和每级成长，套装效果需满足件数。",
       "source_file": "resources.assets",
-      "source_path_id": 5507
+      "source_path_id": 5580
     },
     "LegendaryRune_WarriorBasicAttack2": {
       "name": "横扫符文 (宏伟)",
@@ -3234,7 +3234,7 @@
       ],
       "effect_note": "符文属性随等级成长；此处显示1级基础值和每级成长，套装效果需满足件数。",
       "source_file": "resources.assets",
-      "source_path_id": 5508
+      "source_path_id": 5581
     },
     "LegendaryRune_WarriorBasicAttack3": {
       "name": "血刃打击符文 (宏伟)",
@@ -3271,7 +3271,7 @@
       ],
       "effect_note": "符文属性随等级成长；此处显示1级基础值和每级成长，套装效果需满足件数。",
       "source_file": "resources.assets",
-      "source_path_id": 5509
+      "source_path_id": 5582
     },
     "LegendaryRune_WarriorBasicAttack4": {
       "name": "稳固打击符文 (宏伟)",
@@ -3308,7 +3308,7 @@
       ],
       "effect_note": "符文属性随等级成长；此处显示1级基础值和每级成长，套装效果需满足件数。",
       "source_file": "resources.assets",
-      "source_path_id": 5510
+      "source_path_id": 5583
     },
     "LegendaryRune_WarriorHeavyAttack1": {
       "name": "烈焰打击符文 (宏伟)",
@@ -3345,7 +3345,7 @@
       ],
       "effect_note": "符文属性随等级成长；此处显示1级基础值和每级成长，套装效果需满足件数。",
       "source_file": "resources.assets",
-      "source_path_id": 5511
+      "source_path_id": 5584
     },
     "LegendaryRune_WarriorHeavyAttack2": {
       "name": "半月斩符文 (宏伟)",
@@ -3382,7 +3382,7 @@
       ],
       "effect_note": "符文属性随等级成长；此处显示1级基础值和每级成长，套装效果需满足件数。",
       "source_file": "resources.assets",
-      "source_path_id": 5512
+      "source_path_id": 5585
     },
     "LegendaryRune_WarriorHeavyAttack3": {
       "name": "旋风斩符文 (宏伟)",
@@ -3419,7 +3419,7 @@
       ],
       "effect_note": "符文属性随等级成长；此处显示1级基础值和每级成长，套装效果需满足件数。",
       "source_file": "resources.assets",
-      "source_path_id": 5513
+      "source_path_id": 5586
     },
     "LegendaryRune_WarriorHeavyAttack4": {
       "name": "裂血连击符文 (宏伟)",
@@ -3456,7 +3456,7 @@
       ],
       "effect_note": "符文属性随等级成长；此处显示1级基础值和每级成长，套装效果需满足件数。",
       "source_file": "resources.assets",
-      "source_path_id": 5514
+      "source_path_id": 5587
     },
     "LegendaryRune_WarriorRageShield": {
       "name": "狂怒护盾符文 (宏伟)",
@@ -3493,7 +3493,7 @@
       ],
       "effect_note": "符文属性随等级成长；此处显示1级基础值和每级成长，套装效果需满足件数。",
       "source_file": "resources.assets",
-      "source_path_id": 5515
+      "source_path_id": 5588
     },
     "LegendaryRune_WarriorRageShout": {
       "name": "怒吼符文 (宏伟)",
@@ -3530,7 +3530,7 @@
       ],
       "effect_note": "符文属性随等级成长；此处显示1级基础值和每级成长，套装效果需满足件数。",
       "source_file": "resources.assets",
-      "source_path_id": 5516
+      "source_path_id": 5589
     },
     "LegendaryRune_WarriorSpecial3": {
       "name": "夺命钩爪符文 (宏伟)",
@@ -3567,7 +3567,7 @@
       ],
       "effect_note": "符文属性随等级成长；此处显示1级基础值和每级成长，套装效果需满足件数。",
       "source_file": "resources.assets",
-      "source_path_id": 5517
+      "source_path_id": 5590
     },
     "LegendaryRune_WarriorSpecial4": {
       "name": "裂地击符文 (宏伟)",
@@ -3604,7 +3604,7 @@
       ],
       "effect_note": "符文属性随等级成长；此处显示1级基础值和每级成长，套装效果需满足件数。",
       "source_file": "resources.assets",
-      "source_path_id": 5518
+      "source_path_id": 5591
     },
     "LegendaryRune_WarriorSpecial5": {
       "name": "铁棘符文 (宏伟)",
@@ -3641,7 +3641,7 @@
       ],
       "effect_note": "符文属性随等级成长；此处显示1级基础值和每级成长，套装效果需满足件数。",
       "source_file": "resources.assets",
-      "source_path_id": 5519
+      "source_path_id": 5592
     },
     "LegendaryRune_WarriorSpecial6": {
       "name": "熔铸之力符文 (宏伟)",
@@ -3678,7 +3678,7 @@
       ],
       "effect_note": "符文属性随等级成长；此处显示1级基础值和每级成长，套装效果需满足件数。",
       "source_file": "resources.assets",
-      "source_path_id": 5520
+      "source_path_id": 5593
     },
     "MonkSetRune1_1": {
       "name": "百手符文 (I)",
@@ -3727,7 +3727,7 @@
       ],
       "effect_note": "符文属性随等级成长；此处显示1级基础值和每级成长，套装效果需满足件数。",
       "source_file": "resources.assets",
-      "source_path_id": 5521
+      "source_path_id": 5594
     },
     "MonkSetRune1_2": {
       "name": "百手符文 (II)",
@@ -3792,7 +3792,7 @@
       ],
       "effect_note": "符文属性随等级成长；此处显示1级基础值和每级成长，套装效果需满足件数。",
       "source_file": "resources.assets",
-      "source_path_id": 5522
+      "source_path_id": 5595
     },
     "MonkSetRune1_3": {
       "name": "百手符文 (III)",
@@ -3846,7 +3846,7 @@
       ],
       "effect_note": "符文属性随等级成长；此处显示1级基础值和每级成长，套装效果需满足件数。",
       "source_file": "resources.assets",
-      "source_path_id": 5523
+      "source_path_id": 5596
     },
     "MonkSetRune1_4": {
       "name": "百手符文 (IV)",
@@ -3900,7 +3900,7 @@
       ],
       "effect_note": "符文属性随等级成长；此处显示1级基础值和每级成长，套装效果需满足件数。",
       "source_file": "resources.assets",
-      "source_path_id": 5524
+      "source_path_id": 5597
     },
     "MonkSetRune1_5": {
       "name": "百手符文 (V)",
@@ -3954,7 +3954,7 @@
       ],
       "effect_note": "符文属性随等级成长；此处显示1级基础值和每级成长，套装效果需满足件数。",
       "source_file": "resources.assets",
-      "source_path_id": 5525
+      "source_path_id": 5598
     },
     "MonkSetRune1_6": {
       "name": "百手符文 (VI)",
@@ -4008,7 +4008,7 @@
       ],
       "effect_note": "符文属性随等级成长；此处显示1级基础值和每级成长，套装效果需满足件数。",
       "source_file": "resources.assets",
-      "source_path_id": 5526
+      "source_path_id": 5599
     },
     "MonkSetRune2_1": {
       "name": "九天轮符文 (I)",
@@ -4051,13 +4051,13 @@
           "title": "6 件套效果",
           "values": [],
           "texts": [
-            "神圣法球持续时间结束时不再消散，而是脱离轨道飞向最近的敌人，在3米范围内爆开，造成相当于300%武器伤害的闪电伤害。"
+            "神圣法球持续时间结束时不再消散，而是脱离轨道飞向最近的敌人，在3米范围内爆开，造成相当于450%武器伤害的闪电伤害，并对命中的敌人施加[恍惚]。"
           ]
         }
       ],
       "effect_note": "符文属性随等级成长；此处显示1级基础值和每级成长，套装效果需满足件数。",
       "source_file": "resources.assets",
-      "source_path_id": 5527
+      "source_path_id": 5600
     },
     "MonkSetRune2_2": {
       "name": "九天轮符文 (II)",
@@ -4116,13 +4116,13 @@
           "title": "6 件套效果",
           "values": [],
           "texts": [
-            "神圣法球持续时间结束时不再消散，而是脱离轨道飞向最近的敌人，在3米范围内爆开，造成相当于300%武器伤害的闪电伤害。"
+            "神圣法球持续时间结束时不再消散，而是脱离轨道飞向最近的敌人，在3米范围内爆开，造成相当于450%武器伤害的闪电伤害，并对命中的敌人施加[恍惚]。"
           ]
         }
       ],
       "effect_note": "符文属性随等级成长；此处显示1级基础值和每级成长，套装效果需满足件数。",
       "source_file": "resources.assets",
-      "source_path_id": 5528
+      "source_path_id": 5601
     },
     "MonkSetRune2_3": {
       "name": "九天轮符文 (III)",
@@ -4170,13 +4170,13 @@
           "title": "6 件套效果",
           "values": [],
           "texts": [
-            "神圣法球持续时间结束时不再消散，而是脱离轨道飞向最近的敌人，在3米范围内爆开，造成相当于300%武器伤害的闪电伤害。"
+            "神圣法球持续时间结束时不再消散，而是脱离轨道飞向最近的敌人，在3米范围内爆开，造成相当于450%武器伤害的闪电伤害，并对命中的敌人施加[恍惚]。"
           ]
         }
       ],
       "effect_note": "符文属性随等级成长；此处显示1级基础值和每级成长，套装效果需满足件数。",
       "source_file": "resources.assets",
-      "source_path_id": 5529
+      "source_path_id": 5602
     },
     "MonkSetRune2_4": {
       "name": "九天轮符文 (IV)",
@@ -4224,13 +4224,13 @@
           "title": "6 件套效果",
           "values": [],
           "texts": [
-            "神圣法球持续时间结束时不再消散，而是脱离轨道飞向最近的敌人，在3米范围内爆开，造成相当于300%武器伤害的闪电伤害。"
+            "神圣法球持续时间结束时不再消散，而是脱离轨道飞向最近的敌人，在3米范围内爆开，造成相当于450%武器伤害的闪电伤害，并对命中的敌人施加[恍惚]。"
           ]
         }
       ],
       "effect_note": "符文属性随等级成长；此处显示1级基础值和每级成长，套装效果需满足件数。",
       "source_file": "resources.assets",
-      "source_path_id": 5530
+      "source_path_id": 5603
     },
     "MonkSetRune2_5": {
       "name": "九天轮符文 (V)",
@@ -4278,13 +4278,13 @@
           "title": "6 件套效果",
           "values": [],
           "texts": [
-            "神圣法球持续时间结束时不再消散，而是脱离轨道飞向最近的敌人，在3米范围内爆开，造成相当于300%武器伤害的闪电伤害。"
+            "神圣法球持续时间结束时不再消散，而是脱离轨道飞向最近的敌人，在3米范围内爆开，造成相当于450%武器伤害的闪电伤害，并对命中的敌人施加[恍惚]。"
           ]
         }
       ],
       "effect_note": "符文属性随等级成长；此处显示1级基础值和每级成长，套装效果需满足件数。",
       "source_file": "resources.assets",
-      "source_path_id": 5531
+      "source_path_id": 5604
     },
     "MonkSetRune2_6": {
       "name": "九天轮符文 (VI)",
@@ -4332,13 +4332,13 @@
           "title": "6 件套效果",
           "values": [],
           "texts": [
-            "神圣法球持续时间结束时不再消散，而是脱离轨道飞向最近的敌人，在3米范围内爆开，造成相当于300%武器伤害的闪电伤害。"
+            "神圣法球持续时间结束时不再消散，而是脱离轨道飞向最近的敌人，在3米范围内爆开，造成相当于450%武器伤害的闪电伤害，并对命中的敌人施加[恍惚]。"
           ]
         }
       ],
       "effect_note": "符文属性随等级成长；此处显示1级基础值和每级成长，套装效果需满足件数。",
       "source_file": "resources.assets",
-      "source_path_id": 5532
+      "source_path_id": 5605
     },
     "MonkSetRune3_1": {
       "name": "蛇信符文 (I)",
@@ -4387,7 +4387,7 @@
       ],
       "effect_note": "符文属性随等级成长；此处显示1级基础值和每级成长，套装效果需满足件数。",
       "source_file": "resources.assets",
-      "source_path_id": 5533
+      "source_path_id": 5606
     },
     "MonkSetRune3_2": {
       "name": "蛇信符文 (II)",
@@ -4452,7 +4452,7 @@
       ],
       "effect_note": "符文属性随等级成长；此处显示1级基础值和每级成长，套装效果需满足件数。",
       "source_file": "resources.assets",
-      "source_path_id": 5534
+      "source_path_id": 5607
     },
     "MonkSetRune3_3": {
       "name": "蛇信符文 (III)",
@@ -4506,7 +4506,7 @@
       ],
       "effect_note": "符文属性随等级成长；此处显示1级基础值和每级成长，套装效果需满足件数。",
       "source_file": "resources.assets",
-      "source_path_id": 5535
+      "source_path_id": 5608
     },
     "MonkSetRune3_4": {
       "name": "蛇信符文 (IV)",
@@ -4560,7 +4560,7 @@
       ],
       "effect_note": "符文属性随等级成长；此处显示1级基础值和每级成长，套装效果需满足件数。",
       "source_file": "resources.assets",
-      "source_path_id": 5536
+      "source_path_id": 5609
     },
     "MonkSetRune3_5": {
       "name": "蛇信符文 (V)",
@@ -4614,7 +4614,7 @@
       ],
       "effect_note": "符文属性随等级成长；此处显示1级基础值和每级成长，套装效果需满足件数。",
       "source_file": "resources.assets",
-      "source_path_id": 5537
+      "source_path_id": 5610
     },
     "MonkSetRune3_6": {
       "name": "蛇信符文 (VI)",
@@ -4668,7 +4668,7 @@
       ],
       "effect_note": "符文属性随等级成长；此处显示1级基础值和每级成长，套装效果需满足件数。",
       "source_file": "resources.assets",
-      "source_path_id": 5538
+      "source_path_id": 5611
     },
     "MonkSetRune4_1": {
       "name": "天穹汇聚符文 (I)",
@@ -4704,20 +4704,20 @@
           "title": "4 件套效果",
           "values": [],
           "texts": [
-            "神圣雷霆的脉冲速度提高50%。引导神圣雷霆时，受到的伤害降低25%。"
+            "神圣雷霆的脉冲速度提高50%。引导神圣雷霆时，受到的伤害降低35%。"
           ]
         },
         {
           "title": "6 件套效果",
           "values": [],
           "texts": [
-            "神圣雷霆每次脉冲消耗65点法力，每剩余1%法力，造成的伤害额外提高2%。"
+            "神圣雷霆每次脉冲消耗30点法力，每剩余1%法力，造成的伤害额外提高4%。"
           ]
         }
       ],
       "effect_note": "符文属性随等级成长；此处显示1级基础值和每级成长，套装效果需满足件数。",
       "source_file": "resources.assets",
-      "source_path_id": 5539
+      "source_path_id": 5612
     },
     "MonkSetRune4_2": {
       "name": "天穹汇聚符文 (II)",
@@ -4753,20 +4753,20 @@
           "title": "4 件套效果",
           "values": [],
           "texts": [
-            "神圣雷霆的脉冲速度提高50%。引导神圣雷霆时，受到的伤害降低25%。"
+            "神圣雷霆的脉冲速度提高50%。引导神圣雷霆时，受到的伤害降低35%。"
           ]
         },
         {
           "title": "6 件套效果",
           "values": [],
           "texts": [
-            "神圣雷霆每次脉冲消耗65点法力，每剩余1%法力，造成的伤害额外提高2%。"
+            "神圣雷霆每次脉冲消耗30点法力，每剩余1%法力，造成的伤害额外提高4%。"
           ]
         }
       ],
       "effect_note": "符文属性随等级成长；此处显示1级基础值和每级成长，套装效果需满足件数。",
       "source_file": "resources.assets",
-      "source_path_id": 5540
+      "source_path_id": 5613
     },
     "MonkSetRune4_3": {
       "name": "天穹汇聚符文 (III)",
@@ -4774,12 +4774,17 @@
       "icon": "/icons/MonkSetRune4_3.png",
       "effect_groups": [
         {
-          "title": "技能加成",
+          "title": "属性加成 · 1级基础值",
           "values": [
             {
-              "name": "神圣法球",
-              "display_value": "+4 技能等级",
-              "growth": "成长间隔：每 3 级符文"
+              "stat": 61,
+              "key": "Stats.SpecialAbilityDamage",
+              "name": "特殊技能加成伤害",
+              "modifier": 0,
+              "value": 0.15000000596046448,
+              "display_value": "+15%",
+              "per_level": 0.014999999664723873,
+              "growth": "每级 +1.5%"
             }
           ],
           "texts": []
@@ -4802,20 +4807,20 @@
           "title": "4 件套效果",
           "values": [],
           "texts": [
-            "神圣雷霆的脉冲速度提高50%。引导神圣雷霆时，受到的伤害降低25%。"
+            "神圣雷霆的脉冲速度提高50%。引导神圣雷霆时，受到的伤害降低35%。"
           ]
         },
         {
           "title": "6 件套效果",
           "values": [],
           "texts": [
-            "神圣雷霆每次脉冲消耗65点法力，每剩余1%法力，造成的伤害额外提高2%。"
+            "神圣雷霆每次脉冲消耗30点法力，每剩余1%法力，造成的伤害额外提高4%。"
           ]
         }
       ],
       "effect_note": "符文属性随等级成长；此处显示1级基础值和每级成长，套装效果需满足件数。",
       "source_file": "resources.assets",
-      "source_path_id": 5541
+      "source_path_id": 5614
     },
     "MonkSetRune4_4": {
       "name": "天穹汇聚符文 (IV)",
@@ -4856,20 +4861,20 @@
           "title": "4 件套效果",
           "values": [],
           "texts": [
-            "神圣雷霆的脉冲速度提高50%。引导神圣雷霆时，受到的伤害降低25%。"
+            "神圣雷霆的脉冲速度提高50%。引导神圣雷霆时，受到的伤害降低35%。"
           ]
         },
         {
           "title": "6 件套效果",
           "values": [],
           "texts": [
-            "神圣雷霆每次脉冲消耗65点法力，每剩余1%法力，造成的伤害额外提高2%。"
+            "神圣雷霆每次脉冲消耗30点法力，每剩余1%法力，造成的伤害额外提高4%。"
           ]
         }
       ],
       "effect_note": "符文属性随等级成长；此处显示1级基础值和每级成长，套装效果需满足件数。",
       "source_file": "resources.assets",
-      "source_path_id": 5542
+      "source_path_id": 5615
     },
     "MonkSetRune4_5": {
       "name": "天穹汇聚符文 (V)",
@@ -4910,20 +4915,20 @@
           "title": "4 件套效果",
           "values": [],
           "texts": [
-            "神圣雷霆的脉冲速度提高50%。引导神圣雷霆时，受到的伤害降低25%。"
+            "神圣雷霆的脉冲速度提高50%。引导神圣雷霆时，受到的伤害降低35%。"
           ]
         },
         {
           "title": "6 件套效果",
           "values": [],
           "texts": [
-            "神圣雷霆每次脉冲消耗65点法力，每剩余1%法力，造成的伤害额外提高2%。"
+            "神圣雷霆每次脉冲消耗30点法力，每剩余1%法力，造成的伤害额外提高4%。"
           ]
         }
       ],
       "effect_note": "符文属性随等级成长；此处显示1级基础值和每级成长，套装效果需满足件数。",
       "source_file": "resources.assets",
-      "source_path_id": 5543
+      "source_path_id": 5616
     },
     "MonkSetRune4_6": {
       "name": "天穹汇聚符文 (VI)",
@@ -4964,20 +4969,20 @@
           "title": "4 件套效果",
           "values": [],
           "texts": [
-            "神圣雷霆的脉冲速度提高50%。引导神圣雷霆时，受到的伤害降低25%。"
+            "神圣雷霆的脉冲速度提高50%。引导神圣雷霆时，受到的伤害降低35%。"
           ]
         },
         {
           "title": "6 件套效果",
           "values": [],
           "texts": [
-            "神圣雷霆每次脉冲消耗65点法力，每剩余1%法力，造成的伤害额外提高2%。"
+            "神圣雷霆每次脉冲消耗30点法力，每剩余1%法力，造成的伤害额外提高4%。"
           ]
         }
       ],
       "effect_note": "符文属性随等级成长；此处显示1级基础值和每级成长，套装效果需满足件数。",
       "source_file": "resources.assets",
-      "source_path_id": 5544
+      "source_path_id": 5617
     },
     "MonkSetRune5_1": {
       "name": "玉脉符文 (I)",
@@ -5020,13 +5025,13 @@
           "title": "6 件套效果",
           "values": [],
           "texts": [
-            "施放气弹以外的[气术]技能会获得[灵气注入]。下一次气弹消耗灵气注入，使弹体变大，造成400%更多伤害，并在首次命中后最多弹跳10次。"
+            "施放气弹以外的[气术]技能会获得[灵气注入]。下一次气弹消耗灵气注入，使弹体变大，造成550%更多伤害，并在首次命中后最多弹跳10次。"
           ]
         }
       ],
       "effect_note": "符文属性随等级成长；此处显示1级基础值和每级成长，套装效果需满足件数。",
       "source_file": "resources.assets",
-      "source_path_id": 5545
+      "source_path_id": 5618
     },
     "MonkSetRune5_2": {
       "name": "玉脉符文 (II)",
@@ -5069,13 +5074,13 @@
           "title": "6 件套效果",
           "values": [],
           "texts": [
-            "施放气弹以外的[气术]技能会获得[灵气注入]。下一次气弹消耗灵气注入，使弹体变大，造成400%更多伤害，并在首次命中后最多弹跳10次。"
+            "施放气弹以外的[气术]技能会获得[灵气注入]。下一次气弹消耗灵气注入，使弹体变大，造成550%更多伤害，并在首次命中后最多弹跳10次。"
           ]
         }
       ],
       "effect_note": "符文属性随等级成长；此处显示1级基础值和每级成长，套装效果需满足件数。",
       "source_file": "resources.assets",
-      "source_path_id": 5546
+      "source_path_id": 5619
     },
     "MonkSetRune5_3": {
       "name": "玉脉符文 (III)",
@@ -5118,13 +5123,13 @@
           "title": "6 件套效果",
           "values": [],
           "texts": [
-            "施放气弹以外的[气术]技能会获得[灵气注入]。下一次气弹消耗灵气注入，使弹体变大，造成400%更多伤害，并在首次命中后最多弹跳10次。"
+            "施放气弹以外的[气术]技能会获得[灵气注入]。下一次气弹消耗灵气注入，使弹体变大，造成550%更多伤害，并在首次命中后最多弹跳10次。"
           ]
         }
       ],
       "effect_note": "符文属性随等级成长；此处显示1级基础值和每级成长，套装效果需满足件数。",
       "source_file": "resources.assets",
-      "source_path_id": 5547
+      "source_path_id": 5620
     },
     "MonkSetRune5_4": {
       "name": "玉脉符文 (IV)",
@@ -5172,13 +5177,13 @@
           "title": "6 件套效果",
           "values": [],
           "texts": [
-            "施放气弹以外的[气术]技能会获得[灵气注入]。下一次气弹消耗灵气注入，使弹体变大，造成400%更多伤害，并在首次命中后最多弹跳10次。"
+            "施放气弹以外的[气术]技能会获得[灵气注入]。下一次气弹消耗灵气注入，使弹体变大，造成550%更多伤害，并在首次命中后最多弹跳10次。"
           ]
         }
       ],
       "effect_note": "符文属性随等级成长；此处显示1级基础值和每级成长，套装效果需满足件数。",
       "source_file": "resources.assets",
-      "source_path_id": 5548
+      "source_path_id": 5621
     },
     "MonkSetRune5_5": {
       "name": "玉脉符文 (V)",
@@ -5226,13 +5231,13 @@
           "title": "6 件套效果",
           "values": [],
           "texts": [
-            "施放气弹以外的[气术]技能会获得[灵气注入]。下一次气弹消耗灵气注入，使弹体变大，造成400%更多伤害，并在首次命中后最多弹跳10次。"
+            "施放气弹以外的[气术]技能会获得[灵气注入]。下一次气弹消耗灵气注入，使弹体变大，造成550%更多伤害，并在首次命中后最多弹跳10次。"
           ]
         }
       ],
       "effect_note": "符文属性随等级成长；此处显示1级基础值和每级成长，套装效果需满足件数。",
       "source_file": "resources.assets",
-      "source_path_id": 5549
+      "source_path_id": 5622
     },
     "MonkSetRune5_6": {
       "name": "玉脉符文 (VI)",
@@ -5280,13 +5285,13 @@
           "title": "6 件套效果",
           "values": [],
           "texts": [
-            "施放气弹以外的[气术]技能会获得[灵气注入]。下一次气弹消耗灵气注入，使弹体变大，造成400%更多伤害，并在首次命中后最多弹跳10次。"
+            "施放气弹以外的[气术]技能会获得[灵气注入]。下一次气弹消耗灵气注入，使弹体变大，造成550%更多伤害，并在首次命中后最多弹跳10次。"
           ]
         }
       ],
       "effect_note": "符文属性随等级成长；此处显示1级基础值和每级成长，套装效果需满足件数。",
       "source_file": "resources.assets",
-      "source_path_id": 5550
+      "source_path_id": 5623
     },
     "RareRune_HunterBasicAttack1": {
       "name": "毒箭符文",
@@ -5323,7 +5328,7 @@
       ],
       "effect_note": "符文属性随等级成长；此处显示1级基础值和每级成长，套装效果需满足件数。",
       "source_file": "resources.assets",
-      "source_path_id": 5551
+      "source_path_id": 5624
     },
     "RareRune_HunterBasicAttack2": {
       "name": "奥术炸弹符文",
@@ -5360,7 +5365,7 @@
       ],
       "effect_note": "符文属性随等级成长；此处显示1级基础值和每级成长，套装效果需满足件数。",
       "source_file": "resources.assets",
-      "source_path_id": 5552
+      "source_path_id": 5625
     },
     "RareRune_HunterBasicAttack3": {
       "name": "飞刀连击符文",
@@ -5397,7 +5402,7 @@
       ],
       "effect_note": "符文属性随等级成长；此处显示1级基础值和每级成长，套装效果需满足件数。",
       "source_file": "resources.assets",
-      "source_path_id": 5553
+      "source_path_id": 5626
     },
     "RareRune_HunterBasicAttack4": {
       "name": "二连矢符文",
@@ -5434,7 +5439,7 @@
       ],
       "effect_note": "符文属性随等级成长；此处显示1级基础值和每级成长，套装效果需满足件数。",
       "source_file": "resources.assets",
-      "source_path_id": 5554
+      "source_path_id": 5627
     },
     "RareRune_HunterHeavyAttack1": {
       "name": "稳固射击符文",
@@ -5471,7 +5476,7 @@
       ],
       "effect_note": "符文属性随等级成长；此处显示1级基础值和每级成长，套装效果需满足件数。",
       "source_file": "resources.assets",
-      "source_path_id": 5555
+      "source_path_id": 5628
     },
     "RareRune_HunterHeavyAttack2": {
       "name": "多重射击符文",
@@ -5508,7 +5513,7 @@
       ],
       "effect_note": "符文属性随等级成长；此处显示1级基础值和每级成长，套装效果需满足件数。",
       "source_file": "resources.assets",
-      "source_path_id": 5556
+      "source_path_id": 5629
     },
     "RareRune_HunterHeavyAttack3": {
       "name": "急速射击符文",
@@ -5545,7 +5550,7 @@
       ],
       "effect_note": "符文属性随等级成长；此处显示1级基础值和每级成长，套装效果需满足件数。",
       "source_file": "resources.assets",
-      "source_path_id": 5557
+      "source_path_id": 5630
     },
     "RareRune_HunterHeavyAttack4": {
       "name": "剧毒弹符文",
@@ -5582,7 +5587,7 @@
       ],
       "effect_note": "符文属性随等级成长；此处显示1级基础值和每级成长，套装效果需满足件数。",
       "source_file": "resources.assets",
-      "source_path_id": 5558
+      "source_path_id": 5631
     },
     "RareRune_HunterSpecial1": {
       "name": "毒陷阱符文",
@@ -5619,7 +5624,7 @@
       ],
       "effect_note": "符文属性随等级成长；此处显示1级基础值和每级成长，套装效果需满足件数。",
       "source_file": "resources.assets",
-      "source_path_id": 5559
+      "source_path_id": 5632
     },
     "RareRune_HunterSpecial2": {
       "name": "冲击波符文",
@@ -5656,7 +5661,7 @@
       ],
       "effect_note": "符文属性随等级成长；此处显示1级基础值和每级成长，套装效果需满足件数。",
       "source_file": "resources.assets",
-      "source_path_id": 5560
+      "source_path_id": 5633
     },
     "RareRune_HunterSpecial3": {
       "name": "奥术陷阱符文",
@@ -5693,7 +5698,7 @@
       ],
       "effect_note": "符文属性随等级成长；此处显示1级基础值和每级成长，套装效果需满足件数。",
       "source_file": "resources.assets",
-      "source_path_id": 5561
+      "source_path_id": 5634
     },
     "RareRune_HunterSpecial4": {
       "name": "奥术箭雨符文",
@@ -5730,7 +5735,7 @@
       ],
       "effect_note": "符文属性随等级成长；此处显示1级基础值和每级成长，套装效果需满足件数。",
       "source_file": "resources.assets",
-      "source_path_id": 5562
+      "source_path_id": 5635
     },
     "RareRune_HunterSpecial5": {
       "name": "幻影形态符文",
@@ -5767,7 +5772,7 @@
       ],
       "effect_note": "符文属性随等级成长；此处显示1级基础值和每级成长，套装效果需满足件数。",
       "source_file": "resources.assets",
-      "source_path_id": 5563
+      "source_path_id": 5636
     },
     "RareRune_HunterSpecial6": {
       "name": "照明弹符文",
@@ -5804,7 +5809,7 @@
       ],
       "effect_note": "符文属性随等级成长；此处显示1级基础值和每级成长，套装效果需满足件数。",
       "source_file": "resources.assets",
-      "source_path_id": 5564
+      "source_path_id": 5637
     },
     "RareRune_MonkBasicAttack1": {
       "name": "三重击符文",
@@ -5841,7 +5846,7 @@
       ],
       "effect_note": "符文属性随等级成长；此处显示1级基础值和每级成长，套装效果需满足件数。",
       "source_file": "resources.assets",
-      "source_path_id": 5565
+      "source_path_id": 5638
     },
     "RareRune_MonkBasicAttack2": {
       "name": "怒拳符文",
@@ -5878,7 +5883,7 @@
       ],
       "effect_note": "符文属性随等级成长；此处显示1级基础值和每级成长，套装效果需满足件数。",
       "source_file": "resources.assets",
-      "source_path_id": 5566
+      "source_path_id": 5639
     },
     "RareRune_MonkBasicAttack3": {
       "name": "震地击符文",
@@ -5915,7 +5920,7 @@
       ],
       "effect_note": "符文属性随等级成长；此处显示1级基础值和每级成长，套装效果需满足件数。",
       "source_file": "resources.assets",
-      "source_path_id": 5567
+      "source_path_id": 5640
     },
     "RareRune_MonkBasicAttack4": {
       "name": "气弹符文",
@@ -5952,7 +5957,7 @@
       ],
       "effect_note": "符文属性随等级成长；此处显示1级基础值和每级成长，套装效果需满足件数。",
       "source_file": "resources.assets",
-      "source_path_id": 5568
+      "source_path_id": 5641
     },
     "RareRune_MonkHeavyAttack1": {
       "name": "圣裁之击符文",
@@ -5989,7 +5994,7 @@
       ],
       "effect_note": "符文属性随等级成长；此处显示1级基础值和每级成长，套装效果需满足件数。",
       "source_file": "resources.assets",
-      "source_path_id": 5569
+      "source_path_id": 5642
     },
     "RareRune_MonkHeavyAttack2": {
       "name": "穿刺突进符文",
@@ -6026,7 +6031,7 @@
       ],
       "effect_note": "符文属性随等级成长；此处显示1级基础值和每级成长，套装效果需满足件数。",
       "source_file": "resources.assets",
-      "source_path_id": 5570
+      "source_path_id": 5643
     },
     "RareRune_MonkHeavyAttack3": {
       "name": "旋风棍式符文",
@@ -6063,7 +6068,7 @@
       ],
       "effect_note": "符文属性随等级成长；此处显示1级基础值和每级成长，套装效果需满足件数。",
       "source_file": "resources.assets",
-      "source_path_id": 5571
+      "source_path_id": 5644
     },
     "RareRune_MonkHeavyAttack4": {
       "name": "双金掌符文",
@@ -6100,7 +6105,7 @@
       ],
       "effect_note": "符文属性随等级成长；此处显示1级基础值和每级成长，套装效果需满足件数。",
       "source_file": "resources.assets",
-      "source_path_id": 5572
+      "source_path_id": 5645
     },
     "RareRune_MonkSpecial1": {
       "name": "神圣法球符文",
@@ -6137,7 +6142,7 @@
       ],
       "effect_note": "符文属性随等级成长；此处显示1级基础值和每级成长，套装效果需满足件数。",
       "source_file": "resources.assets",
-      "source_path_id": 5573
+      "source_path_id": 5646
     },
     "RareRune_MonkSpecial2": {
       "name": "灵气涌流符文",
@@ -6174,7 +6179,7 @@
       ],
       "effect_note": "符文属性随等级成长；此处显示1级基础值和每级成长，套装效果需满足件数。",
       "source_file": "resources.assets",
-      "source_path_id": 5574
+      "source_path_id": 5647
     },
     "RareRune_MonkSpecial3": {
       "name": "冲锋符文",
@@ -6211,7 +6216,7 @@
       ],
       "effect_note": "符文属性随等级成长；此处显示1级基础值和每级成长，套装效果需满足件数。",
       "source_file": "resources.assets",
-      "source_path_id": 5575
+      "source_path_id": 5648
     },
     "RareRune_MonkSpecial4": {
       "name": "灵体分身符文",
@@ -6248,7 +6253,7 @@
       ],
       "effect_note": "符文属性随等级成长；此处显示1级基础值和每级成长，套装效果需满足件数。",
       "source_file": "resources.assets",
-      "source_path_id": 5576
+      "source_path_id": 5649
     },
     "RareRune_MonkSpecial5": {
       "name": "踏风步符文",
@@ -6285,7 +6290,7 @@
       ],
       "effect_note": "符文属性随等级成长；此处显示1级基础值和每级成长，套装效果需满足件数。",
       "source_file": "resources.assets",
-      "source_path_id": 5577
+      "source_path_id": 5650
     },
     "RareRune_MonkSpecial6": {
       "name": "神圣雷霆符文",
@@ -6322,7 +6327,7 @@
       ],
       "effect_note": "符文属性随等级成长；此处显示1级基础值和每级成长，套装效果需满足件数。",
       "source_file": "resources.assets",
-      "source_path_id": 5578
+      "source_path_id": 5651
     },
     "RareRune_SorcererBasicAttack1": {
       "name": "火球符文",
@@ -6359,7 +6364,7 @@
       ],
       "effect_note": "符文属性随等级成长；此处显示1级基础值和每级成长，套装效果需满足件数。",
       "source_file": "resources.assets",
-      "source_path_id": 5579
+      "source_path_id": 5652
     },
     "RareRune_SorcererBasicAttack2": {
       "name": "冰碎片符文",
@@ -6396,7 +6401,7 @@
       ],
       "effect_note": "符文属性随等级成长；此处显示1级基础值和每级成长，套装效果需满足件数。",
       "source_file": "resources.assets",
-      "source_path_id": 5580
+      "source_path_id": 5653
     },
     "RareRune_SorcererBasicAttack3": {
       "name": "电击符文",
@@ -6433,7 +6438,7 @@
       ],
       "effect_note": "符文属性随等级成长；此处显示1级基础值和每级成长，套装效果需满足件数。",
       "source_file": "resources.assets",
-      "source_path_id": 5581
+      "source_path_id": 5654
     },
     "RareRune_SorcererBasicAttack4": {
       "name": "烈焰雷电符文",
@@ -6470,7 +6475,7 @@
       ],
       "effect_note": "符文属性随等级成长；此处显示1级基础值和每级成长，套装效果需满足件数。",
       "source_file": "resources.assets",
-      "source_path_id": 5582
+      "source_path_id": 5655
     },
     "RareRune_SorcererSpecial1": {
       "name": "冰霜新星符文",
@@ -6507,7 +6512,7 @@
       ],
       "effect_note": "符文属性随等级成长；此处显示1级基础值和每级成长，套装效果需满足件数。",
       "source_file": "resources.assets",
-      "source_path_id": 5583
+      "source_path_id": 5656
     },
     "RareRune_SorcererSpecial2": {
       "name": "火元素符文",
@@ -6544,7 +6549,7 @@
       ],
       "effect_note": "符文属性随等级成长；此处显示1级基础值和每级成长，套装效果需满足件数。",
       "source_file": "resources.assets",
-      "source_path_id": 5584
+      "source_path_id": 5657
     },
     "RareRune_SorcererSpecial3": {
       "name": "寒冰屏障符文",
@@ -6581,7 +6586,7 @@
       ],
       "effect_note": "符文属性随等级成长；此处显示1级基础值和每级成长，套装效果需满足件数。",
       "source_file": "resources.assets",
-      "source_path_id": 5585
+      "source_path_id": 5658
     },
     "RareRune_SorcererSpecial4": {
       "name": "火陨石符文",
@@ -6618,7 +6623,7 @@
       ],
       "effect_note": "符文属性随等级成长；此处显示1级基础值和每级成长，套装效果需满足件数。",
       "source_file": "resources.assets",
-      "source_path_id": 5586
+      "source_path_id": 5659
     },
     "RareRune_SorcererSpecial5": {
       "name": "烈焰光环符文",
@@ -6655,7 +6660,7 @@
       ],
       "effect_note": "符文属性随等级成长；此处显示1级基础值和每级成长，套装效果需满足件数。",
       "source_file": "resources.assets",
-      "source_path_id": 5587
+      "source_path_id": 5660
     },
     "RareRune_SorcererSpecial6": {
       "name": "雷云符文",
@@ -6692,7 +6697,7 @@
       ],
       "effect_note": "符文属性随等级成长；此处显示1级基础值和每级成长，套装效果需满足件数。",
       "source_file": "resources.assets",
-      "source_path_id": 5588
+      "source_path_id": 5661
     },
     "RareRune_SorcererStrongAttack1": {
       "name": "烈焰吐息符文",
@@ -6729,7 +6734,7 @@
       ],
       "effect_note": "符文属性随等级成长；此处显示1级基础值和每级成长，套装效果需满足件数。",
       "source_file": "resources.assets",
-      "source_path_id": 5589
+      "source_path_id": 5662
     },
     "RareRune_SorcererStrongAttack2": {
       "name": "冰陨石符文",
@@ -6766,7 +6771,7 @@
       ],
       "effect_note": "符文属性随等级成长；此处显示1级基础值和每级成长，套装效果需满足件数。",
       "source_file": "resources.assets",
-      "source_path_id": 5590
+      "source_path_id": 5663
     },
     "RareRune_SorcererStrongAttack3": {
       "name": "闪电风暴符文",
@@ -6803,7 +6808,7 @@
       ],
       "effect_note": "符文属性随等级成长；此处显示1级基础值和每级成长，套装效果需满足件数。",
       "source_file": "resources.assets",
-      "source_path_id": 5591
+      "source_path_id": 5664
     },
     "RareRune_SorcererStrongAttack4": {
       "name": "冰霜光束符文",
@@ -6840,7 +6845,7 @@
       ],
       "effect_note": "符文属性随等级成长；此处显示1级基础值和每级成长，套装效果需满足件数。",
       "source_file": "resources.assets",
-      "source_path_id": 5592
+      "source_path_id": 5665
     },
     "RareRune_WarriorBasicAttack": {
       "name": "英勇打击符文",
@@ -6877,7 +6882,7 @@
       ],
       "effect_note": "符文属性随等级成长；此处显示1级基础值和每级成长，套装效果需满足件数。",
       "source_file": "resources.assets",
-      "source_path_id": 5593
+      "source_path_id": 5666
     },
     "RareRune_WarriorBasicAttack2": {
       "name": "横扫符文",
@@ -6914,7 +6919,7 @@
       ],
       "effect_note": "符文属性随等级成长；此处显示1级基础值和每级成长，套装效果需满足件数。",
       "source_file": "resources.assets",
-      "source_path_id": 5594
+      "source_path_id": 5667
     },
     "RareRune_WarriorBasicAttack3": {
       "name": "血刃打击符文",
@@ -6951,7 +6956,7 @@
       ],
       "effect_note": "符文属性随等级成长；此处显示1级基础值和每级成长，套装效果需满足件数。",
       "source_file": "resources.assets",
-      "source_path_id": 5595
+      "source_path_id": 5668
     },
     "RareRune_WarriorBasicAttack4": {
       "name": "稳固打击符文",
@@ -6988,7 +6993,7 @@
       ],
       "effect_note": "符文属性随等级成长；此处显示1级基础值和每级成长，套装效果需满足件数。",
       "source_file": "resources.assets",
-      "source_path_id": 5596
+      "source_path_id": 5669
     },
     "RareRune_WarriorHeavyAttack1": {
       "name": "烈焰打击符文",
@@ -7025,7 +7030,7 @@
       ],
       "effect_note": "符文属性随等级成长；此处显示1级基础值和每级成长，套装效果需满足件数。",
       "source_file": "resources.assets",
-      "source_path_id": 5597
+      "source_path_id": 5670
     },
     "RareRune_WarriorHeavyAttack2": {
       "name": "半月斩符文",
@@ -7062,7 +7067,7 @@
       ],
       "effect_note": "符文属性随等级成长；此处显示1级基础值和每级成长，套装效果需满足件数。",
       "source_file": "resources.assets",
-      "source_path_id": 5598
+      "source_path_id": 5671
     },
     "RareRune_WarriorHeavyAttack3": {
       "name": "旋风斩符文",
@@ -7099,7 +7104,7 @@
       ],
       "effect_note": "符文属性随等级成长；此处显示1级基础值和每级成长，套装效果需满足件数。",
       "source_file": "resources.assets",
-      "source_path_id": 5599
+      "source_path_id": 5672
     },
     "RareRune_WarriorHeavyAttack4": {
       "name": "裂血连击符文",
@@ -7136,7 +7141,7 @@
       ],
       "effect_note": "符文属性随等级成长；此处显示1级基础值和每级成长，套装效果需满足件数。",
       "source_file": "resources.assets",
-      "source_path_id": 5600
+      "source_path_id": 5673
     },
     "RareRune_WarriorRageShield": {
       "name": "狂怒护盾符文",
@@ -7173,7 +7178,7 @@
       ],
       "effect_note": "符文属性随等级成长；此处显示1级基础值和每级成长，套装效果需满足件数。",
       "source_file": "resources.assets",
-      "source_path_id": 5601
+      "source_path_id": 5674
     },
     "RareRune_WarriorRageShout": {
       "name": "怒吼符文",
@@ -7210,7 +7215,7 @@
       ],
       "effect_note": "符文属性随等级成长；此处显示1级基础值和每级成长，套装效果需满足件数。",
       "source_file": "resources.assets",
-      "source_path_id": 5602
+      "source_path_id": 5675
     },
     "RareRune_WarriorSpecial3": {
       "name": "夺命钩爪符文",
@@ -7247,7 +7252,7 @@
       ],
       "effect_note": "符文属性随等级成长；此处显示1级基础值和每级成长，套装效果需满足件数。",
       "source_file": "resources.assets",
-      "source_path_id": 5603
+      "source_path_id": 5676
     },
     "RareRune_WarriorSpecial4": {
       "name": "裂地击符文",
@@ -7284,7 +7289,7 @@
       ],
       "effect_note": "符文属性随等级成长；此处显示1级基础值和每级成长，套装效果需满足件数。",
       "source_file": "resources.assets",
-      "source_path_id": 5604
+      "source_path_id": 5677
     },
     "RareRune_WarriorSpecial5": {
       "name": "铁棘符文",
@@ -7321,7 +7326,7 @@
       ],
       "effect_note": "符文属性随等级成长；此处显示1级基础值和每级成长，套装效果需满足件数。",
       "source_file": "resources.assets",
-      "source_path_id": 5605
+      "source_path_id": 5678
     },
     "RareRune_WarriorSpecial6": {
       "name": "熔铸之力符文",
@@ -7358,7 +7363,7 @@
       ],
       "effect_note": "符文属性随等级成长；此处显示1级基础值和每级成长，套装效果需满足件数。",
       "source_file": "resources.assets",
-      "source_path_id": 5606
+      "source_path_id": 5679
     },
     "SorcererSetRune1_1": {
       "name": "炼狱盟约符文 (I)",
@@ -7407,7 +7412,7 @@
       ],
       "effect_note": "符文属性随等级成长；此处显示1级基础值和每级成长，套装效果需满足件数。",
       "source_file": "resources.assets",
-      "source_path_id": 5678
+      "source_path_id": 5751
     },
     "SorcererSetRune1_2": {
       "name": "炼狱盟约符文 (II)",
@@ -7456,7 +7461,7 @@
       ],
       "effect_note": "符文属性随等级成长；此处显示1级基础值和每级成长，套装效果需满足件数。",
       "source_file": "resources.assets",
-      "source_path_id": 5679
+      "source_path_id": 5752
     },
     "SorcererSetRune1_3": {
       "name": "炼狱盟约符文 (III)",
@@ -7510,7 +7515,7 @@
       ],
       "effect_note": "符文属性随等级成长；此处显示1级基础值和每级成长，套装效果需满足件数。",
       "source_file": "resources.assets",
-      "source_path_id": 5680
+      "source_path_id": 5753
     },
     "SorcererSetRune1_4": {
       "name": "炼狱盟约符文 (IV)",
@@ -7564,7 +7569,7 @@
       ],
       "effect_note": "符文属性随等级成长；此处显示1级基础值和每级成长，套装效果需满足件数。",
       "source_file": "resources.assets",
-      "source_path_id": 5681
+      "source_path_id": 5754
     },
     "SorcererSetRune1_5": {
       "name": "炼狱盟约符文 (V)",
@@ -7618,7 +7623,7 @@
       ],
       "effect_note": "符文属性随等级成长；此处显示1级基础值和每级成长，套装效果需满足件数。",
       "source_file": "resources.assets",
-      "source_path_id": 5682
+      "source_path_id": 5755
     },
     "SorcererSetRune1_6": {
       "name": "炼狱盟约符文 (VI)",
@@ -7672,7 +7677,7 @@
       ],
       "effect_note": "符文属性随等级成长；此处显示1级基础值和每级成长，套装效果需满足件数。",
       "source_file": "resources.assets",
-      "source_path_id": 5683
+      "source_path_id": 5756
     },
     "SorcererSetRune2_1": {
       "name": "冰封弹幕符文 (I)",
@@ -7721,7 +7726,7 @@
       ],
       "effect_note": "符文属性随等级成长；此处显示1级基础值和每级成长，套装效果需满足件数。",
       "source_file": "resources.assets",
-      "source_path_id": 5684
+      "source_path_id": 5757
     },
     "SorcererSetRune2_2": {
       "name": "冰封弹幕符文 (II)",
@@ -7770,7 +7775,7 @@
       ],
       "effect_note": "符文属性随等级成长；此处显示1级基础值和每级成长，套装效果需满足件数。",
       "source_file": "resources.assets",
-      "source_path_id": 5685
+      "source_path_id": 5758
     },
     "SorcererSetRune2_3": {
       "name": "冰封弹幕符文 (III)",
@@ -7824,7 +7829,7 @@
       ],
       "effect_note": "符文属性随等级成长；此处显示1级基础值和每级成长，套装效果需满足件数。",
       "source_file": "resources.assets",
-      "source_path_id": 5686
+      "source_path_id": 5759
     },
     "SorcererSetRune2_4": {
       "name": "冰封弹幕符文 (IV)",
@@ -7878,7 +7883,7 @@
       ],
       "effect_note": "符文属性随等级成长；此处显示1级基础值和每级成长，套装效果需满足件数。",
       "source_file": "resources.assets",
-      "source_path_id": 5687
+      "source_path_id": 5760
     },
     "SorcererSetRune2_5": {
       "name": "冰封弹幕符文 (V)",
@@ -7932,7 +7937,7 @@
       ],
       "effect_note": "符文属性随等级成长；此处显示1级基础值和每级成长，套装效果需满足件数。",
       "source_file": "resources.assets",
-      "source_path_id": 5688
+      "source_path_id": 5761
     },
     "SorcererSetRune2_6": {
       "name": "冰封弹幕符文 (VI)",
@@ -7986,7 +7991,7 @@
       ],
       "effect_note": "符文属性随等级成长；此处显示1级基础值和每级成长，套装效果需满足件数。",
       "source_file": "resources.assets",
-      "source_path_id": 5689
+      "source_path_id": 5762
     },
     "SorcererSetRune3_1": {
       "name": "唤雷者符文 (I)",
@@ -8035,7 +8040,7 @@
       ],
       "effect_note": "符文属性随等级成长；此处显示1级基础值和每级成长，套装效果需满足件数。",
       "source_file": "resources.assets",
-      "source_path_id": 5690
+      "source_path_id": 5763
     },
     "SorcererSetRune3_2": {
       "name": "唤雷者符文 (II)",
@@ -8084,7 +8089,7 @@
       ],
       "effect_note": "符文属性随等级成长；此处显示1级基础值和每级成长，套装效果需满足件数。",
       "source_file": "resources.assets",
-      "source_path_id": 5691
+      "source_path_id": 5764
     },
     "SorcererSetRune3_3": {
       "name": "唤雷者符文 (III)",
@@ -8138,7 +8143,7 @@
       ],
       "effect_note": "符文属性随等级成长；此处显示1级基础值和每级成长，套装效果需满足件数。",
       "source_file": "resources.assets",
-      "source_path_id": 5692
+      "source_path_id": 5765
     },
     "SorcererSetRune3_4": {
       "name": "唤雷者符文 (IV)",
@@ -8192,7 +8197,7 @@
       ],
       "effect_note": "符文属性随等级成长；此处显示1级基础值和每级成长，套装效果需满足件数。",
       "source_file": "resources.assets",
-      "source_path_id": 5693
+      "source_path_id": 5766
     },
     "SorcererSetRune3_5": {
       "name": "唤雷者符文 (V)",
@@ -8246,7 +8251,7 @@
       ],
       "effect_note": "符文属性随等级成长；此处显示1级基础值和每级成长，套装效果需满足件数。",
       "source_file": "resources.assets",
-      "source_path_id": 5694
+      "source_path_id": 5767
     },
     "SorcererSetRune3_6": {
       "name": "唤雷者符文 (VI)",
@@ -8300,7 +8305,7 @@
       ],
       "effect_note": "符文属性随等级成长；此处显示1级基础值和每级成长，套装效果需满足件数。",
       "source_file": "resources.assets",
-      "source_path_id": 5695
+      "source_path_id": 5768
     },
     "SorcererSetRune4_1": {
       "name": "冰陨浩劫符文 (I)",
@@ -8343,13 +8348,13 @@
           "title": "6 件套效果",
           "values": [],
           "texts": [
-            "冰陨石灌注深寒之力。冰陨石每次命中造成两倍伤害，并溅射至2单位范围内的敌人。"
+            "冰陨石灌注深寒之力。冰陨石每次命中造成2.5倍伤害，并溅射至2单位范围内的敌人。"
           ]
         }
       ],
       "effect_note": "符文属性随等级成长；此处显示1级基础值和每级成长，套装效果需满足件数。",
       "source_file": "resources.assets",
-      "source_path_id": 5696
+      "source_path_id": 5769
     },
     "SorcererSetRune4_2": {
       "name": "冰陨浩劫符文 (II)",
@@ -8392,13 +8397,13 @@
           "title": "6 件套效果",
           "values": [],
           "texts": [
-            "冰陨石灌注深寒之力。冰陨石每次命中造成两倍伤害，并溅射至2单位范围内的敌人。"
+            "冰陨石灌注深寒之力。冰陨石每次命中造成2.5倍伤害，并溅射至2单位范围内的敌人。"
           ]
         }
       ],
       "effect_note": "符文属性随等级成长；此处显示1级基础值和每级成长，套装效果需满足件数。",
       "source_file": "resources.assets",
-      "source_path_id": 5697
+      "source_path_id": 5770
     },
     "SorcererSetRune4_3": {
       "name": "冰陨浩劫符文 (III)",
@@ -8446,13 +8451,13 @@
           "title": "6 件套效果",
           "values": [],
           "texts": [
-            "冰陨石灌注深寒之力。冰陨石每次命中造成两倍伤害，并溅射至2单位范围内的敌人。"
+            "冰陨石灌注深寒之力。冰陨石每次命中造成2.5倍伤害，并溅射至2单位范围内的敌人。"
           ]
         }
       ],
       "effect_note": "符文属性随等级成长；此处显示1级基础值和每级成长，套装效果需满足件数。",
       "source_file": "resources.assets",
-      "source_path_id": 5698
+      "source_path_id": 5771
     },
     "SorcererSetRune4_4": {
       "name": "冰陨浩劫符文 (IV)",
@@ -8500,13 +8505,13 @@
           "title": "6 件套效果",
           "values": [],
           "texts": [
-            "冰陨石灌注深寒之力。冰陨石每次命中造成两倍伤害，并溅射至2单位范围内的敌人。"
+            "冰陨石灌注深寒之力。冰陨石每次命中造成2.5倍伤害，并溅射至2单位范围内的敌人。"
           ]
         }
       ],
       "effect_note": "符文属性随等级成长；此处显示1级基础值和每级成长，套装效果需满足件数。",
       "source_file": "resources.assets",
-      "source_path_id": 5699
+      "source_path_id": 5772
     },
     "SorcererSetRune4_5": {
       "name": "冰陨浩劫符文 (V)",
@@ -8554,13 +8559,13 @@
           "title": "6 件套效果",
           "values": [],
           "texts": [
-            "冰陨石灌注深寒之力。冰陨石每次命中造成两倍伤害，并溅射至2单位范围内的敌人。"
+            "冰陨石灌注深寒之力。冰陨石每次命中造成2.5倍伤害，并溅射至2单位范围内的敌人。"
           ]
         }
       ],
       "effect_note": "符文属性随等级成长；此处显示1级基础值和每级成长，套装效果需满足件数。",
       "source_file": "resources.assets",
-      "source_path_id": 5700
+      "source_path_id": 5773
     },
     "SorcererSetRune4_6": {
       "name": "冰陨浩劫符文 (VI)",
@@ -8608,13 +8613,13 @@
           "title": "6 件套效果",
           "values": [],
           "texts": [
-            "冰陨石灌注深寒之力。冰陨石每次命中造成两倍伤害，并溅射至2单位范围内的敌人。"
+            "冰陨石灌注深寒之力。冰陨石每次命中造成2.5倍伤害，并溅射至2单位范围内的敌人。"
           ]
         }
       ],
       "effect_note": "符文属性随等级成长；此处显示1级基础值和每级成长，套装效果需满足件数。",
       "source_file": "resources.assets",
-      "source_path_id": 5701
+      "source_path_id": 5774
     },
     "SorcererSetRune5_1": {
       "name": "绝对零度符文 (I)",
@@ -8663,7 +8668,7 @@
       ],
       "effect_note": "符文属性随等级成长；此处显示1级基础值和每级成长，套装效果需满足件数。",
       "source_file": "resources.assets",
-      "source_path_id": 5702
+      "source_path_id": 5775
     },
     "SorcererSetRune5_2": {
       "name": "绝对零度符文 (II)",
@@ -8712,7 +8717,7 @@
       ],
       "effect_note": "符文属性随等级成长；此处显示1级基础值和每级成长，套装效果需满足件数。",
       "source_file": "resources.assets",
-      "source_path_id": 5703
+      "source_path_id": 5776
     },
     "SorcererSetRune5_3": {
       "name": "绝对零度符文 (III)",
@@ -8766,7 +8771,7 @@
       ],
       "effect_note": "符文属性随等级成长；此处显示1级基础值和每级成长，套装效果需满足件数。",
       "source_file": "resources.assets",
-      "source_path_id": 5704
+      "source_path_id": 5777
     },
     "SorcererSetRune5_4": {
       "name": "绝对零度符文 (IV)",
@@ -8820,7 +8825,7 @@
       ],
       "effect_note": "符文属性随等级成长；此处显示1级基础值和每级成长，套装效果需满足件数。",
       "source_file": "resources.assets",
-      "source_path_id": 5705
+      "source_path_id": 5778
     },
     "SorcererSetRune5_5": {
       "name": "绝对零度符文 (V)",
@@ -8874,7 +8879,7 @@
       ],
       "effect_note": "符文属性随等级成长；此处显示1级基础值和每级成长，套装效果需满足件数。",
       "source_file": "resources.assets",
-      "source_path_id": 5706
+      "source_path_id": 5779
     },
     "SorcererSetRune5_6": {
       "name": "绝对零度符文 (VI)",
@@ -8928,7 +8933,7 @@
       ],
       "effect_note": "符文属性随等级成长；此处显示1级基础值和每级成长，套装效果需满足件数。",
       "source_file": "resources.assets",
-      "source_path_id": 5707
+      "source_path_id": 5780
     },
     "UncommonRune_DamageVsBleeding": {
       "name": "放血",
@@ -8954,7 +8959,7 @@
       ],
       "effect_note": "符文属性随等级成长；此处显示1级基础值和每级成长，套装效果需满足件数。",
       "source_file": "resources.assets",
-      "source_path_id": 5708
+      "source_path_id": 5781
     },
     "UncommonRune_DamageVsDistant": {
       "name": "远射",
@@ -8980,7 +8985,7 @@
       ],
       "effect_note": "符文属性随等级成长；此处显示1级基础值和每级成长，套装效果需满足件数。",
       "source_file": "resources.assets",
-      "source_path_id": 5709
+      "source_path_id": 5782
     },
     "UncommonRune_DamageVsElite": {
       "name": "巨人杀手",
@@ -9006,7 +9011,7 @@
       ],
       "effect_note": "符文属性随等级成长；此处显示1级基础值和每级成长，套装效果需满足件数。",
       "source_file": "resources.assets",
-      "source_path_id": 5710
+      "source_path_id": 5783
     },
     "UncommonRune_DamageVsHealthy": {
       "name": "伏击",
@@ -9032,7 +9037,7 @@
       ],
       "effect_note": "符文属性随等级成长；此处显示1级基础值和每级成长，套装效果需满足件数。",
       "source_file": "resources.assets",
-      "source_path_id": 5711
+      "source_path_id": 5784
     },
     "UncommonRune_DamageVsInjured": {
       "name": "处决",
@@ -9058,7 +9063,7 @@
       ],
       "effect_note": "符文属性随等级成长；此处显示1级基础值和每级成长，套装效果需满足件数。",
       "source_file": "resources.assets",
-      "source_path_id": 5712
+      "source_path_id": 5785
     },
     "UncommonRune_DamageVsPoisoned": {
       "name": "疫病",
@@ -9084,7 +9089,7 @@
       ],
       "effect_note": "符文属性随等级成长；此处显示1级基础值和每级成长，套装效果需满足件数。",
       "source_file": "resources.assets",
-      "source_path_id": 5713
+      "source_path_id": 5786
     },
     "UncommonRune_DamageVsSlowed": {
       "name": "罗网",
@@ -9110,7 +9115,7 @@
       ],
       "effect_note": "符文属性随等级成长；此处显示1级基础值和每级成长，套装效果需满足件数。",
       "source_file": "resources.assets",
-      "source_path_id": 5714
+      "source_path_id": 5787
     },
     "UncommonRune_DamageVsStunned": {
       "name": "恍惚",
@@ -9136,7 +9141,7 @@
       ],
       "effect_note": "符文属性随等级成长；此处显示1级基础值和每级成长，套装效果需满足件数。",
       "source_file": "resources.assets",
-      "source_path_id": 5715
+      "source_path_id": 5788
     },
     "UncommonRune_VulnerableDamage": {
       "name": "脆弱",
@@ -9162,7 +9167,7 @@
       ],
       "effect_note": "符文属性随等级成长；此处显示1级基础值和每级成长，套装效果需满足件数。",
       "source_file": "resources.assets",
-      "source_path_id": 5716
+      "source_path_id": 5789
     },
     "WarriorSetRune1_1": {
       "name": "阿瑟隆之盾符文 (I)",
@@ -9205,13 +9210,13 @@
           "title": "6 件套效果",
           "values": [],
           "texts": [
-            "怒气护盾额外提供20%暴击几率和50%暴击伤害。"
+            "怒气护盾额外提供20%暴击几率和250%暴击伤害。"
           ]
         }
       ],
       "effect_note": "符文属性随等级成长；此处显示1级基础值和每级成长，套装效果需满足件数。",
       "source_file": "resources.assets",
-      "source_path_id": 5717
+      "source_path_id": 5790
     },
     "WarriorSetRune1_2": {
       "name": "阿瑟隆之盾符文 (II)",
@@ -9269,13 +9274,13 @@
           "title": "6 件套效果",
           "values": [],
           "texts": [
-            "怒气护盾额外提供20%暴击几率和50%暴击伤害。"
+            "怒气护盾额外提供20%暴击几率和250%暴击伤害。"
           ]
         }
       ],
       "effect_note": "符文属性随等级成长；此处显示1级基础值和每级成长，套装效果需满足件数。",
       "source_file": "resources.assets",
-      "source_path_id": 5718
+      "source_path_id": 5791
     },
     "WarriorSetRune1_3": {
       "name": "阿瑟隆之盾符文 (III)",
@@ -9334,13 +9339,13 @@
           "title": "6 件套效果",
           "values": [],
           "texts": [
-            "怒气护盾额外提供20%暴击几率和50%暴击伤害。"
+            "怒气护盾额外提供20%暴击几率和250%暴击伤害。"
           ]
         }
       ],
       "effect_note": "符文属性随等级成长；此处显示1级基础值和每级成长，套装效果需满足件数。",
       "source_file": "resources.assets",
-      "source_path_id": 5719
+      "source_path_id": 5792
     },
     "WarriorSetRune1_4": {
       "name": "阿瑟隆之盾符文 (IV)",
@@ -9398,13 +9403,13 @@
           "title": "6 件套效果",
           "values": [],
           "texts": [
-            "怒气护盾额外提供20%暴击几率和50%暴击伤害。"
+            "怒气护盾额外提供20%暴击几率和250%暴击伤害。"
           ]
         }
       ],
       "effect_note": "符文属性随等级成长；此处显示1级基础值和每级成长，套装效果需满足件数。",
       "source_file": "resources.assets",
-      "source_path_id": 5720
+      "source_path_id": 5793
     },
     "WarriorSetRune1_5": {
       "name": "阿瑟隆之盾符文 (V)",
@@ -9452,13 +9457,13 @@
           "title": "6 件套效果",
           "values": [],
           "texts": [
-            "怒气护盾额外提供20%暴击几率和50%暴击伤害。"
+            "怒气护盾额外提供20%暴击几率和250%暴击伤害。"
           ]
         }
       ],
       "effect_note": "符文属性随等级成长；此处显示1级基础值和每级成长，套装效果需满足件数。",
       "source_file": "resources.assets",
-      "source_path_id": 5721
+      "source_path_id": 5794
     },
     "WarriorSetRune1_6": {
       "name": "阿瑟隆之盾符文 (VI)",
@@ -9506,13 +9511,13 @@
           "title": "6 件套效果",
           "values": [],
           "texts": [
-            "怒气护盾额外提供20%暴击几率和50%暴击伤害。"
+            "怒气护盾额外提供20%暴击几率和250%暴击伤害。"
           ]
         }
       ],
       "effect_note": "符文属性随等级成长；此处显示1级基础值和每级成长，套装效果需满足件数。",
       "source_file": "resources.assets",
-      "source_path_id": 5722
+      "source_path_id": 5795
     },
     "WarriorSetRune2_1": {
       "name": "风暴之眼符文 (I)",
@@ -9561,7 +9566,7 @@
       ],
       "effect_note": "符文属性随等级成长；此处显示1级基础值和每级成长，套装效果需满足件数。",
       "source_file": "resources.assets",
-      "source_path_id": 5723
+      "source_path_id": 5796
     },
     "WarriorSetRune2_2": {
       "name": "风暴之眼符文 (II)",
@@ -9626,7 +9631,7 @@
       ],
       "effect_note": "符文属性随等级成长；此处显示1级基础值和每级成长，套装效果需满足件数。",
       "source_file": "resources.assets",
-      "source_path_id": 5724
+      "source_path_id": 5797
     },
     "WarriorSetRune2_3": {
       "name": "风暴之眼符文 (III)",
@@ -9680,7 +9685,7 @@
       ],
       "effect_note": "符文属性随等级成长；此处显示1级基础值和每级成长，套装效果需满足件数。",
       "source_file": "resources.assets",
-      "source_path_id": 5725
+      "source_path_id": 5798
     },
     "WarriorSetRune2_4": {
       "name": "风暴之眼符文 (IV)",
@@ -9734,7 +9739,7 @@
       ],
       "effect_note": "符文属性随等级成长；此处显示1级基础值和每级成长，套装效果需满足件数。",
       "source_file": "resources.assets",
-      "source_path_id": 5726
+      "source_path_id": 5799
     },
     "WarriorSetRune2_5": {
       "name": "风暴之眼符文 (V)",
@@ -9788,7 +9793,7 @@
       ],
       "effect_note": "符文属性随等级成长；此处显示1级基础值和每级成长，套装效果需满足件数。",
       "source_file": "resources.assets",
-      "source_path_id": 5727
+      "source_path_id": 5800
     },
     "WarriorSetRune2_6": {
       "name": "风暴之眼符文 (VI)",
@@ -9842,7 +9847,7 @@
       ],
       "effect_note": "符文属性随等级成长；此处显示1级基础值和每级成长，套装效果需满足件数。",
       "source_file": "resources.assets",
-      "source_path_id": 5728
+      "source_path_id": 5801
     },
     "WarriorSetRune3_1": {
       "name": "山岳之重符文 (I)",
@@ -9878,20 +9883,20 @@
           "title": "4 件套效果",
           "values": [],
           "texts": [
-            "每次施放[普通攻击]使裂地击的冷却时间减少0.8秒。"
+            "每次施放[普通攻击]使裂地击的冷却时间减少1秒。"
           ]
         },
         {
           "title": "6 件套效果",
           "values": [],
           "texts": [
-            "你施加的[眩晕]结束或被你再次施加时，敌人陷入[碎骨]状态8秒，受到你的暴击伤害提高250%。"
+            "你施加的[眩晕]结束或被你再次施加时，敌人陷入[碎骨]状态8秒，受到你的暴击伤害提高350%。"
           ]
         }
       ],
       "effect_note": "符文属性随等级成长；此处显示1级基础值和每级成长，套装效果需满足件数。",
       "source_file": "resources.assets",
-      "source_path_id": 5729
+      "source_path_id": 5802
     },
     "WarriorSetRune3_2": {
       "name": "山岳之重符文 (II)",
@@ -9943,20 +9948,20 @@
           "title": "4 件套效果",
           "values": [],
           "texts": [
-            "每次施放[普通攻击]使裂地击的冷却时间减少0.8秒。"
+            "每次施放[普通攻击]使裂地击的冷却时间减少1秒。"
           ]
         },
         {
           "title": "6 件套效果",
           "values": [],
           "texts": [
-            "你施加的[眩晕]结束或被你再次施加时，敌人陷入[碎骨]状态8秒，受到你的暴击伤害提高250%。"
+            "你施加的[眩晕]结束或被你再次施加时，敌人陷入[碎骨]状态8秒，受到你的暴击伤害提高350%。"
           ]
         }
       ],
       "effect_note": "符文属性随等级成长；此处显示1级基础值和每级成长，套装效果需满足件数。",
       "source_file": "resources.assets",
-      "source_path_id": 5730
+      "source_path_id": 5803
     },
     "WarriorSetRune3_3": {
       "name": "山岳之重符文 (III)",
@@ -9997,20 +10002,20 @@
           "title": "4 件套效果",
           "values": [],
           "texts": [
-            "每次施放[普通攻击]使裂地击的冷却时间减少0.8秒。"
+            "每次施放[普通攻击]使裂地击的冷却时间减少1秒。"
           ]
         },
         {
           "title": "6 件套效果",
           "values": [],
           "texts": [
-            "你施加的[眩晕]结束或被你再次施加时，敌人陷入[碎骨]状态8秒，受到你的暴击伤害提高250%。"
+            "你施加的[眩晕]结束或被你再次施加时，敌人陷入[碎骨]状态8秒，受到你的暴击伤害提高350%。"
           ]
         }
       ],
       "effect_note": "符文属性随等级成长；此处显示1级基础值和每级成长，套装效果需满足件数。",
       "source_file": "resources.assets",
-      "source_path_id": 5731
+      "source_path_id": 5804
     },
     "WarriorSetRune3_4": {
       "name": "山岳之重符文 (IV)",
@@ -10051,20 +10056,20 @@
           "title": "4 件套效果",
           "values": [],
           "texts": [
-            "每次施放[普通攻击]使裂地击的冷却时间减少0.8秒。"
+            "每次施放[普通攻击]使裂地击的冷却时间减少1秒。"
           ]
         },
         {
           "title": "6 件套效果",
           "values": [],
           "texts": [
-            "你施加的[眩晕]结束或被你再次施加时，敌人陷入[碎骨]状态8秒，受到你的暴击伤害提高250%。"
+            "你施加的[眩晕]结束或被你再次施加时，敌人陷入[碎骨]状态8秒，受到你的暴击伤害提高350%。"
           ]
         }
       ],
       "effect_note": "符文属性随等级成长；此处显示1级基础值和每级成长，套装效果需满足件数。",
       "source_file": "resources.assets",
-      "source_path_id": 5732
+      "source_path_id": 5805
     },
     "WarriorSetRune3_5": {
       "name": "山岳之重符文 (V)",
@@ -10105,20 +10110,20 @@
           "title": "4 件套效果",
           "values": [],
           "texts": [
-            "每次施放[普通攻击]使裂地击的冷却时间减少0.8秒。"
+            "每次施放[普通攻击]使裂地击的冷却时间减少1秒。"
           ]
         },
         {
           "title": "6 件套效果",
           "values": [],
           "texts": [
-            "你施加的[眩晕]结束或被你再次施加时，敌人陷入[碎骨]状态8秒，受到你的暴击伤害提高250%。"
+            "你施加的[眩晕]结束或被你再次施加时，敌人陷入[碎骨]状态8秒，受到你的暴击伤害提高350%。"
           ]
         }
       ],
       "effect_note": "符文属性随等级成长；此处显示1级基础值和每级成长，套装效果需满足件数。",
       "source_file": "resources.assets",
-      "source_path_id": 5733
+      "source_path_id": 5806
     },
     "WarriorSetRune3_6": {
       "name": "山岳之重符文 (VI)",
@@ -10159,20 +10164,20 @@
           "title": "4 件套效果",
           "values": [],
           "texts": [
-            "每次施放[普通攻击]使裂地击的冷却时间减少0.8秒。"
+            "每次施放[普通攻击]使裂地击的冷却时间减少1秒。"
           ]
         },
         {
           "title": "6 件套效果",
           "values": [],
           "texts": [
-            "你施加的[眩晕]结束或被你再次施加时，敌人陷入[碎骨]状态8秒，受到你的暴击伤害提高250%。"
+            "你施加的[眩晕]结束或被你再次施加时，敌人陷入[碎骨]状态8秒，受到你的暴击伤害提高350%。"
           ]
         }
       ],
       "effect_note": "符文属性随等级成长；此处显示1级基础值和每级成长，套装效果需满足件数。",
       "source_file": "resources.assets",
-      "source_path_id": 5734
+      "source_path_id": 5807
     },
     "WarriorSetRune4_1": {
       "name": "秋收之月符文 (I)",
@@ -10221,7 +10226,7 @@
       ],
       "effect_note": "符文属性随等级成长；此处显示1级基础值和每级成长，套装效果需满足件数。",
       "source_file": "resources.assets",
-      "source_path_id": 5735
+      "source_path_id": 5808
     },
     "WarriorSetRune4_2": {
       "name": "秋收之月符文 (II)",
@@ -10286,7 +10291,7 @@
       ],
       "effect_note": "符文属性随等级成长；此处显示1级基础值和每级成长，套装效果需满足件数。",
       "source_file": "resources.assets",
-      "source_path_id": 5736
+      "source_path_id": 5809
     },
     "WarriorSetRune4_3": {
       "name": "秋收之月符文 (III)",
@@ -10340,7 +10345,7 @@
       ],
       "effect_note": "符文属性随等级成长；此处显示1级基础值和每级成长，套装效果需满足件数。",
       "source_file": "resources.assets",
-      "source_path_id": 5737
+      "source_path_id": 5810
     },
     "WarriorSetRune4_4": {
       "name": "秋收之月符文 (IV)",
@@ -10394,7 +10399,7 @@
       ],
       "effect_note": "符文属性随等级成长；此处显示1级基础值和每级成长，套装效果需满足件数。",
       "source_file": "resources.assets",
-      "source_path_id": 5738
+      "source_path_id": 5811
     },
     "WarriorSetRune4_5": {
       "name": "秋收之月符文 (V)",
@@ -10448,7 +10453,7 @@
       ],
       "effect_note": "符文属性随等级成长；此处显示1级基础值和每级成长，套装效果需满足件数。",
       "source_file": "resources.assets",
-      "source_path_id": 5739
+      "source_path_id": 5812
     },
     "WarriorSetRune4_6": {
       "name": "秋收之月符文 (VI)",
@@ -10502,7 +10507,7 @@
       ],
       "effect_note": "符文属性随等级成长；此处显示1级基础值和每级成长，套装效果需满足件数。",
       "source_file": "resources.assets",
-      "source_path_id": 5740
+      "source_path_id": 5813
     },
     "WarriorSetRune5_1": {
       "name": "火山之怒符文 (I)",
@@ -10531,14 +10536,14 @@
           "title": "2 件套效果",
           "values": [],
           "texts": [
-            "强力攻击伤害 +100%。"
+            "强力攻击伤害 +50%。"
           ]
         },
         {
           "title": "4 件套效果",
           "values": [],
           "texts": [
-            "烈焰斩施加[灼烧]，对受到[灼烧]影响的敌人造成100%更多伤害。"
+            "烈焰斩施加[灼烧]，对受到[灼烧]影响的敌人造成250%更多伤害。"
           ]
         },
         {
@@ -10551,7 +10556,7 @@
       ],
       "effect_note": "符文属性随等级成长；此处显示1级基础值和每级成长，套装效果需满足件数。",
       "source_file": "resources.assets",
-      "source_path_id": 5741
+      "source_path_id": 5814
     },
     "WarriorSetRune5_2": {
       "name": "火山之怒符文 (II)",
@@ -10596,14 +10601,14 @@
           "title": "2 件套效果",
           "values": [],
           "texts": [
-            "强力攻击伤害 +100%。"
+            "强力攻击伤害 +50%。"
           ]
         },
         {
           "title": "4 件套效果",
           "values": [],
           "texts": [
-            "烈焰斩施加[灼烧]，对受到[灼烧]影响的敌人造成100%更多伤害。"
+            "烈焰斩施加[灼烧]，对受到[灼烧]影响的敌人造成250%更多伤害。"
           ]
         },
         {
@@ -10616,7 +10621,7 @@
       ],
       "effect_note": "符文属性随等级成长；此处显示1级基础值和每级成长，套装效果需满足件数。",
       "source_file": "resources.assets",
-      "source_path_id": 5742
+      "source_path_id": 5815
     },
     "WarriorSetRune5_3": {
       "name": "火山之怒符文 (III)",
@@ -10650,14 +10655,14 @@
           "title": "2 件套效果",
           "values": [],
           "texts": [
-            "强力攻击伤害 +100%。"
+            "强力攻击伤害 +50%。"
           ]
         },
         {
           "title": "4 件套效果",
           "values": [],
           "texts": [
-            "烈焰斩施加[灼烧]，对受到[灼烧]影响的敌人造成100%更多伤害。"
+            "烈焰斩施加[灼烧]，对受到[灼烧]影响的敌人造成250%更多伤害。"
           ]
         },
         {
@@ -10670,7 +10675,7 @@
       ],
       "effect_note": "符文属性随等级成长；此处显示1级基础值和每级成长，套装效果需满足件数。",
       "source_file": "resources.assets",
-      "source_path_id": 5743
+      "source_path_id": 5816
     },
     "WarriorSetRune5_4": {
       "name": "火山之怒符文 (IV)",
@@ -10704,14 +10709,14 @@
           "title": "2 件套效果",
           "values": [],
           "texts": [
-            "强力攻击伤害 +100%。"
+            "强力攻击伤害 +50%。"
           ]
         },
         {
           "title": "4 件套效果",
           "values": [],
           "texts": [
-            "烈焰斩施加[灼烧]，对受到[灼烧]影响的敌人造成100%更多伤害。"
+            "烈焰斩施加[灼烧]，对受到[灼烧]影响的敌人造成250%更多伤害。"
           ]
         },
         {
@@ -10724,7 +10729,7 @@
       ],
       "effect_note": "符文属性随等级成长；此处显示1级基础值和每级成长，套装效果需满足件数。",
       "source_file": "resources.assets",
-      "source_path_id": 5744
+      "source_path_id": 5817
     },
     "WarriorSetRune5_5": {
       "name": "火山之怒符文 (V)",
@@ -10758,14 +10763,14 @@
           "title": "2 件套效果",
           "values": [],
           "texts": [
-            "强力攻击伤害 +100%。"
+            "强力攻击伤害 +50%。"
           ]
         },
         {
           "title": "4 件套效果",
           "values": [],
           "texts": [
-            "烈焰斩施加[灼烧]，对受到[灼烧]影响的敌人造成100%更多伤害。"
+            "烈焰斩施加[灼烧]，对受到[灼烧]影响的敌人造成250%更多伤害。"
           ]
         },
         {
@@ -10778,7 +10783,7 @@
       ],
       "effect_note": "符文属性随等级成长；此处显示1级基础值和每级成长，套装效果需满足件数。",
       "source_file": "resources.assets",
-      "source_path_id": 5745
+      "source_path_id": 5818
     },
     "WarriorSetRune5_6": {
       "name": "火山之怒符文 (VI)",
@@ -10812,14 +10817,14 @@
           "title": "2 件套效果",
           "values": [],
           "texts": [
-            "强力攻击伤害 +100%。"
+            "强力攻击伤害 +50%。"
           ]
         },
         {
           "title": "4 件套效果",
           "values": [],
           "texts": [
-            "烈焰斩施加[灼烧]，对受到[灼烧]影响的敌人造成100%更多伤害。"
+            "烈焰斩施加[灼烧]，对受到[灼烧]影响的敌人造成250%更多伤害。"
           ]
         },
         {
@@ -10832,7 +10837,7 @@
       ],
       "effect_note": "符文属性随等级成长；此处显示1级基础值和每级成长，套装效果需满足件数。",
       "source_file": "resources.assets",
-      "source_path_id": 5746
+      "source_path_id": 5819
     },
     "GemAmethyst1": {
       "name": "粗糙的紫水晶球",
@@ -10884,7 +10889,7 @@
       ],
       "effect_note": "",
       "source_file": "sharedassets0.assets",
-      "source_path_id": 64333
+      "source_path_id": 65797
     },
     "GemAmethyst2": {
       "name": "碎裂的紫水晶泪滴",
@@ -10936,7 +10941,7 @@
       ],
       "effect_note": "",
       "source_file": "sharedassets0.assets",
-      "source_path_id": 64334
+      "source_path_id": 65798
     },
     "GemAmethyst3": {
       "name": "粗砺的紫水晶方块",
@@ -10988,7 +10993,7 @@
       ],
       "effect_note": "",
       "source_file": "sharedassets0.assets",
-      "source_path_id": 64335
+      "source_path_id": 65799
     },
     "GemAmethyst4": {
       "name": "抛光的紫水晶菱形",
@@ -11040,7 +11045,7 @@
       ],
       "effect_note": "",
       "source_file": "sharedassets0.assets",
-      "source_path_id": 64336
+      "source_path_id": 65800
     },
     "GemAmethyst5": {
       "name": "无瑕的紫水晶六边形",
@@ -11092,7 +11097,7 @@
       ],
       "effect_note": "",
       "source_file": "sharedassets0.assets",
-      "source_path_id": 64337
+      "source_path_id": 65801
     },
     "GemAmethyst6": {
       "name": "璀璨的紫水晶八边形",
@@ -11144,7 +11149,7 @@
       ],
       "effect_note": "",
       "source_file": "sharedassets0.assets",
-      "source_path_id": 64338
+      "source_path_id": 65802
     },
     "GemAmethyst7": {
       "name": "完美的紫水晶星形",
@@ -11196,7 +11201,7 @@
       ],
       "effect_note": "",
       "source_file": "sharedassets0.assets",
-      "source_path_id": 64339
+      "source_path_id": 65803
     },
     "GemDiamond1": {
       "name": "粗糙的钻石球",
@@ -11248,7 +11253,7 @@
       ],
       "effect_note": "",
       "source_file": "sharedassets0.assets",
-      "source_path_id": 64340
+      "source_path_id": 65804
     },
     "GemDiamond2": {
       "name": "碎裂的钻石泪滴",
@@ -11300,7 +11305,7 @@
       ],
       "effect_note": "",
       "source_file": "sharedassets0.assets",
-      "source_path_id": 64341
+      "source_path_id": 65805
     },
     "GemDiamond3": {
       "name": "粗砺的钻石方块",
@@ -11352,7 +11357,7 @@
       ],
       "effect_note": "",
       "source_file": "sharedassets0.assets",
-      "source_path_id": 64342
+      "source_path_id": 65806
     },
     "GemDiamond4": {
       "name": "抛光的钻石菱形",
@@ -11404,7 +11409,7 @@
       ],
       "effect_note": "",
       "source_file": "sharedassets0.assets",
-      "source_path_id": 64343
+      "source_path_id": 65807
     },
     "GemDiamond5": {
       "name": "无瑕的钻石六边形",
@@ -11456,7 +11461,7 @@
       ],
       "effect_note": "",
       "source_file": "sharedassets0.assets",
-      "source_path_id": 64344
+      "source_path_id": 65808
     },
     "GemDiamond6": {
       "name": "璀璨的钻石八边形",
@@ -11508,7 +11513,7 @@
       ],
       "effect_note": "",
       "source_file": "sharedassets0.assets",
-      "source_path_id": 64345
+      "source_path_id": 65809
     },
     "GemDiamond7": {
       "name": "完美的钻石星形",
@@ -11560,7 +11565,7 @@
       ],
       "effect_note": "",
       "source_file": "sharedassets0.assets",
-      "source_path_id": 64346
+      "source_path_id": 65810
     },
     "GemEmerald1": {
       "name": "粗糙的祖母绿球",
@@ -11612,7 +11617,7 @@
       ],
       "effect_note": "",
       "source_file": "sharedassets0.assets",
-      "source_path_id": 64347
+      "source_path_id": 65811
     },
     "GemEmerald2": {
       "name": "碎裂的祖母绿泪滴",
@@ -11664,7 +11669,7 @@
       ],
       "effect_note": "",
       "source_file": "sharedassets0.assets",
-      "source_path_id": 64348
+      "source_path_id": 65812
     },
     "GemEmerald3": {
       "name": "粗砺的祖母绿方块",
@@ -11716,7 +11721,7 @@
       ],
       "effect_note": "",
       "source_file": "sharedassets0.assets",
-      "source_path_id": 64349
+      "source_path_id": 65813
     },
     "GemEmerald4": {
       "name": "抛光的祖母绿菱形",
@@ -11768,7 +11773,7 @@
       ],
       "effect_note": "",
       "source_file": "sharedassets0.assets",
-      "source_path_id": 64350
+      "source_path_id": 65814
     },
     "GemEmerald5": {
       "name": "无瑕的祖母绿六边形",
@@ -11820,7 +11825,7 @@
       ],
       "effect_note": "",
       "source_file": "sharedassets0.assets",
-      "source_path_id": 64351
+      "source_path_id": 65815
     },
     "GemEmerald6": {
       "name": "璀璨的祖母绿八边形",
@@ -11872,7 +11877,7 @@
       ],
       "effect_note": "",
       "source_file": "sharedassets0.assets",
-      "source_path_id": 64352
+      "source_path_id": 65816
     },
     "GemEmerald7": {
       "name": "完美的祖母绿星形",
@@ -11924,7 +11929,7 @@
       ],
       "effect_note": "",
       "source_file": "sharedassets0.assets",
-      "source_path_id": 64353
+      "source_path_id": 65817
     },
     "GemRuby1": {
       "name": "粗糙的红宝石球",
@@ -11976,7 +11981,7 @@
       ],
       "effect_note": "",
       "source_file": "sharedassets0.assets",
-      "source_path_id": 64354
+      "source_path_id": 65818
     },
     "GemRuby2": {
       "name": "碎裂的红宝石泪滴",
@@ -12028,7 +12033,7 @@
       ],
       "effect_note": "",
       "source_file": "sharedassets0.assets",
-      "source_path_id": 64355
+      "source_path_id": 65819
     },
     "GemRuby3": {
       "name": "粗砺的红宝石方块",
@@ -12080,7 +12085,7 @@
       ],
       "effect_note": "",
       "source_file": "sharedassets0.assets",
-      "source_path_id": 64356
+      "source_path_id": 65820
     },
     "GemRuby4": {
       "name": "抛光的红宝石菱形",
@@ -12132,7 +12137,7 @@
       ],
       "effect_note": "",
       "source_file": "sharedassets0.assets",
-      "source_path_id": 64357
+      "source_path_id": 65821
     },
     "GemRuby5": {
       "name": "无瑕的红宝石六边形",
@@ -12184,7 +12189,7 @@
       ],
       "effect_note": "",
       "source_file": "sharedassets0.assets",
-      "source_path_id": 64358
+      "source_path_id": 65822
     },
     "GemRuby6": {
       "name": "璀璨的红宝石八边形",
@@ -12236,7 +12241,7 @@
       ],
       "effect_note": "",
       "source_file": "sharedassets0.assets",
-      "source_path_id": 64359
+      "source_path_id": 65823
     },
     "GemRuby7": {
       "name": "完美的红宝石星形",
@@ -12288,7 +12293,7 @@
       ],
       "effect_note": "",
       "source_file": "sharedassets0.assets",
-      "source_path_id": 64360
+      "source_path_id": 65824
     },
     "GemSapphire1": {
       "name": "粗糙的蓝宝石球",
@@ -12340,7 +12345,7 @@
       ],
       "effect_note": "",
       "source_file": "sharedassets0.assets",
-      "source_path_id": 64361
+      "source_path_id": 65825
     },
     "GemSapphire2": {
       "name": "碎裂的蓝宝石泪滴",
@@ -12392,7 +12397,7 @@
       ],
       "effect_note": "",
       "source_file": "sharedassets0.assets",
-      "source_path_id": 64362
+      "source_path_id": 65826
     },
     "GemSapphire3": {
       "name": "粗砺的蓝宝石方块",
@@ -12444,7 +12449,7 @@
       ],
       "effect_note": "",
       "source_file": "sharedassets0.assets",
-      "source_path_id": 64363
+      "source_path_id": 65827
     },
     "GemSapphire4": {
       "name": "抛光的蓝宝石菱形",
@@ -12496,7 +12501,7 @@
       ],
       "effect_note": "",
       "source_file": "sharedassets0.assets",
-      "source_path_id": 64364
+      "source_path_id": 65828
     },
     "GemSapphire5": {
       "name": "无瑕的蓝宝石六边形",
@@ -12548,7 +12553,7 @@
       ],
       "effect_note": "",
       "source_file": "sharedassets0.assets",
-      "source_path_id": 64365
+      "source_path_id": 65829
     },
     "GemSapphire6": {
       "name": "璀璨的蓝宝石八边形",
@@ -12600,7 +12605,7 @@
       ],
       "effect_note": "",
       "source_file": "sharedassets0.assets",
-      "source_path_id": 64366
+      "source_path_id": 65830
     },
     "GemSapphire7": {
       "name": "完美的蓝宝石星形",
@@ -12652,7 +12657,7 @@
       ],
       "effect_note": "",
       "source_file": "sharedassets0.assets",
-      "source_path_id": 64367
+      "source_path_id": 65831
     },
     "GemTopaz1": {
       "name": "粗糙的黄玉球",
@@ -12704,7 +12709,7 @@
       ],
       "effect_note": "",
       "source_file": "sharedassets0.assets",
-      "source_path_id": 64368
+      "source_path_id": 65832
     },
     "GemTopaz2": {
       "name": "碎裂的黄玉泪滴",
@@ -12756,7 +12761,7 @@
       ],
       "effect_note": "",
       "source_file": "sharedassets0.assets",
-      "source_path_id": 64369
+      "source_path_id": 65833
     },
     "GemTopaz3": {
       "name": "粗砺的黄玉方块",
@@ -12808,7 +12813,7 @@
       ],
       "effect_note": "",
       "source_file": "sharedassets0.assets",
-      "source_path_id": 64370
+      "source_path_id": 65834
     },
     "GemTopaz4": {
       "name": "抛光的黄玉菱形",
@@ -12860,7 +12865,7 @@
       ],
       "effect_note": "",
       "source_file": "sharedassets0.assets",
-      "source_path_id": 64371
+      "source_path_id": 65835
     },
     "GemTopaz5": {
       "name": "无瑕的黄玉六边形",
@@ -12912,7 +12917,7 @@
       ],
       "effect_note": "",
       "source_file": "sharedassets0.assets",
-      "source_path_id": 64372
+      "source_path_id": 65836
     },
     "GemTopaz6": {
       "name": "璀璨的黄玉八边形",
@@ -12964,7 +12969,7 @@
       ],
       "effect_note": "",
       "source_file": "sharedassets0.assets",
-      "source_path_id": 64373
+      "source_path_id": 65837
     },
     "GemTopaz7": {
       "name": "完美的黄玉星形",
@@ -13016,10 +13021,46 @@
       ],
       "effect_note": "",
       "source_file": "sharedassets0.assets",
-      "source_path_id": 64374
+      "source_path_id": 65838
     }
   },
   "collectibles": {
+    "BasicAttackPotion1": {
+      "key": "BasicAttackPotion1",
+      "name": "打击附魔",
+      "kind": "material",
+      "item_type": 2
+    },
+    "EliteDamagePotion1": {
+      "key": "EliteDamagePotion1",
+      "name": "猎杀附魔",
+      "kind": "material",
+      "item_type": 2
+    },
+    "ExpPotion2": {
+      "key": "ExpPotion2",
+      "name": "启迪附魔",
+      "kind": "material",
+      "item_type": 2
+    },
+    "GoldPotion2": {
+      "key": "GoldPotion2",
+      "name": "财富附魔",
+      "kind": "material",
+      "item_type": 2
+    },
+    "MagicFindPotion1": {
+      "key": "MagicFindPotion1",
+      "name": "寻宝附魔",
+      "kind": "material",
+      "item_type": 2
+    },
+    "StrongAttackPotion1": {
+      "key": "StrongAttackPotion1",
+      "name": "重击附魔",
+      "kind": "material",
+      "item_type": 2
+    },
     "DivineBack1": {
       "key": "DivineBack1",
       "name": "圣光之翼",
@@ -13035,6 +13076,12 @@
     "LeaderboardReward2": {
       "key": "LeaderboardReward2",
       "name": "凯旋之翼",
+      "kind": "material",
+      "item_type": 3
+    },
+    "LeaderboardReward3": {
+      "key": "LeaderboardReward3",
+      "name": "征服之翼",
       "kind": "material",
       "item_type": 3
     },
@@ -15936,6 +15983,24 @@
       "kind": "chest",
       "item_type": 2
     },
+    "WorldBossLeviathanChest1Inferno": {
+      "key": "WorldBossLeviathanChest1Inferno",
+      "name": "深渊利维坦宝箱 (炼狱)",
+      "kind": "chest",
+      "item_type": 2
+    },
+    "WorldBossLeviathanChest1Nightmare": {
+      "key": "WorldBossLeviathanChest1Nightmare",
+      "name": "深渊利维坦宝箱 (噩梦)",
+      "kind": "chest",
+      "item_type": 2
+    },
+    "WorldBossLeviathanChest1Normal": {
+      "key": "WorldBossLeviathanChest1Normal",
+      "name": "深渊利维坦宝箱 (普通)",
+      "kind": "chest",
+      "item_type": 2
+    },
     "WorldBossPumpkinChest1Inferno": {
       "key": "WorldBossPumpkinChest1Inferno",
       "name": "南瓜王宝箱 (炼狱)",
@@ -15996,6 +16061,18 @@
       "kind": "equipment",
       "item_type": 3
     },
+    "LegendaryGloves12": {
+      "key": "LegendaryGloves12",
+      "name": "碎霜护手",
+      "kind": "equipment",
+      "item_type": 3
+    },
+    "LegendaryGloves13": {
+      "key": "LegendaryGloves13",
+      "name": "雷印手套",
+      "kind": "equipment",
+      "item_type": 3
+    },
     "LegendaryGloves2": {
       "key": "LegendaryGloves2",
       "name": "势不可挡护手",
@@ -16020,6 +16097,12 @@
       "kind": "equipment",
       "item_type": 3
     },
+    "LegendaryRing11": {
+      "key": "LegendaryRing11",
+      "name": "火山口印戒",
+      "kind": "equipment",
+      "item_type": 3
+    },
     "LegendaryRing5": {
       "key": "LegendaryRing5",
       "name": "充能指环",
@@ -16041,6 +16124,12 @@
     "LegendaryShoulder6": {
       "key": "LegendaryShoulder6",
       "name": "噬魂肩甲",
+      "kind": "equipment",
+      "item_type": 3
+    },
+    "LegendaryShoulder8": {
+      "key": "LegendaryShoulder8",
+      "name": "神射肩甲",
       "kind": "equipment",
       "item_type": 3
     },
@@ -16414,7 +16503,5 @@
   "unused_localization_roots": [
     "UncommonRune1",
     "UncommonRune2"
-  ],
-  "source": "Shipped GemData and RuneData assets; verified stat units and protected float checksum.",
-  "resources_sha256": "5f0565bfdc94074daf47d6a817246e25f1a33233a7d309949b180cb644481524"
+  ]
 }

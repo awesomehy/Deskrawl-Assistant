@@ -27,6 +27,7 @@ class RuntimeClient:
         self.last_error: str | None = None
         self.item_events = None
         self.compatibility = {'phase':'idle','message':'连接时自动检测游戏兼容性'}
+        self.adaptation_game_root = None
 
     def _compatibility_changed(self, state):
         self.compatibility = dict(state)
@@ -37,6 +38,11 @@ class RuntimeClient:
         return reader is not None and reader.memory.is_running()
 
     def connect(self, pid: int | None = None) -> dict[str, Any]:
+        # Require the in-memory adapter before opening a game process. Private
+        # maintainer source trees may retain legacy resources for regression.
+        from .game_data import read_game_json
+        from .paths import RESOURCE_ROOT
+        read_game_json(RESOURCE_ROOT / 'data/runtime-type-hints.json')
         from .native_memory import game_pids
         from .native_reader import NativeReader
         with self._guard:
@@ -53,6 +59,7 @@ class RuntimeClient:
                 self.pid = games[0]
                 self.last_error = None
                 result = self._reader.diagnostics()
+                self.adaptation_game_root = self._reader.memory.path.parent
                 result['lock_backend'] = 'direct_set_true'
                 result['background_lock_available'] = True
                 return result

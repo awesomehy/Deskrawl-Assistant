@@ -1,14 +1,6 @@
 {
   "schema_version": 1,
   "scope": "Legendary random primary affixes by generation HeroClass. Secondary affixes are not class filtered; divine fixed stats are excluded.",
-  "source": {
-    "game_version": "1.1.11a",
-    "gameAssemblySha256": "de0896d9f6a20ed7b4137198fef86ba6a029ce001e01617c9aae78c1682d4113",
-    "metadataSha256": "6637c2fcf57dc7d8b8d98ebb733b2b7f5054e355772fd82f1060c68e16f4ae45",
-    "assetsSha256": "035eaaadd68752f81c2baed41befe4d7126cce6bacd721067bfe5b5e117c0a25",
-    "primary_filter": "gu.dxs @ RVA 0x81c410 -> gu.dxt @ RVA 0x81c4d0",
-    "secondary_sampling": "gu.dxf @ RVA 0x81a800 (secondary array sampling; no class filter)"
-  },
   "classes": {
     "Barbarian": 1,
     "Mage": 2,

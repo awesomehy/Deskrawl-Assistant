@@ -1,14 +1,12 @@
 {
   "schema_version": 1,
   "appid": 4623570,
-  "resources_sha256": "5f0565bfdc94074daf47d6a817246e25f1a33233a7d309949b180cb644481524",
-  "source": "Shipped ItemData SteamItemDefId/BlackMistSteamItemDefId and English localization; names remain candidates until exact Steam market description validation.",
   "items": {
     "AncientDivineBow1": {
       "kind": "equipment",
       "rarity": 4,
       "source_class": "ItemData",
-      "source_path_id": 5397,
+      "source_path_id": 5470,
       "source_file": "resources.assets",
       "retired": false,
       "normal": {
@@ -20,7 +18,7 @@
       "kind": "equipment",
       "rarity": 4,
       "source_class": "ItemData",
-      "source_path_id": 5398,
+      "source_path_id": 5471,
       "source_file": "resources.assets",
       "retired": false,
       "normal": {
@@ -32,7 +30,7 @@
       "kind": "equipment",
       "rarity": 4,
       "source_class": "ItemData",
-      "source_path_id": 5281,
+      "source_path_id": 5354,
       "source_file": "resources.assets",
       "retired": false,
       "normal": {
@@ -44,7 +42,7 @@
       "kind": "equipment",
       "rarity": 4,
       "source_class": "ItemData",
-      "source_path_id": 5282,
+      "source_path_id": 5355,
       "source_file": "resources.assets",
       "retired": false,
       "normal": {
@@ -56,7 +54,7 @@
       "kind": "equipment",
       "rarity": 4,
       "source_class": "ItemData",
-      "source_path_id": 5283,
+      "source_path_id": 5356,
       "source_file": "resources.assets",
       "retired": false,
       "normal": {
@@ -68,7 +66,7 @@
       "kind": "equipment",
       "rarity": 4,
       "source_class": "ItemData",
-      "source_path_id": 5399,
+      "source_path_id": 5472,
       "source_file": "resources.assets",
       "retired": false,
       "normal": {
@@ -80,7 +78,7 @@
       "kind": "equipment",
       "rarity": 4,
       "source_class": "ItemData",
-      "source_path_id": 5400,
+      "source_path_id": 5473,
       "source_file": "resources.assets",
       "retired": false,
       "normal": {
@@ -92,7 +90,7 @@
       "kind": "equipment",
       "rarity": 4,
       "source_class": "ItemData",
-      "source_path_id": 5350,
+      "source_path_id": 5423,
       "source_file": "resources.assets",
       "retired": false,
       "normal": {
@@ -104,7 +102,7 @@
       "kind": "equipment",
       "rarity": 4,
       "source_class": "ItemData",
-      "source_path_id": 5351,
+      "source_path_id": 5424,
       "source_file": "resources.assets",
       "retired": false,
       "normal": {
@@ -116,7 +114,7 @@
       "kind": "equipment",
       "rarity": 4,
       "source_class": "ItemData",
-      "source_path_id": 5352,
+      "source_path_id": 5425,
       "source_file": "resources.assets",
       "retired": false,
       "normal": {
@@ -128,7 +126,7 @@
       "kind": "equipment",
       "rarity": 4,
       "source_class": "ItemData",
-      "source_path_id": 5401,
+      "source_path_id": 5474,
       "source_file": "resources.assets",
       "retired": false,
       "normal": {
@@ -140,7 +138,7 @@
       "kind": "equipment",
       "rarity": 4,
       "source_class": "ItemData",
-      "source_path_id": 5198,
+      "source_path_id": 5270,
       "source_file": "resources.assets",
       "retired": false,
       "normal": {
@@ -152,7 +150,7 @@
       "kind": "equipment",
       "rarity": 4,
       "source_class": "ItemData",
-      "source_path_id": 64288,
+      "source_path_id": 65748,
       "source_file": "sharedassets0.assets",
       "retired": false,
       "normal": {
@@ -164,7 +162,7 @@
       "kind": "equipment",
       "rarity": 4,
       "source_class": "ItemData",
-      "source_path_id": 5404,
+      "source_path_id": 5477,
       "source_file": "resources.assets",
       "retired": false,
       "normal": {
@@ -176,7 +174,7 @@
       "kind": "equipment",
       "rarity": 4,
       "source_class": "ItemData",
-      "source_path_id": 5405,
+      "source_path_id": 5478,
       "source_file": "resources.assets",
       "retired": false,
       "normal": {
@@ -188,7 +186,7 @@
       "kind": "equipment",
       "rarity": 4,
       "source_class": "ItemData",
-      "source_path_id": 5288,
+      "source_path_id": 5361,
       "source_file": "resources.assets",
       "retired": false,
       "normal": {
@@ -200,7 +198,7 @@
       "kind": "equipment",
       "rarity": 4,
       "source_class": "ItemData",
-      "source_path_id": 5289,
+      "source_path_id": 5362,
       "source_file": "resources.assets",
       "retired": false,
       "normal": {
@@ -212,7 +210,7 @@
       "kind": "equipment",
       "rarity": 4,
       "source_class": "ItemData",
-      "source_path_id": 5290,
+      "source_path_id": 5363,
       "source_file": "resources.assets",
       "retired": false,
       "normal": {
@@ -224,7 +222,7 @@
       "kind": "equipment",
       "rarity": 4,
       "source_class": "ItemData",
-      "source_path_id": 5406,
+      "source_path_id": 5479,
       "source_file": "resources.assets",
       "retired": false,
       "normal": {
@@ -236,7 +234,7 @@
       "kind": "equipment",
       "rarity": 4,
       "source_class": "ItemData",
-      "source_path_id": 5407,
+      "source_path_id": 5480,
       "source_file": "resources.assets",
       "retired": false,
       "normal": {
@@ -248,7 +246,7 @@
       "kind": "equipment",
       "rarity": 4,
       "source_class": "ItemData",
-      "source_path_id": 5357,
+      "source_path_id": 5430,
       "source_file": "resources.assets",
       "retired": false,
       "normal": {
@@ -260,7 +258,7 @@
       "kind": "equipment",
       "rarity": 4,
       "source_class": "ItemData",
-      "source_path_id": 5358,
+      "source_path_id": 5431,
       "source_file": "resources.assets",
       "retired": false,
       "normal": {
@@ -272,7 +270,7 @@
       "kind": "equipment",
       "rarity": 4,
       "source_class": "ItemData",
-      "source_path_id": 5359,
+      "source_path_id": 5432,
       "source_file": "resources.assets",
       "retired": false,
       "normal": {
@@ -284,7 +282,7 @@
       "kind": "equipment",
       "rarity": 4,
       "source_class": "ItemData",
-      "source_path_id": 5408,
+      "source_path_id": 5481,
       "source_file": "resources.assets",
       "retired": false,
       "normal": {
@@ -296,7 +294,7 @@
       "kind": "material",
       "rarity": 3,
       "source_class": "ItemData",
-      "source_path_id": 64263,
+      "source_path_id": 65720,
       "source_file": "sharedassets0.assets",
       "retired": false,
       "normal": {
@@ -308,7 +306,7 @@
       "kind": "rune",
       "rarity": 5,
       "source_class": "RuneData",
-      "source_path_id": 5435,
+      "source_path_id": 5508,
       "source_file": "resources.assets",
       "retired": false,
       "normal": {
@@ -320,7 +318,7 @@
       "kind": "rune",
       "rarity": 5,
       "source_class": "RuneData",
-      "source_path_id": 5436,
+      "source_path_id": 5509,
       "source_file": "resources.assets",
       "retired": false,
       "normal": {
@@ -332,7 +330,7 @@
       "kind": "rune",
       "rarity": 5,
       "source_class": "RuneData",
-      "source_path_id": 5437,
+      "source_path_id": 5510,
       "source_file": "resources.assets",
       "retired": false,
       "normal": {
@@ -344,7 +342,7 @@
       "kind": "rune",
       "rarity": 5,
       "source_class": "RuneData",
-      "source_path_id": 5438,
+      "source_path_id": 5511,
       "source_file": "resources.assets",
       "retired": false,
       "normal": {
@@ -356,7 +354,7 @@
       "kind": "rune",
       "rarity": 5,
       "source_class": "RuneData",
-      "source_path_id": 5439,
+      "source_path_id": 5512,
       "source_file": "resources.assets",
       "retired": false,
       "normal": {
@@ -368,7 +366,7 @@
       "kind": "rune",
       "rarity": 5,
       "source_class": "RuneData",
-      "source_path_id": 5440,
+      "source_path_id": 5513,
       "source_file": "resources.assets",
       "retired": false,
       "normal": {
@@ -380,7 +378,7 @@
       "kind": "rune",
       "rarity": 5,
       "source_class": "RuneData",
-      "source_path_id": 5441,
+      "source_path_id": 5514,
       "source_file": "resources.assets",
       "retired": false,
       "normal": {
@@ -392,7 +390,7 @@
       "kind": "rune",
       "rarity": 5,
       "source_class": "RuneData",
-      "source_path_id": 5442,
+      "source_path_id": 5515,
       "source_file": "resources.assets",
       "retired": false,
       "normal": {
@@ -404,7 +402,7 @@
       "kind": "rune",
       "rarity": 5,
       "source_class": "RuneData",
-      "source_path_id": 5443,
+      "source_path_id": 5516,
       "source_file": "resources.assets",
       "retired": false,
       "normal": {
@@ -416,7 +414,7 @@
       "kind": "rune",
       "rarity": 5,
       "source_class": "RuneData",
-      "source_path_id": 5444,
+      "source_path_id": 5517,
       "source_file": "resources.assets",
       "retired": false,
       "normal": {
@@ -428,7 +426,7 @@
       "kind": "rune",
       "rarity": 5,
       "source_class": "RuneData",
-      "source_path_id": 5445,
+      "source_path_id": 5518,
       "source_file": "resources.assets",
       "retired": false,
       "normal": {
@@ -440,7 +438,7 @@
       "kind": "rune",
       "rarity": 5,
       "source_class": "RuneData",
-      "source_path_id": 5446,
+      "source_path_id": 5519,
       "source_file": "resources.assets",
       "retired": false,
       "normal": {
@@ -452,7 +450,7 @@
       "kind": "rune",
       "rarity": 5,
       "source_class": "RuneData",
-      "source_path_id": 5447,
+      "source_path_id": 5520,
       "source_file": "resources.assets",
       "retired": false,
       "normal": {
@@ -464,7 +462,7 @@
       "kind": "rune",
       "rarity": 5,
       "source_class": "RuneData",
-      "source_path_id": 5448,
+      "source_path_id": 5521,
       "source_file": "resources.assets",
       "retired": false,
       "normal": {
@@ -476,7 +474,7 @@
       "kind": "rune",
       "rarity": 5,
       "source_class": "RuneData",
-      "source_path_id": 5449,
+      "source_path_id": 5522,
       "source_file": "resources.assets",
       "retired": false,
       "normal": {
@@ -488,7 +486,7 @@
       "kind": "rune",
       "rarity": 5,
       "source_class": "RuneData",
-      "source_path_id": 5450,
+      "source_path_id": 5523,
       "source_file": "resources.assets",
       "retired": false,
       "normal": {
@@ -500,7 +498,7 @@
       "kind": "rune",
       "rarity": 5,
       "source_class": "RuneData",
-      "source_path_id": 5451,
+      "source_path_id": 5524,
       "source_file": "resources.assets",
       "retired": false,
       "normal": {
@@ -512,7 +510,7 @@
       "kind": "rune",
       "rarity": 5,
       "source_class": "RuneData",
-      "source_path_id": 5452,
+      "source_path_id": 5525,
       "source_file": "resources.assets",
       "retired": false,
       "normal": {
@@ -524,7 +522,7 @@
       "kind": "rune",
       "rarity": 5,
       "source_class": "RuneData",
-      "source_path_id": 5453,
+      "source_path_id": 5526,
       "source_file": "resources.assets",
       "retired": false,
       "normal": {
@@ -536,7 +534,7 @@
       "kind": "rune",
       "rarity": 5,
       "source_class": "RuneData",
-      "source_path_id": 5454,
+      "source_path_id": 5527,
       "source_file": "resources.assets",
       "retired": false,
       "normal": {
@@ -548,7 +546,7 @@
       "kind": "rune",
       "rarity": 5,
       "source_class": "RuneData",
-      "source_path_id": 5455,
+      "source_path_id": 5528,
       "source_file": "resources.assets",
       "retired": false,
       "normal": {
@@ -560,7 +558,7 @@
       "kind": "rune",
       "rarity": 5,
       "source_class": "RuneData",
-      "source_path_id": 5456,
+      "source_path_id": 5529,
       "source_file": "resources.assets",
       "retired": false,
       "normal": {
@@ -572,7 +570,7 @@
       "kind": "rune",
       "rarity": 5,
       "source_class": "RuneData",
-      "source_path_id": 5457,
+      "source_path_id": 5530,
       "source_file": "resources.assets",
       "retired": false,
       "normal": {
@@ -584,7 +582,7 @@
       "kind": "rune",
       "rarity": 5,
       "source_class": "RuneData",
-      "source_path_id": 5458,
+      "source_path_id": 5531,
       "source_file": "resources.assets",
       "retired": false,
       "normal": {
@@ -596,7 +594,7 @@
       "kind": "rune",
       "rarity": 5,
       "source_class": "RuneData",
-      "source_path_id": 5459,
+      "source_path_id": 5532,
       "source_file": "resources.assets",
       "retired": false,
       "normal": {
@@ -608,7 +606,7 @@
       "kind": "rune",
       "rarity": 5,
       "source_class": "RuneData",
-      "source_path_id": 5460,
+      "source_path_id": 5533,
       "source_file": "resources.assets",
       "retired": false,
       "normal": {
@@ -620,7 +618,7 @@
       "kind": "rune",
       "rarity": 5,
       "source_class": "RuneData",
-      "source_path_id": 5461,
+      "source_path_id": 5534,
       "source_file": "resources.assets",
       "retired": false,
       "normal": {
@@ -632,7 +630,7 @@
       "kind": "rune",
       "rarity": 5,
       "source_class": "RuneData",
-      "source_path_id": 5462,
+      "source_path_id": 5535,
       "source_file": "resources.assets",
       "retired": false,
       "normal": {
@@ -644,7 +642,7 @@
       "kind": "rune",
       "rarity": 5,
       "source_class": "RuneData",
-      "source_path_id": 5463,
+      "source_path_id": 5536,
       "source_file": "resources.assets",
       "retired": false,
       "normal": {
@@ -656,7 +654,7 @@
       "kind": "rune",
       "rarity": 5,
       "source_class": "RuneData",
-      "source_path_id": 5464,
+      "source_path_id": 5537,
       "source_file": "resources.assets",
       "retired": false,
       "normal": {
@@ -668,7 +666,7 @@
       "kind": "equipment",
       "rarity": 3,
       "source_class": "ItemData",
-      "source_path_id": 5409,
+      "source_path_id": 5482,
       "source_file": "resources.assets",
       "retired": false,
       "black_mist": {
@@ -680,7 +678,7 @@
       "kind": "equipment",
       "rarity": 3,
       "source_class": "ItemData",
-      "source_path_id": 64290,
+      "source_path_id": 65750,
       "source_file": "sharedassets0.assets",
       "retired": false,
       "black_mist": {
@@ -692,7 +690,7 @@
       "kind": "equipment",
       "rarity": 3,
       "source_class": "ItemData",
-      "source_path_id": 64291,
+      "source_path_id": 65751,
       "source_file": "sharedassets0.assets",
       "retired": false,
       "black_mist": {
@@ -704,7 +702,7 @@
       "kind": "equipment",
       "rarity": 3,
       "source_class": "ItemData",
-      "source_path_id": 5211,
+      "source_path_id": 5284,
       "source_file": "resources.assets",
       "retired": false,
       "black_mist": {
@@ -716,7 +714,7 @@
       "kind": "equipment",
       "rarity": 3,
       "source_class": "ItemData",
-      "source_path_id": 5212,
+      "source_path_id": 5285,
       "source_file": "resources.assets",
       "retired": false,
       "black_mist": {
@@ -728,7 +726,7 @@
       "kind": "equipment",
       "rarity": 3,
       "source_class": "ItemData",
-      "source_path_id": 5213,
+      "source_path_id": 5286,
       "source_file": "resources.assets",
       "retired": false,
       "black_mist": {
@@ -740,7 +738,7 @@
       "kind": "equipment",
       "rarity": 3,
       "source_class": "ItemData",
-      "source_path_id": 5226,
+      "source_path_id": 5299,
       "source_file": "resources.assets",
       "retired": false,
       "black_mist": {
@@ -752,7 +750,7 @@
       "kind": "equipment",
       "rarity": 3,
       "source_class": "ItemData",
-      "source_path_id": 5227,
+      "source_path_id": 5300,
       "source_file": "resources.assets",
       "retired": false,
       "black_mist": {
@@ -764,7 +762,7 @@
       "kind": "equipment",
       "rarity": 3,
       "source_class": "ItemData",
-      "source_path_id": 64292,
+      "source_path_id": 65752,
       "source_file": "sharedassets0.assets",
       "retired": false,
       "black_mist": {
@@ -776,7 +774,7 @@
       "kind": "equipment",
       "rarity": 3,
       "source_class": "ItemData",
-      "source_path_id": 5228,
+      "source_path_id": 5301,
       "source_file": "resources.assets",
       "retired": false,
       "black_mist": {
@@ -788,7 +786,7 @@
       "kind": "equipment",
       "rarity": 3,
       "source_class": "ItemData",
-      "source_path_id": 5229,
+      "source_path_id": 5302,
       "source_file": "resources.assets",
       "retired": false,
       "black_mist": {
@@ -800,7 +798,7 @@
       "kind": "equipment",
       "rarity": 3,
       "source_class": "ItemData",
-      "source_path_id": 5410,
+      "source_path_id": 5483,
       "source_file": "resources.assets",
       "retired": false,
       "black_mist": {
@@ -812,7 +810,7 @@
       "kind": "equipment",
       "rarity": 3,
       "source_class": "ItemData",
-      "source_path_id": 5411,
+      "source_path_id": 5484,
       "source_file": "resources.assets",
       "retired": false,
       "black_mist": {
@@ -824,7 +822,7 @@
       "kind": "equipment",
       "rarity": 3,
       "source_class": "ItemData",
-      "source_path_id": 5412,
+      "source_path_id": 5485,
       "source_file": "resources.assets",
       "retired": false,
       "black_mist": {
@@ -836,7 +834,7 @@
       "kind": "equipment",
       "rarity": 3,
       "source_class": "ItemData",
-      "source_path_id": 5242,
+      "source_path_id": 5315,
       "source_file": "resources.assets",
       "retired": false,
       "black_mist": {
@@ -848,7 +846,7 @@
       "kind": "equipment",
       "rarity": 3,
       "source_class": "ItemData",
-      "source_path_id": 5243,
+      "source_path_id": 5316,
       "source_file": "resources.assets",
       "retired": false,
       "black_mist": {
@@ -860,7 +858,7 @@
       "kind": "equipment",
       "rarity": 3,
       "source_class": "ItemData",
-      "source_path_id": 5244,
+      "source_path_id": 5317,
       "source_file": "resources.assets",
       "retired": false,
       "black_mist": {
@@ -872,7 +870,7 @@
       "kind": "equipment",
       "rarity": 3,
       "source_class": "ItemData",
-      "source_path_id": 5245,
+      "source_path_id": 5318,
       "source_file": "resources.assets",
       "retired": false,
       "black_mist": {
@@ -884,7 +882,7 @@
       "kind": "equipment",
       "rarity": 3,
       "source_class": "ItemData",
-      "source_path_id": 64293,
+      "source_path_id": 65753,
       "source_file": "sharedassets0.assets",
       "retired": false,
       "black_mist": {
@@ -896,7 +894,7 @@
       "kind": "equipment",
       "rarity": 3,
       "source_class": "ItemData",
-      "source_path_id": 5246,
+      "source_path_id": 5319,
       "source_file": "resources.assets",
       "retired": false,
       "black_mist": {
@@ -908,7 +906,7 @@
       "kind": "equipment",
       "rarity": 3,
       "source_class": "ItemData",
-      "source_path_id": 5263,
+      "source_path_id": 5336,
       "source_file": "resources.assets",
       "retired": false,
       "black_mist": {
@@ -920,7 +918,7 @@
       "kind": "equipment",
       "rarity": 3,
       "source_class": "ItemData",
-      "source_path_id": 5264,
+      "source_path_id": 5337,
       "source_file": "resources.assets",
       "retired": false,
       "black_mist": {
@@ -932,7 +930,7 @@
       "kind": "equipment",
       "rarity": 3,
       "source_class": "ItemData",
-      "source_path_id": 5265,
+      "source_path_id": 5338,
       "source_file": "resources.assets",
       "retired": false,
       "black_mist": {
@@ -940,11 +938,35 @@
         "market_hash_name": "Gauntlets of Heaven's Verdict (Black Mist)"
       }
     },
+    "LegendaryGloves12": {
+      "kind": "equipment",
+      "rarity": 3,
+      "source_class": "ItemData",
+      "source_path_id": 65754,
+      "source_file": "sharedassets0.assets",
+      "retired": false,
+      "black_mist": {
+        "definition_id": 3071,
+        "market_hash_name": "Shatterfrost Gauntlets (Black Mist)"
+      }
+    },
+    "LegendaryGloves13": {
+      "kind": "equipment",
+      "rarity": 3,
+      "source_class": "ItemData",
+      "source_path_id": 65755,
+      "source_file": "sharedassets0.assets",
+      "retired": false,
+      "black_mist": {
+        "definition_id": 3074,
+        "market_hash_name": "Thunderbrand Gloves (Black Mist)"
+      }
+    },
     "LegendaryGloves2": {
       "kind": "equipment",
       "rarity": 3,
       "source_class": "ItemData",
-      "source_path_id": 64294,
+      "source_path_id": 65756,
       "source_file": "sharedassets0.assets",
       "retired": false,
       "black_mist": {
@@ -956,7 +978,7 @@
       "kind": "equipment",
       "rarity": 3,
       "source_class": "ItemData",
-      "source_path_id": 5266,
+      "source_path_id": 5339,
       "source_file": "resources.assets",
       "retired": false,
       "black_mist": {
@@ -968,7 +990,7 @@
       "kind": "equipment",
       "rarity": 3,
       "source_class": "ItemData",
-      "source_path_id": 5267,
+      "source_path_id": 5340,
       "source_file": "resources.assets",
       "retired": false,
       "black_mist": {
@@ -980,7 +1002,7 @@
       "kind": "equipment",
       "rarity": 3,
       "source_class": "ItemData",
-      "source_path_id": 5268,
+      "source_path_id": 5341,
       "source_file": "resources.assets",
       "retired": false,
       "black_mist": {
@@ -992,7 +1014,7 @@
       "kind": "equipment",
       "rarity": 3,
       "source_class": "ItemData",
-      "source_path_id": 5269,
+      "source_path_id": 5342,
       "source_file": "resources.assets",
       "retired": false,
       "black_mist": {
@@ -1004,7 +1026,7 @@
       "kind": "equipment",
       "rarity": 3,
       "source_class": "ItemData",
-      "source_path_id": 5270,
+      "source_path_id": 5343,
       "source_file": "resources.assets",
       "retired": false,
       "black_mist": {
@@ -1016,7 +1038,7 @@
       "kind": "equipment",
       "rarity": 3,
       "source_class": "ItemData",
-      "source_path_id": 5271,
+      "source_path_id": 5344,
       "source_file": "resources.assets",
       "retired": false,
       "black_mist": {
@@ -1028,7 +1050,7 @@
       "kind": "equipment",
       "rarity": 3,
       "source_class": "ItemData",
-      "source_path_id": 5272,
+      "source_path_id": 5345,
       "source_file": "resources.assets",
       "retired": false,
       "black_mist": {
@@ -1040,7 +1062,7 @@
       "kind": "equipment",
       "rarity": 3,
       "source_class": "ItemData",
-      "source_path_id": 5291,
+      "source_path_id": 5364,
       "source_file": "resources.assets",
       "retired": false,
       "black_mist": {
@@ -1052,7 +1074,7 @@
       "kind": "equipment",
       "rarity": 3,
       "source_class": "ItemData",
-      "source_path_id": 5292,
+      "source_path_id": 5365,
       "source_file": "resources.assets",
       "retired": false,
       "black_mist": {
@@ -1064,7 +1086,7 @@
       "kind": "equipment",
       "rarity": 3,
       "source_class": "ItemData",
-      "source_path_id": 5293,
+      "source_path_id": 5366,
       "source_file": "resources.assets",
       "retired": false,
       "black_mist": {
@@ -1076,7 +1098,7 @@
       "kind": "equipment",
       "rarity": 3,
       "source_class": "ItemData",
-      "source_path_id": 5294,
+      "source_path_id": 5367,
       "source_file": "resources.assets",
       "retired": false,
       "black_mist": {
@@ -1088,7 +1110,7 @@
       "kind": "equipment",
       "rarity": 3,
       "source_class": "ItemData",
-      "source_path_id": 5295,
+      "source_path_id": 5368,
       "source_file": "resources.assets",
       "retired": false,
       "black_mist": {
@@ -1100,7 +1122,7 @@
       "kind": "equipment",
       "rarity": 3,
       "source_class": "ItemData",
-      "source_path_id": 5413,
+      "source_path_id": 5486,
       "source_file": "resources.assets",
       "retired": false,
       "black_mist": {
@@ -1112,7 +1134,7 @@
       "kind": "equipment",
       "rarity": 3,
       "source_class": "ItemData",
-      "source_path_id": 5308,
+      "source_path_id": 5381,
       "source_file": "resources.assets",
       "retired": false,
       "black_mist": {
@@ -1124,7 +1146,7 @@
       "kind": "equipment",
       "rarity": 3,
       "source_class": "ItemData",
-      "source_path_id": 64295,
+      "source_path_id": 65757,
       "source_file": "sharedassets0.assets",
       "retired": false,
       "black_mist": {
@@ -1136,7 +1158,7 @@
       "kind": "equipment",
       "rarity": 3,
       "source_class": "ItemData",
-      "source_path_id": 5316,
+      "source_path_id": 5389,
       "source_file": "resources.assets",
       "retired": false,
       "black_mist": {
@@ -1148,7 +1170,7 @@
       "kind": "equipment",
       "rarity": 3,
       "source_class": "ItemData",
-      "source_path_id": 5317,
+      "source_path_id": 5390,
       "source_file": "resources.assets",
       "retired": false,
       "black_mist": {
@@ -1160,7 +1182,7 @@
       "kind": "equipment",
       "rarity": 3,
       "source_class": "ItemData",
-      "source_path_id": 5318,
+      "source_path_id": 5391,
       "source_file": "resources.assets",
       "retired": false,
       "black_mist": {
@@ -1172,7 +1194,7 @@
       "kind": "equipment",
       "rarity": 3,
       "source_class": "ItemData",
-      "source_path_id": 5319,
+      "source_path_id": 5392,
       "source_file": "resources.assets",
       "retired": false,
       "black_mist": {
@@ -1184,7 +1206,7 @@
       "kind": "equipment",
       "rarity": 3,
       "source_class": "ItemData",
-      "source_path_id": 5320,
+      "source_path_id": 5393,
       "source_file": "resources.assets",
       "retired": false,
       "black_mist": {
@@ -1196,7 +1218,7 @@
       "kind": "equipment",
       "rarity": 3,
       "source_class": "ItemData",
-      "source_path_id": 5321,
+      "source_path_id": 5394,
       "source_file": "resources.assets",
       "retired": false,
       "black_mist": {
@@ -1208,7 +1230,7 @@
       "kind": "equipment",
       "rarity": 3,
       "source_class": "ItemData",
-      "source_path_id": 64296,
+      "source_path_id": 65758,
       "source_file": "sharedassets0.assets",
       "retired": false,
       "black_mist": {
@@ -1220,7 +1242,7 @@
       "kind": "equipment",
       "rarity": 3,
       "source_class": "ItemData",
-      "source_path_id": 5322,
+      "source_path_id": 5395,
       "source_file": "resources.assets",
       "retired": false,
       "black_mist": {
@@ -1232,7 +1254,7 @@
       "kind": "equipment",
       "rarity": 3,
       "source_class": "ItemData",
-      "source_path_id": 5335,
+      "source_path_id": 5408,
       "source_file": "resources.assets",
       "retired": false,
       "black_mist": {
@@ -1244,7 +1266,7 @@
       "kind": "equipment",
       "rarity": 3,
       "source_class": "ItemData",
-      "source_path_id": 64297,
+      "source_path_id": 65759,
       "source_file": "sharedassets0.assets",
       "retired": false,
       "black_mist": {
@@ -1256,7 +1278,7 @@
       "kind": "equipment",
       "rarity": 3,
       "source_class": "ItemData",
-      "source_path_id": 5336,
+      "source_path_id": 5409,
       "source_file": "resources.assets",
       "retired": false,
       "black_mist": {
@@ -1268,7 +1290,7 @@
       "kind": "equipment",
       "rarity": 3,
       "source_class": "ItemData",
-      "source_path_id": 5337,
+      "source_path_id": 5410,
       "source_file": "resources.assets",
       "retired": false,
       "black_mist": {
@@ -1280,7 +1302,7 @@
       "kind": "equipment",
       "rarity": 3,
       "source_class": "ItemData",
-      "source_path_id": 5360,
+      "source_path_id": 5433,
       "source_file": "resources.assets",
       "retired": false,
       "black_mist": {
@@ -1292,7 +1314,7 @@
       "kind": "equipment",
       "rarity": 3,
       "source_class": "ItemData",
-      "source_path_id": 5361,
+      "source_path_id": 5434,
       "source_file": "resources.assets",
       "retired": false,
       "black_mist": {
@@ -1300,11 +1322,23 @@
         "market_hash_name": "Ring of the Third Verdict (Black Mist)"
       }
     },
+    "LegendaryRing11": {
+      "kind": "equipment",
+      "rarity": 3,
+      "source_class": "ItemData",
+      "source_path_id": 65772,
+      "source_file": "sharedassets0.assets",
+      "retired": false,
+      "black_mist": {
+        "definition_id": 3072,
+        "market_hash_name": "Caldera Signet (Black Mist)"
+      }
+    },
     "LegendaryRing2": {
       "kind": "equipment",
       "rarity": 3,
       "source_class": "ItemData",
-      "source_path_id": 5362,
+      "source_path_id": 5435,
       "source_file": "resources.assets",
       "retired": false,
       "black_mist": {
@@ -1316,7 +1350,7 @@
       "kind": "equipment",
       "rarity": 3,
       "source_class": "ItemData",
-      "source_path_id": 5363,
+      "source_path_id": 5436,
       "source_file": "resources.assets",
       "retired": false,
       "black_mist": {
@@ -1328,7 +1362,7 @@
       "kind": "equipment",
       "rarity": 3,
       "source_class": "ItemData",
-      "source_path_id": 5364,
+      "source_path_id": 5437,
       "source_file": "resources.assets",
       "retired": false,
       "black_mist": {
@@ -1340,7 +1374,7 @@
       "kind": "equipment",
       "rarity": 3,
       "source_class": "ItemData",
-      "source_path_id": 64310,
+      "source_path_id": 65773,
       "source_file": "sharedassets0.assets",
       "retired": false,
       "black_mist": {
@@ -1352,7 +1386,7 @@
       "kind": "equipment",
       "rarity": 3,
       "source_class": "ItemData",
-      "source_path_id": 5365,
+      "source_path_id": 5438,
       "source_file": "resources.assets",
       "retired": false,
       "black_mist": {
@@ -1364,7 +1398,7 @@
       "kind": "equipment",
       "rarity": 3,
       "source_class": "ItemData",
-      "source_path_id": 64311,
+      "source_path_id": 65774,
       "source_file": "sharedassets0.assets",
       "retired": false,
       "black_mist": {
@@ -1376,7 +1410,7 @@
       "kind": "equipment",
       "rarity": 3,
       "source_class": "ItemData",
-      "source_path_id": 5366,
+      "source_path_id": 5439,
       "source_file": "resources.assets",
       "retired": false,
       "black_mist": {
@@ -1388,7 +1422,7 @@
       "kind": "equipment",
       "rarity": 3,
       "source_class": "ItemData",
-      "source_path_id": 5367,
+      "source_path_id": 5440,
       "source_file": "resources.assets",
       "retired": false,
       "black_mist": {
@@ -1400,7 +1434,7 @@
       "kind": "rune",
       "rarity": 3,
       "source_class": "RuneData",
-      "source_path_id": 5465,
+      "source_path_id": 5538,
       "source_file": "resources.assets",
       "retired": false,
       "normal": {
@@ -1412,7 +1446,7 @@
       "kind": "rune",
       "rarity": 3,
       "source_class": "RuneData",
-      "source_path_id": 5466,
+      "source_path_id": 5539,
       "source_file": "resources.assets",
       "retired": false,
       "normal": {
@@ -1424,7 +1458,7 @@
       "kind": "rune",
       "rarity": 3,
       "source_class": "RuneData",
-      "source_path_id": 5467,
+      "source_path_id": 5540,
       "source_file": "resources.assets",
       "retired": false,
       "normal": {
@@ -1436,7 +1470,7 @@
       "kind": "rune",
       "rarity": 3,
       "source_class": "RuneData",
-      "source_path_id": 5468,
+      "source_path_id": 5541,
       "source_file": "resources.assets",
       "retired": false,
       "normal": {
@@ -1448,7 +1482,7 @@
       "kind": "rune",
       "rarity": 3,
       "source_class": "RuneData",
-      "source_path_id": 5469,
+      "source_path_id": 5542,
       "source_file": "resources.assets",
       "retired": false,
       "normal": {
@@ -1460,7 +1494,7 @@
       "kind": "rune",
       "rarity": 3,
       "source_class": "RuneData",
-      "source_path_id": 5470,
+      "source_path_id": 5543,
       "source_file": "resources.assets",
       "retired": false,
       "normal": {
@@ -1472,7 +1506,7 @@
       "kind": "rune",
       "rarity": 3,
       "source_class": "RuneData",
-      "source_path_id": 5471,
+      "source_path_id": 5544,
       "source_file": "resources.assets",
       "retired": false,
       "normal": {
@@ -1484,7 +1518,7 @@
       "kind": "rune",
       "rarity": 3,
       "source_class": "RuneData",
-      "source_path_id": 5472,
+      "source_path_id": 5545,
       "source_file": "resources.assets",
       "retired": false,
       "normal": {
@@ -1496,7 +1530,7 @@
       "kind": "rune",
       "rarity": 3,
       "source_class": "RuneData",
-      "source_path_id": 5473,
+      "source_path_id": 5546,
       "source_file": "resources.assets",
       "retired": false,
       "normal": {
@@ -1508,7 +1542,7 @@
       "kind": "rune",
       "rarity": 3,
       "source_class": "RuneData",
-      "source_path_id": 5474,
+      "source_path_id": 5547,
       "source_file": "resources.assets",
       "retired": false,
       "normal": {
@@ -1520,7 +1554,7 @@
       "kind": "rune",
       "rarity": 3,
       "source_class": "RuneData",
-      "source_path_id": 5475,
+      "source_path_id": 5548,
       "source_file": "resources.assets",
       "retired": false,
       "normal": {
@@ -1532,7 +1566,7 @@
       "kind": "rune",
       "rarity": 3,
       "source_class": "RuneData",
-      "source_path_id": 5476,
+      "source_path_id": 5549,
       "source_file": "resources.assets",
       "retired": false,
       "normal": {
@@ -1544,7 +1578,7 @@
       "kind": "rune",
       "rarity": 3,
       "source_class": "RuneData",
-      "source_path_id": 5477,
+      "source_path_id": 5550,
       "source_file": "resources.assets",
       "retired": false,
       "normal": {
@@ -1556,7 +1590,7 @@
       "kind": "rune",
       "rarity": 3,
       "source_class": "RuneData",
-      "source_path_id": 5478,
+      "source_path_id": 5551,
       "source_file": "resources.assets",
       "retired": false,
       "normal": {
@@ -1568,7 +1602,7 @@
       "kind": "rune",
       "rarity": 3,
       "source_class": "RuneData",
-      "source_path_id": 5479,
+      "source_path_id": 5552,
       "source_file": "resources.assets",
       "retired": false,
       "normal": {
@@ -1580,7 +1614,7 @@
       "kind": "rune",
       "rarity": 3,
       "source_class": "RuneData",
-      "source_path_id": 5480,
+      "source_path_id": 5553,
       "source_file": "resources.assets",
       "retired": false,
       "normal": {
@@ -1592,7 +1626,7 @@
       "kind": "rune",
       "rarity": 3,
       "source_class": "RuneData",
-      "source_path_id": 5481,
+      "source_path_id": 5554,
       "source_file": "resources.assets",
       "retired": false,
       "normal": {
@@ -1604,7 +1638,7 @@
       "kind": "rune",
       "rarity": 3,
       "source_class": "RuneData",
-      "source_path_id": 5482,
+      "source_path_id": 5555,
       "source_file": "resources.assets",
       "retired": false,
       "normal": {
@@ -1616,7 +1650,7 @@
       "kind": "rune",
       "rarity": 3,
       "source_class": "RuneData",
-      "source_path_id": 5483,
+      "source_path_id": 5556,
       "source_file": "resources.assets",
       "retired": false,
       "normal": {
@@ -1628,7 +1662,7 @@
       "kind": "rune",
       "rarity": 3,
       "source_class": "RuneData",
-      "source_path_id": 5484,
+      "source_path_id": 5557,
       "source_file": "resources.assets",
       "retired": false,
       "normal": {
@@ -1640,7 +1674,7 @@
       "kind": "rune",
       "rarity": 3,
       "source_class": "RuneData",
-      "source_path_id": 5485,
+      "source_path_id": 5558,
       "source_file": "resources.assets",
       "retired": false,
       "normal": {
@@ -1652,7 +1686,7 @@
       "kind": "rune",
       "rarity": 3,
       "source_class": "RuneData",
-      "source_path_id": 5486,
+      "source_path_id": 5559,
       "source_file": "resources.assets",
       "retired": false,
       "normal": {
@@ -1664,7 +1698,7 @@
       "kind": "rune",
       "rarity": 3,
       "source_class": "RuneData",
-      "source_path_id": 5487,
+      "source_path_id": 5560,
       "source_file": "resources.assets",
       "retired": false,
       "normal": {
@@ -1676,7 +1710,7 @@
       "kind": "rune",
       "rarity": 3,
       "source_class": "RuneData",
-      "source_path_id": 5488,
+      "source_path_id": 5561,
       "source_file": "resources.assets",
       "retired": false,
       "normal": {
@@ -1688,7 +1722,7 @@
       "kind": "rune",
       "rarity": 3,
       "source_class": "RuneData",
-      "source_path_id": 5489,
+      "source_path_id": 5562,
       "source_file": "resources.assets",
       "retired": false,
       "normal": {
@@ -1700,7 +1734,7 @@
       "kind": "rune",
       "rarity": 3,
       "source_class": "RuneData",
-      "source_path_id": 5490,
+      "source_path_id": 5563,
       "source_file": "resources.assets",
       "retired": false,
       "normal": {
@@ -1712,7 +1746,7 @@
       "kind": "rune",
       "rarity": 3,
       "source_class": "RuneData",
-      "source_path_id": 5491,
+      "source_path_id": 5564,
       "source_file": "resources.assets",
       "retired": false,
       "normal": {
@@ -1724,7 +1758,7 @@
       "kind": "rune",
       "rarity": 3,
       "source_class": "RuneData",
-      "source_path_id": 5492,
+      "source_path_id": 5565,
       "source_file": "resources.assets",
       "retired": false,
       "normal": {
@@ -1736,7 +1770,7 @@
       "kind": "rune",
       "rarity": 3,
       "source_class": "RuneData",
-      "source_path_id": 5493,
+      "source_path_id": 5566,
       "source_file": "resources.assets",
       "retired": false,
       "normal": {
@@ -1748,7 +1782,7 @@
       "kind": "rune",
       "rarity": 3,
       "source_class": "RuneData",
-      "source_path_id": 5494,
+      "source_path_id": 5567,
       "source_file": "resources.assets",
       "retired": false,
       "normal": {
@@ -1760,7 +1794,7 @@
       "kind": "rune",
       "rarity": 3,
       "source_class": "RuneData",
-      "source_path_id": 5495,
+      "source_path_id": 5568,
       "source_file": "resources.assets",
       "retired": false,
       "normal": {
@@ -1772,7 +1806,7 @@
       "kind": "rune",
       "rarity": 3,
       "source_class": "RuneData",
-      "source_path_id": 5496,
+      "source_path_id": 5569,
       "source_file": "resources.assets",
       "retired": false,
       "normal": {
@@ -1784,7 +1818,7 @@
       "kind": "rune",
       "rarity": 3,
       "source_class": "RuneData",
-      "source_path_id": 5497,
+      "source_path_id": 5570,
       "source_file": "resources.assets",
       "retired": false,
       "normal": {
@@ -1796,7 +1830,7 @@
       "kind": "rune",
       "rarity": 3,
       "source_class": "RuneData",
-      "source_path_id": 5498,
+      "source_path_id": 5571,
       "source_file": "resources.assets",
       "retired": false,
       "normal": {
@@ -1808,7 +1842,7 @@
       "kind": "rune",
       "rarity": 3,
       "source_class": "RuneData",
-      "source_path_id": 5499,
+      "source_path_id": 5572,
       "source_file": "resources.assets",
       "retired": false,
       "normal": {
@@ -1820,7 +1854,7 @@
       "kind": "rune",
       "rarity": 3,
       "source_class": "RuneData",
-      "source_path_id": 5500,
+      "source_path_id": 5573,
       "source_file": "resources.assets",
       "retired": false,
       "normal": {
@@ -1832,7 +1866,7 @@
       "kind": "rune",
       "rarity": 3,
       "source_class": "RuneData",
-      "source_path_id": 5501,
+      "source_path_id": 5574,
       "source_file": "resources.assets",
       "retired": false,
       "normal": {
@@ -1844,7 +1878,7 @@
       "kind": "rune",
       "rarity": 3,
       "source_class": "RuneData",
-      "source_path_id": 5502,
+      "source_path_id": 5575,
       "source_file": "resources.assets",
       "retired": false,
       "normal": {
@@ -1856,7 +1890,7 @@
       "kind": "rune",
       "rarity": 3,
       "source_class": "RuneData",
-      "source_path_id": 5503,
+      "source_path_id": 5576,
       "source_file": "resources.assets",
       "retired": false,
       "normal": {
@@ -1868,7 +1902,7 @@
       "kind": "rune",
       "rarity": 3,
       "source_class": "RuneData",
-      "source_path_id": 5504,
+      "source_path_id": 5577,
       "source_file": "resources.assets",
       "retired": false,
       "normal": {
@@ -1880,7 +1914,7 @@
       "kind": "rune",
       "rarity": 3,
       "source_class": "RuneData",
-      "source_path_id": 5505,
+      "source_path_id": 5578,
       "source_file": "resources.assets",
       "retired": false,
       "normal": {
@@ -1892,7 +1926,7 @@
       "kind": "rune",
       "rarity": 3,
       "source_class": "RuneData",
-      "source_path_id": 5506,
+      "source_path_id": 5579,
       "source_file": "resources.assets",
       "retired": false,
       "normal": {
@@ -1904,7 +1938,7 @@
       "kind": "rune",
       "rarity": 3,
       "source_class": "RuneData",
-      "source_path_id": 5507,
+      "source_path_id": 5580,
       "source_file": "resources.assets",
       "retired": false,
       "normal": {
@@ -1916,7 +1950,7 @@
       "kind": "rune",
       "rarity": 3,
       "source_class": "RuneData",
-      "source_path_id": 5508,
+      "source_path_id": 5581,
       "source_file": "resources.assets",
       "retired": false,
       "normal": {
@@ -1928,7 +1962,7 @@
       "kind": "rune",
       "rarity": 3,
       "source_class": "RuneData",
-      "source_path_id": 5509,
+      "source_path_id": 5582,
       "source_file": "resources.assets",
       "retired": false,
       "normal": {
@@ -1940,7 +1974,7 @@
       "kind": "rune",
       "rarity": 3,
       "source_class": "RuneData",
-      "source_path_id": 5510,
+      "source_path_id": 5583,
       "source_file": "resources.assets",
       "retired": false,
       "normal": {
@@ -1952,7 +1986,7 @@
       "kind": "rune",
       "rarity": 3,
       "source_class": "RuneData",
-      "source_path_id": 5511,
+      "source_path_id": 5584,
       "source_file": "resources.assets",
       "retired": false,
       "normal": {
@@ -1964,7 +1998,7 @@
       "kind": "rune",
       "rarity": 3,
       "source_class": "RuneData",
-      "source_path_id": 5512,
+      "source_path_id": 5585,
       "source_file": "resources.assets",
       "retired": false,
       "normal": {
@@ -1976,7 +2010,7 @@
       "kind": "rune",
       "rarity": 3,
       "source_class": "RuneData",
-      "source_path_id": 5513,
+      "source_path_id": 5586,
       "source_file": "resources.assets",
       "retired": false,
       "normal": {
@@ -1988,7 +2022,7 @@
       "kind": "rune",
       "rarity": 3,
       "source_class": "RuneData",
-      "source_path_id": 5514,
+      "source_path_id": 5587,
       "source_file": "resources.assets",
       "retired": false,
       "normal": {
@@ -2000,7 +2034,7 @@
       "kind": "rune",
       "rarity": 3,
       "source_class": "RuneData",
-      "source_path_id": 5515,
+      "source_path_id": 5588,
       "source_file": "resources.assets",
       "retired": false,
       "normal": {
@@ -2012,7 +2046,7 @@
       "kind": "rune",
       "rarity": 3,
       "source_class": "RuneData",
-      "source_path_id": 5516,
+      "source_path_id": 5589,
       "source_file": "resources.assets",
       "retired": false,
       "normal": {
@@ -2024,7 +2058,7 @@
       "kind": "rune",
       "rarity": 3,
       "source_class": "RuneData",
-      "source_path_id": 5517,
+      "source_path_id": 5590,
       "source_file": "resources.assets",
       "retired": false,
       "normal": {
@@ -2036,7 +2070,7 @@
       "kind": "rune",
       "rarity": 3,
       "source_class": "RuneData",
-      "source_path_id": 5518,
+      "source_path_id": 5591,
       "source_file": "resources.assets",
       "retired": false,
       "normal": {
@@ -2048,7 +2082,7 @@
       "kind": "rune",
       "rarity": 3,
       "source_class": "RuneData",
-      "source_path_id": 5519,
+      "source_path_id": 5592,
       "source_file": "resources.assets",
       "retired": false,
       "normal": {
@@ -2060,7 +2094,7 @@
       "kind": "rune",
       "rarity": 3,
       "source_class": "RuneData",
-      "source_path_id": 5520,
+      "source_path_id": 5593,
       "source_file": "resources.assets",
       "retired": false,
       "normal": {
@@ -2072,7 +2106,7 @@
       "kind": "equipment",
       "rarity": 3,
       "source_class": "ItemData",
-      "source_path_id": 5380,
+      "source_path_id": 5453,
       "source_file": "resources.assets",
       "retired": false,
       "black_mist": {
@@ -2084,7 +2118,7 @@
       "kind": "equipment",
       "rarity": 3,
       "source_class": "ItemData",
-      "source_path_id": 5381,
+      "source_path_id": 5454,
       "source_file": "resources.assets",
       "retired": false,
       "black_mist": {
@@ -2096,7 +2130,7 @@
       "kind": "equipment",
       "rarity": 3,
       "source_class": "ItemData",
-      "source_path_id": 64312,
+      "source_path_id": 65775,
       "source_file": "sharedassets0.assets",
       "retired": false,
       "black_mist": {
@@ -2108,7 +2142,7 @@
       "kind": "equipment",
       "rarity": 3,
       "source_class": "ItemData",
-      "source_path_id": 5382,
+      "source_path_id": 5455,
       "source_file": "resources.assets",
       "retired": false,
       "black_mist": {
@@ -2120,7 +2154,7 @@
       "kind": "equipment",
       "rarity": 3,
       "source_class": "ItemData",
-      "source_path_id": 5383,
+      "source_path_id": 5456,
       "source_file": "resources.assets",
       "retired": false,
       "black_mist": {
@@ -2132,7 +2166,7 @@
       "kind": "equipment",
       "rarity": 3,
       "source_class": "ItemData",
-      "source_path_id": 64313,
+      "source_path_id": 65776,
       "source_file": "sharedassets0.assets",
       "retired": false,
       "black_mist": {
@@ -2144,7 +2178,7 @@
       "kind": "equipment",
       "rarity": 3,
       "source_class": "ItemData",
-      "source_path_id": 5384,
+      "source_path_id": 5457,
       "source_file": "resources.assets",
       "retired": false,
       "black_mist": {
@@ -2152,11 +2186,23 @@
         "market_hash_name": "Tripwire Pauldron (Black Mist)"
       }
     },
+    "LegendaryShoulder8": {
+      "kind": "equipment",
+      "rarity": 3,
+      "source_class": "ItemData",
+      "source_path_id": 65777,
+      "source_file": "sharedassets0.assets",
+      "retired": false,
+      "black_mist": {
+        "definition_id": 3073,
+        "market_hash_name": "Trueflight Pauldron (Black Mist)"
+      }
+    },
     "LegendaryStaff1": {
       "kind": "equipment",
       "rarity": 3,
       "source_class": "ItemData",
-      "source_path_id": 5414,
+      "source_path_id": 5487,
       "source_file": "resources.assets",
       "retired": false,
       "black_mist": {
@@ -2168,7 +2214,7 @@
       "kind": "equipment",
       "rarity": 3,
       "source_class": "ItemData",
-      "source_path_id": 5415,
+      "source_path_id": 5488,
       "source_file": "resources.assets",
       "retired": false,
       "black_mist": {
@@ -2180,7 +2226,7 @@
       "kind": "equipment",
       "rarity": 3,
       "source_class": "ItemData",
-      "source_path_id": 5416,
+      "source_path_id": 5489,
       "source_file": "resources.assets",
       "retired": false,
       "black_mist": {
@@ -2192,7 +2238,7 @@
       "kind": "rune",
       "rarity": 5,
       "source_class": "RuneData",
-      "source_path_id": 5521,
+      "source_path_id": 5594,
       "source_file": "resources.assets",
       "retired": false,
       "normal": {
@@ -2204,7 +2250,7 @@
       "kind": "rune",
       "rarity": 5,
       "source_class": "RuneData",
-      "source_path_id": 5522,
+      "source_path_id": 5595,
       "source_file": "resources.assets",
       "retired": false,
       "normal": {
@@ -2216,7 +2262,7 @@
       "kind": "rune",
       "rarity": 5,
       "source_class": "RuneData",
-      "source_path_id": 5523,
+      "source_path_id": 5596,
       "source_file": "resources.assets",
       "retired": false,
       "normal": {
@@ -2228,7 +2274,7 @@
       "kind": "rune",
       "rarity": 5,
       "source_class": "RuneData",
-      "source_path_id": 5524,
+      "source_path_id": 5597,
       "source_file": "resources.assets",
       "retired": false,
       "normal": {
@@ -2240,7 +2286,7 @@
       "kind": "rune",
       "rarity": 5,
       "source_class": "RuneData",
-      "source_path_id": 5525,
+      "source_path_id": 5598,
       "source_file": "resources.assets",
       "retired": false,
       "normal": {
@@ -2252,7 +2298,7 @@
       "kind": "rune",
       "rarity": 5,
       "source_class": "RuneData",
-      "source_path_id": 5526,
+      "source_path_id": 5599,
       "source_file": "resources.assets",
       "retired": false,
       "normal": {
@@ -2264,7 +2310,7 @@
       "kind": "rune",
       "rarity": 5,
       "source_class": "RuneData",
-      "source_path_id": 5527,
+      "source_path_id": 5600,
       "source_file": "resources.assets",
       "retired": false,
       "normal": {
@@ -2276,7 +2322,7 @@
       "kind": "rune",
       "rarity": 5,
       "source_class": "RuneData",
-      "source_path_id": 5528,
+      "source_path_id": 5601,
       "source_file": "resources.assets",
       "retired": false,
       "normal": {
@@ -2288,7 +2334,7 @@
       "kind": "rune",
       "rarity": 5,
       "source_class": "RuneData",
-      "source_path_id": 5529,
+      "source_path_id": 5602,
       "source_file": "resources.assets",
       "retired": false,
       "normal": {
@@ -2300,7 +2346,7 @@
       "kind": "rune",
       "rarity": 5,
       "source_class": "RuneData",
-      "source_path_id": 5530,
+      "source_path_id": 5603,
       "source_file": "resources.assets",
       "retired": false,
       "normal": {
@@ -2312,7 +2358,7 @@
       "kind": "rune",
       "rarity": 5,
       "source_class": "RuneData",
-      "source_path_id": 5531,
+      "source_path_id": 5604,
       "source_file": "resources.assets",
       "retired": false,
       "normal": {
@@ -2324,7 +2370,7 @@
       "kind": "rune",
       "rarity": 5,
       "source_class": "RuneData",
-      "source_path_id": 5532,
+      "source_path_id": 5605,
       "source_file": "resources.assets",
       "retired": false,
       "normal": {
@@ -2336,7 +2382,7 @@
       "kind": "rune",
       "rarity": 5,
       "source_class": "RuneData",
-      "source_path_id": 5533,
+      "source_path_id": 5606,
       "source_file": "resources.assets",
       "retired": false,
       "normal": {
@@ -2348,7 +2394,7 @@
       "kind": "rune",
       "rarity": 5,
       "source_class": "RuneData",
-      "source_path_id": 5534,
+      "source_path_id": 5607,
       "source_file": "resources.assets",
       "retired": false,
       "normal": {
@@ -2360,7 +2406,7 @@
       "kind": "rune",
       "rarity": 5,
       "source_class": "RuneData",
-      "source_path_id": 5535,
+      "source_path_id": 5608,
       "source_file": "resources.assets",
       "retired": false,
       "normal": {
@@ -2372,7 +2418,7 @@
       "kind": "rune",
       "rarity": 5,
       "source_class": "RuneData",
-      "source_path_id": 5536,
+      "source_path_id": 5609,
       "source_file": "resources.assets",
       "retired": false,
       "normal": {
@@ -2384,7 +2430,7 @@
       "kind": "rune",
       "rarity": 5,
       "source_class": "RuneData",
-      "source_path_id": 5537,
+      "source_path_id": 5610,
       "source_file": "resources.assets",
       "retired": false,
       "normal": {
@@ -2396,7 +2442,7 @@
       "kind": "rune",
       "rarity": 5,
       "source_class": "RuneData",
-      "source_path_id": 5538,
+      "source_path_id": 5611,
       "source_file": "resources.assets",
       "retired": false,
       "normal": {
@@ -2408,7 +2454,7 @@
       "kind": "rune",
       "rarity": 5,
       "source_class": "RuneData",
-      "source_path_id": 5539,
+      "source_path_id": 5612,
       "source_file": "resources.assets",
       "retired": false,
       "normal": {
@@ -2420,7 +2466,7 @@
       "kind": "rune",
       "rarity": 5,
       "source_class": "RuneData",
-      "source_path_id": 5540,
+      "source_path_id": 5613,
       "source_file": "resources.assets",
       "retired": false,
       "normal": {
@@ -2432,7 +2478,7 @@
       "kind": "rune",
       "rarity": 5,
       "source_class": "RuneData",
-      "source_path_id": 5541,
+      "source_path_id": 5614,
       "source_file": "resources.assets",
       "retired": false,
       "normal": {
@@ -2444,7 +2490,7 @@
       "kind": "rune",
       "rarity": 5,
       "source_class": "RuneData",
-      "source_path_id": 5542,
+      "source_path_id": 5615,
       "source_file": "resources.assets",
       "retired": false,
       "normal": {
@@ -2456,7 +2502,7 @@
       "kind": "rune",
       "rarity": 5,
       "source_class": "RuneData",
-      "source_path_id": 5543,
+      "source_path_id": 5616,
       "source_file": "resources.assets",
       "retired": false,
       "normal": {
@@ -2468,7 +2514,7 @@
       "kind": "rune",
       "rarity": 5,
       "source_class": "RuneData",
-      "source_path_id": 5544,
+      "source_path_id": 5617,
       "source_file": "resources.assets",
       "retired": false,
       "normal": {
@@ -2480,7 +2526,7 @@
       "kind": "rune",
       "rarity": 5,
       "source_class": "RuneData",
-      "source_path_id": 5545,
+      "source_path_id": 5618,
       "source_file": "resources.assets",
       "retired": false,
       "normal": {
@@ -2492,7 +2538,7 @@
       "kind": "rune",
       "rarity": 5,
       "source_class": "RuneData",
-      "source_path_id": 5546,
+      "source_path_id": 5619,
       "source_file": "resources.assets",
       "retired": false,
       "normal": {
@@ -2504,7 +2550,7 @@
       "kind": "rune",
       "rarity": 5,
       "source_class": "RuneData",
-      "source_path_id": 5547,
+      "source_path_id": 5620,
       "source_file": "resources.assets",
       "retired": false,
       "normal": {
@@ -2516,7 +2562,7 @@
       "kind": "rune",
       "rarity": 5,
       "source_class": "RuneData",
-      "source_path_id": 5548,
+      "source_path_id": 5621,
       "source_file": "resources.assets",
       "retired": false,
       "normal": {
@@ -2528,7 +2574,7 @@
       "kind": "rune",
       "rarity": 5,
       "source_class": "RuneData",
-      "source_path_id": 5549,
+      "source_path_id": 5622,
       "source_file": "resources.assets",
       "retired": false,
       "normal": {
@@ -2540,7 +2586,7 @@
       "kind": "rune",
       "rarity": 5,
       "source_class": "RuneData",
-      "source_path_id": 5550,
+      "source_path_id": 5623,
       "source_file": "resources.assets",
       "retired": false,
       "normal": {
@@ -2552,7 +2598,7 @@
       "kind": "material",
       "rarity": 3,
       "source_class": "ItemData",
-      "source_path_id": 64415,
+      "source_path_id": 65879,
       "source_file": "sharedassets0.assets",
       "retired": false,
       "normal": {
@@ -2564,7 +2610,7 @@
       "kind": "material",
       "rarity": 3,
       "source_class": "ItemData",
-      "source_path_id": 64420,
+      "source_path_id": 65884,
       "source_file": "sharedassets0.assets",
       "retired": false,
       "normal": {
@@ -2576,7 +2622,7 @@
       "kind": "material",
       "rarity": 3,
       "source_class": "ItemData",
-      "source_path_id": 64421,
+      "source_path_id": 65885,
       "source_file": "sharedassets0.assets",
       "retired": false,
       "normal": {
@@ -2588,7 +2634,7 @@
       "kind": "material",
       "rarity": 3,
       "source_class": "ItemData",
-      "source_path_id": 64423,
+      "source_path_id": 65887,
       "source_file": "sharedassets0.assets",
       "retired": true,
       "normal": {
@@ -2600,7 +2646,7 @@
       "kind": "material",
       "rarity": 3,
       "source_class": "ItemData",
-      "source_path_id": 64426,
+      "source_path_id": 65890,
       "source_file": "sharedassets0.assets",
       "retired": false,
       "normal": {
@@ -2612,7 +2658,7 @@
       "kind": "material",
       "rarity": 3,
       "source_class": "ItemData",
-      "source_path_id": 64428,
+      "source_path_id": 65892,
       "source_file": "sharedassets0.assets",
       "retired": false,
       "normal": {
@@ -2624,7 +2670,7 @@
       "kind": "material",
       "rarity": 3,
       "source_class": "ItemData",
-      "source_path_id": 64430,
+      "source_path_id": 65894,
       "source_file": "sharedassets0.assets",
       "retired": false,
       "normal": {
@@ -2636,7 +2682,7 @@
       "kind": "material",
       "rarity": 3,
       "source_class": "ItemData",
-      "source_path_id": 64434,
+      "source_path_id": 65898,
       "source_file": "sharedassets0.assets",
       "retired": false,
       "normal": {
@@ -2648,7 +2694,7 @@
       "kind": "material",
       "rarity": 3,
       "source_class": "ItemData",
-      "source_path_id": 64437,
+      "source_path_id": 65901,
       "source_file": "sharedassets0.assets",
       "retired": false,
       "normal": {
@@ -2660,7 +2706,7 @@
       "kind": "material",
       "rarity": 3,
       "source_class": "ItemData",
-      "source_path_id": 5434,
+      "source_path_id": 5507,
       "source_file": "resources.assets",
       "retired": true,
       "normal": {
@@ -2672,7 +2718,7 @@
       "kind": "material",
       "rarity": 3,
       "source_class": "ItemData",
-      "source_path_id": 64439,
+      "source_path_id": 65903,
       "source_file": "sharedassets0.assets",
       "retired": false,
       "normal": {
@@ -2684,7 +2730,7 @@
       "kind": "material",
       "rarity": 3,
       "source_class": "ItemData",
-      "source_path_id": 64440,
+      "source_path_id": 65904,
       "source_file": "sharedassets0.assets",
       "retired": false,
       "normal": {
@@ -2696,7 +2742,7 @@
       "kind": "material",
       "rarity": 3,
       "source_class": "ItemData",
-      "source_path_id": 64442,
+      "source_path_id": 65906,
       "source_file": "sharedassets0.assets",
       "retired": false,
       "normal": {
@@ -2708,7 +2754,7 @@
       "kind": "material",
       "rarity": 3,
       "source_class": "ItemData",
-      "source_path_id": 64445,
+      "source_path_id": 65909,
       "source_file": "sharedassets0.assets",
       "retired": false,
       "normal": {
@@ -2720,7 +2766,7 @@
       "kind": "material",
       "rarity": 3,
       "source_class": "ItemData",
-      "source_path_id": 64446,
+      "source_path_id": 65910,
       "source_file": "sharedassets0.assets",
       "retired": false,
       "normal": {
@@ -2732,7 +2778,7 @@
       "kind": "material",
       "rarity": 3,
       "source_class": "ItemData",
-      "source_path_id": 64451,
+      "source_path_id": 65915,
       "source_file": "sharedassets0.assets",
       "retired": false,
       "normal": {
@@ -2744,7 +2790,7 @@
       "kind": "material",
       "rarity": 3,
       "source_class": "ItemData",
-      "source_path_id": 64453,
+      "source_path_id": 65917,
       "source_file": "sharedassets0.assets",
       "retired": false,
       "normal": {
@@ -2756,7 +2802,7 @@
       "kind": "material",
       "rarity": 3,
       "source_class": "ItemData",
-      "source_path_id": 64456,
+      "source_path_id": 65920,
       "source_file": "sharedassets0.assets",
       "retired": false,
       "normal": {
@@ -2768,7 +2814,7 @@
       "kind": "material",
       "rarity": 3,
       "source_class": "ItemData",
-      "source_path_id": 64460,
+      "source_path_id": 65924,
       "source_file": "sharedassets0.assets",
       "retired": false,
       "normal": {
@@ -2780,7 +2826,7 @@
       "kind": "material",
       "rarity": 3,
       "source_class": "ItemData",
-      "source_path_id": 64461,
+      "source_path_id": 65925,
       "source_file": "sharedassets0.assets",
       "retired": false,
       "normal": {
@@ -2792,7 +2838,7 @@
       "kind": "material",
       "rarity": 3,
       "source_class": "ItemData",
-      "source_path_id": 64470,
+      "source_path_id": 65934,
       "source_file": "sharedassets0.assets",
       "retired": false,
       "normal": {
@@ -2804,7 +2850,7 @@
       "kind": "material",
       "rarity": 3,
       "source_class": "ItemData",
-      "source_path_id": 64471,
+      "source_path_id": 65935,
       "source_file": "sharedassets0.assets",
       "retired": false,
       "normal": {
@@ -2816,7 +2862,7 @@
       "kind": "material",
       "rarity": 3,
       "source_class": "ItemData",
-      "source_path_id": 64475,
+      "source_path_id": 65939,
       "source_file": "sharedassets0.assets",
       "retired": false,
       "normal": {
@@ -2824,11 +2870,23 @@
         "market_hash_name": "Rein of the Bloodmoon Werewolf"
       }
     },
+    "Rein_WorldBossLeviathan": {
+      "kind": "material",
+      "rarity": 3,
+      "source_class": "ItemData",
+      "source_path_id": 65941,
+      "source_file": "sharedassets0.assets",
+      "retired": false,
+      "normal": {
+        "definition_id": 2024,
+        "market_hash_name": "Rein of the Abyssal Leviathan"
+      }
+    },
     "Rein_WorldBossPumpkin": {
       "kind": "material",
       "rarity": 3,
       "source_class": "ItemData",
-      "source_path_id": 64477,
+      "source_path_id": 65942,
       "source_file": "sharedassets0.assets",
       "retired": false,
       "normal": {
@@ -2840,7 +2898,7 @@
       "kind": "rune",
       "rarity": 5,
       "source_class": "RuneData",
-      "source_path_id": 5678,
+      "source_path_id": 5751,
       "source_file": "resources.assets",
       "retired": false,
       "normal": {
@@ -2852,7 +2910,7 @@
       "kind": "rune",
       "rarity": 5,
       "source_class": "RuneData",
-      "source_path_id": 5679,
+      "source_path_id": 5752,
       "source_file": "resources.assets",
       "retired": false,
       "normal": {
@@ -2864,7 +2922,7 @@
       "kind": "rune",
       "rarity": 5,
       "source_class": "RuneData",
-      "source_path_id": 5680,
+      "source_path_id": 5753,
       "source_file": "resources.assets",
       "retired": false,
       "normal": {
@@ -2876,7 +2934,7 @@
       "kind": "rune",
       "rarity": 5,
       "source_class": "RuneData",
-      "source_path_id": 5681,
+      "source_path_id": 5754,
       "source_file": "resources.assets",
       "retired": false,
       "normal": {
@@ -2888,7 +2946,7 @@
       "kind": "rune",
       "rarity": 5,
       "source_class": "RuneData",
-      "source_path_id": 5682,
+      "source_path_id": 5755,
       "source_file": "resources.assets",
       "retired": false,
       "normal": {
@@ -2900,7 +2958,7 @@
       "kind": "rune",
       "rarity": 5,
       "source_class": "RuneData",
-      "source_path_id": 5683,
+      "source_path_id": 5756,
       "source_file": "resources.assets",
       "retired": false,
       "normal": {
@@ -2912,7 +2970,7 @@
       "kind": "rune",
       "rarity": 5,
       "source_class": "RuneData",
-      "source_path_id": 5684,
+      "source_path_id": 5757,
       "source_file": "resources.assets",
       "retired": false,
       "normal": {
@@ -2924,7 +2982,7 @@
       "kind": "rune",
       "rarity": 5,
       "source_class": "RuneData",
-      "source_path_id": 5685,
+      "source_path_id": 5758,
       "source_file": "resources.assets",
       "retired": false,
       "normal": {
@@ -2936,7 +2994,7 @@
       "kind": "rune",
       "rarity": 5,
       "source_class": "RuneData",
-      "source_path_id": 5686,
+      "source_path_id": 5759,
       "source_file": "resources.assets",
       "retired": false,
       "normal": {
@@ -2948,7 +3006,7 @@
       "kind": "rune",
       "rarity": 5,
       "source_class": "RuneData",
-      "source_path_id": 5687,
+      "source_path_id": 5760,
       "source_file": "resources.assets",
       "retired": false,
       "normal": {
@@ -2960,7 +3018,7 @@
       "kind": "rune",
       "rarity": 5,
       "source_class": "RuneData",
-      "source_path_id": 5688,
+      "source_path_id": 5761,
       "source_file": "resources.assets",
       "retired": false,
       "normal": {
@@ -2972,7 +3030,7 @@
       "kind": "rune",
       "rarity": 5,
       "source_class": "RuneData",
-      "source_path_id": 5689,
+      "source_path_id": 5762,
       "source_file": "resources.assets",
       "retired": false,
       "normal": {
@@ -2984,7 +3042,7 @@
       "kind": "rune",
       "rarity": 5,
       "source_class": "RuneData",
-      "source_path_id": 5690,
+      "source_path_id": 5763,
       "source_file": "resources.assets",
       "retired": false,
       "normal": {
@@ -2996,7 +3054,7 @@
       "kind": "rune",
       "rarity": 5,
       "source_class": "RuneData",
-      "source_path_id": 5691,
+      "source_path_id": 5764,
       "source_file": "resources.assets",
       "retired": false,
       "normal": {
@@ -3008,7 +3066,7 @@
       "kind": "rune",
       "rarity": 5,
       "source_class": "RuneData",
-      "source_path_id": 5692,
+      "source_path_id": 5765,
       "source_file": "resources.assets",
       "retired": false,
       "normal": {
@@ -3020,7 +3078,7 @@
       "kind": "rune",
       "rarity": 5,
       "source_class": "RuneData",
-      "source_path_id": 5693,
+      "source_path_id": 5766,
       "source_file": "resources.assets",
       "retired": false,
       "normal": {
@@ -3032,7 +3090,7 @@
       "kind": "rune",
       "rarity": 5,
       "source_class": "RuneData",
-      "source_path_id": 5694,
+      "source_path_id": 5767,
       "source_file": "resources.assets",
       "retired": false,
       "normal": {
@@ -3044,7 +3102,7 @@
       "kind": "rune",
       "rarity": 5,
       "source_class": "RuneData",
-      "source_path_id": 5695,
+      "source_path_id": 5768,
       "source_file": "resources.assets",
       "retired": false,
       "normal": {
@@ -3056,7 +3114,7 @@
       "kind": "rune",
       "rarity": 5,
       "source_class": "RuneData",
-      "source_path_id": 5696,
+      "source_path_id": 5769,
       "source_file": "resources.assets",
       "retired": false,
       "normal": {
@@ -3068,7 +3126,7 @@
       "kind": "rune",
       "rarity": 5,
       "source_class": "RuneData",
-      "source_path_id": 5697,
+      "source_path_id": 5770,
       "source_file": "resources.assets",
       "retired": false,
       "normal": {
@@ -3080,7 +3138,7 @@
       "kind": "rune",
       "rarity": 5,
       "source_class": "RuneData",
-      "source_path_id": 5698,
+      "source_path_id": 5771,
       "source_file": "resources.assets",
       "retired": false,
       "normal": {
@@ -3092,7 +3150,7 @@
       "kind": "rune",
       "rarity": 5,
       "source_class": "RuneData",
-      "source_path_id": 5699,
+      "source_path_id": 5772,
       "source_file": "resources.assets",
       "retired": false,
       "normal": {
@@ -3104,7 +3162,7 @@
       "kind": "rune",
       "rarity": 5,
       "source_class": "RuneData",
-      "source_path_id": 5700,
+      "source_path_id": 5773,
       "source_file": "resources.assets",
       "retired": false,
       "normal": {
@@ -3116,7 +3174,7 @@
       "kind": "rune",
       "rarity": 5,
       "source_class": "RuneData",
-      "source_path_id": 5701,
+      "source_path_id": 5774,
       "source_file": "resources.assets",
       "retired": false,
       "normal": {
@@ -3128,7 +3186,7 @@
       "kind": "rune",
       "rarity": 5,
       "source_class": "RuneData",
-      "source_path_id": 5702,
+      "source_path_id": 5775,
       "source_file": "resources.assets",
       "retired": false,
       "normal": {
@@ -3140,7 +3198,7 @@
       "kind": "rune",
       "rarity": 5,
       "source_class": "RuneData",
-      "source_path_id": 5703,
+      "source_path_id": 5776,
       "source_file": "resources.assets",
       "retired": false,
       "normal": {
@@ -3152,7 +3210,7 @@
       "kind": "rune",
       "rarity": 5,
       "source_class": "RuneData",
-      "source_path_id": 5704,
+      "source_path_id": 5777,
       "source_file": "resources.assets",
       "retired": false,
       "normal": {
@@ -3164,7 +3222,7 @@
       "kind": "rune",
       "rarity": 5,
       "source_class": "RuneData",
-      "source_path_id": 5705,
+      "source_path_id": 5778,
       "source_file": "resources.assets",
       "retired": false,
       "normal": {
@@ -3176,7 +3234,7 @@
       "kind": "rune",
       "rarity": 5,
       "source_class": "RuneData",
-      "source_path_id": 5706,
+      "source_path_id": 5779,
       "source_file": "resources.assets",
       "retired": false,
       "normal": {
@@ -3188,7 +3246,7 @@
       "kind": "rune",
       "rarity": 5,
       "source_class": "RuneData",
-      "source_path_id": 5707,
+      "source_path_id": 5780,
       "source_file": "resources.assets",
       "retired": false,
       "normal": {
@@ -3200,7 +3258,7 @@
       "kind": "material",
       "rarity": 3,
       "source_class": "ItemData",
-      "source_path_id": 64264,
+      "source_path_id": 65721,
       "source_file": "sharedassets0.assets",
       "retired": false,
       "normal": {
@@ -3212,7 +3270,7 @@
       "kind": "rune",
       "rarity": 5,
       "source_class": "RuneData",
-      "source_path_id": 5717,
+      "source_path_id": 5790,
       "source_file": "resources.assets",
       "retired": false,
       "normal": {
@@ -3224,7 +3282,7 @@
       "kind": "rune",
       "rarity": 5,
       "source_class": "RuneData",
-      "source_path_id": 5718,
+      "source_path_id": 5791,
       "source_file": "resources.assets",
       "retired": false,
       "normal": {
@@ -3236,7 +3294,7 @@
       "kind": "rune",
       "rarity": 5,
       "source_class": "RuneData",
-      "source_path_id": 5719,
+      "source_path_id": 5792,
       "source_file": "resources.assets",
       "retired": false,
       "normal": {
@@ -3248,7 +3306,7 @@
       "kind": "rune",
       "rarity": 5,
       "source_class": "RuneData",
-      "source_path_id": 5720,
+      "source_path_id": 5793,
       "source_file": "resources.assets",
       "retired": false,
       "normal": {
@@ -3260,7 +3318,7 @@
       "kind": "rune",
       "rarity": 5,
       "source_class": "RuneData",
-      "source_path_id": 5721,
+      "source_path_id": 5794,
       "source_file": "resources.assets",
       "retired": false,
       "normal": {
@@ -3272,7 +3330,7 @@
       "kind": "rune",
       "rarity": 5,
       "source_class": "RuneData",
-      "source_path_id": 5722,
+      "source_path_id": 5795,
       "source_file": "resources.assets",
       "retired": false,
       "normal": {
@@ -3284,7 +3342,7 @@
       "kind": "rune",
       "rarity": 5,
       "source_class": "RuneData",
-      "source_path_id": 5723,
+      "source_path_id": 5796,
       "source_file": "resources.assets",
       "retired": false,
       "normal": {
@@ -3296,7 +3354,7 @@
       "kind": "rune",
       "rarity": 5,
       "source_class": "RuneData",
-      "source_path_id": 5724,
+      "source_path_id": 5797,
       "source_file": "resources.assets",
       "retired": false,
       "normal": {
@@ -3308,7 +3366,7 @@
       "kind": "rune",
       "rarity": 5,
       "source_class": "RuneData",
-      "source_path_id": 5725,
+      "source_path_id": 5798,
       "source_file": "resources.assets",
       "retired": false,
       "normal": {
@@ -3320,7 +3378,7 @@
       "kind": "rune",
       "rarity": 5,
       "source_class": "RuneData",
-      "source_path_id": 5726,
+      "source_path_id": 5799,
       "source_file": "resources.assets",
       "retired": false,
       "normal": {
@@ -3332,7 +3390,7 @@
       "kind": "rune",
       "rarity": 5,
       "source_class": "RuneData",
-      "source_path_id": 5727,
+      "source_path_id": 5800,
       "source_file": "resources.assets",
       "retired": false,
       "normal": {
@@ -3344,7 +3402,7 @@
       "kind": "rune",
       "rarity": 5,
       "source_class": "RuneData",
-      "source_path_id": 5728,
+      "source_path_id": 5801,
       "source_file": "resources.assets",
       "retired": false,
       "normal": {
@@ -3356,7 +3414,7 @@
       "kind": "rune",
       "rarity": 5,
       "source_class": "RuneData",
-      "source_path_id": 5729,
+      "source_path_id": 5802,
       "source_file": "resources.assets",
       "retired": false,
       "normal": {
@@ -3368,7 +3426,7 @@
       "kind": "rune",
       "rarity": 5,
       "source_class": "RuneData",
-      "source_path_id": 5730,
+      "source_path_id": 5803,
       "source_file": "resources.assets",
       "retired": false,
       "normal": {
@@ -3380,7 +3438,7 @@
       "kind": "rune",
       "rarity": 5,
       "source_class": "RuneData",
-      "source_path_id": 5731,
+      "source_path_id": 5804,
       "source_file": "resources.assets",
       "retired": false,
       "normal": {
@@ -3392,7 +3450,7 @@
       "kind": "rune",
       "rarity": 5,
       "source_class": "RuneData",
-      "source_path_id": 5732,
+      "source_path_id": 5805,
       "source_file": "resources.assets",
       "retired": false,
       "normal": {
@@ -3404,7 +3462,7 @@
       "kind": "rune",
       "rarity": 5,
       "source_class": "RuneData",
-      "source_path_id": 5733,
+      "source_path_id": 5806,
       "source_file": "resources.assets",
       "retired": false,
       "normal": {
@@ -3416,7 +3474,7 @@
       "kind": "rune",
       "rarity": 5,
       "source_class": "RuneData",
-      "source_path_id": 5734,
+      "source_path_id": 5807,
       "source_file": "resources.assets",
       "retired": false,
       "normal": {
@@ -3428,7 +3486,7 @@
       "kind": "rune",
       "rarity": 5,
       "source_class": "RuneData",
-      "source_path_id": 5735,
+      "source_path_id": 5808,
       "source_file": "resources.assets",
       "retired": false,
       "normal": {
@@ -3440,7 +3498,7 @@
       "kind": "rune",
       "rarity": 5,
       "source_class": "RuneData",
-      "source_path_id": 5736,
+      "source_path_id": 5809,
       "source_file": "resources.assets",
       "retired": false,
       "normal": {
@@ -3452,7 +3510,7 @@
       "kind": "rune",
       "rarity": 5,
       "source_class": "RuneData",
-      "source_path_id": 5737,
+      "source_path_id": 5810,
       "source_file": "resources.assets",
       "retired": false,
       "normal": {
@@ -3464,7 +3522,7 @@
       "kind": "rune",
       "rarity": 5,
       "source_class": "RuneData",
-      "source_path_id": 5738,
+      "source_path_id": 5811,
       "source_file": "resources.assets",
       "retired": false,
       "normal": {
@@ -3476,7 +3534,7 @@
       "kind": "rune",
       "rarity": 5,
       "source_class": "RuneData",
-      "source_path_id": 5739,
+      "source_path_id": 5812,
       "source_file": "resources.assets",
       "retired": false,
       "normal": {
@@ -3488,7 +3546,7 @@
       "kind": "rune",
       "rarity": 5,
       "source_class": "RuneData",
-      "source_path_id": 5740,
+      "source_path_id": 5813,
       "source_file": "resources.assets",
       "retired": false,
       "normal": {
@@ -3500,7 +3558,7 @@
       "kind": "rune",
       "rarity": 5,
       "source_class": "RuneData",
-      "source_path_id": 5741,
+      "source_path_id": 5814,
       "source_file": "resources.assets",
       "retired": false,
       "normal": {
@@ -3512,7 +3570,7 @@
       "kind": "rune",
       "rarity": 5,
       "source_class": "RuneData",
-      "source_path_id": 5742,
+      "source_path_id": 5815,
       "source_file": "resources.assets",
       "retired": false,
       "normal": {
@@ -3524,7 +3582,7 @@
       "kind": "rune",
       "rarity": 5,
       "source_class": "RuneData",
-      "source_path_id": 5743,
+      "source_path_id": 5816,
       "source_file": "resources.assets",
       "retired": false,
       "normal": {
@@ -3536,7 +3594,7 @@
       "kind": "rune",
       "rarity": 5,
       "source_class": "RuneData",
-      "source_path_id": 5744,
+      "source_path_id": 5817,
       "source_file": "resources.assets",
       "retired": false,
       "normal": {
@@ -3548,7 +3606,7 @@
       "kind": "rune",
       "rarity": 5,
       "source_class": "RuneData",
-      "source_path_id": 5745,
+      "source_path_id": 5818,
       "source_file": "resources.assets",
       "retired": false,
       "normal": {
@@ -3560,7 +3618,7 @@
       "kind": "rune",
       "rarity": 5,
       "source_class": "RuneData",
-      "source_path_id": 5746,
+      "source_path_id": 5819,
       "source_file": "resources.assets",
       "retired": false,
       "normal": {

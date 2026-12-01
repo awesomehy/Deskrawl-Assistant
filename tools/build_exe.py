@@ -14,7 +14,7 @@ import sys
 from zipfile import ZipFile, ZIP_DEFLATED
 
 ROOT = Path(__file__).resolve().parents[1]
-NAME = 'Deskrawl装备助手-v1.6.11'
+NAME = 'Deskrawl装备助手-v2.0.0'
 
 
 def license_text(package):
@@ -58,7 +58,7 @@ def main():
         'Source: https://go.microsoft.com/fwlink/p/?LinkId=2124703\n'
         'Distribution: https://learn.microsoft.com/en-us/microsoft-edge/webview2/concepts/distribution\n'
         'The installer displays its applicable Microsoft license terms.\n')
-    for package in ('pywebview','pythonnet','clr_loader','cffi','pycparser','bottle','proxy_tools','typing_extensions','capstone','truststore'):
+    for package in ('pywebview','pythonnet','clr_loader','cffi','pycparser','bottle','proxy_tools','typing_extensions','capstone','truststore','cryptography'):
         info = distribution(package)
         files = [f for f in info.files if 'license' in str(f).lower() or 'copying' in str(f).lower()]
         license_note += '\n===== '+package+' =====\n'
@@ -67,15 +67,13 @@ def main():
         else:
             license_note += 'License: '+str(info.metadata.get('License',''))+'\n'
     (output / '第三方许可.txt').write_text(license_note, encoding='utf-8-sig')
-    profile = json.loads((ROOT / 'data/runtime-type-hints.json').read_text(encoding='utf-8'))
-    report = {'name': NAME, 'version': '1.6.11', 'platform': 'Windows x64', 'presentation':'native WebView2 window',
+    report = {'name': NAME, 'version': '2.0.0', 'platform': 'Windows x64', 'presentation':'native WebView2 window',
         'python': sys.version.split()[0], 'pyinstaller': version('pyinstaller'),
         'exe_bytes': exe.stat().st_size, 'exe_sha256': hashlib.sha256(exe.read_bytes()).hexdigest(),
-        'supported_game_metadata_sha256': profile['metadataSha256'],
-        'supported_game_assembly_sha256': profile['gameAssemblySha256'],
-        'supported_game_version': profile['gameVersion'], 'supported_steam_build': profile['steamBuildId'],
+        'adaptation_source': 'signed_server_package_in_memory',
+        'bundled_game_interface_data': False, 'local_adaptation_cache': False,
         'bundled_personal_rules': False, 'bundled_player_snapshots': False}
-    report['game_compatibility'] = 'local_verified_name_and_address_adaptation'
+    report['game_compatibility'] = 'signed_package_with_interface_verification'
     report['webview2_setup_bytes'] = setup.stat().st_size
     report['webview2_setup_sha256'] = hashlib.sha256(setup.read_bytes()).hexdigest()
     (ROOT / 'release' / 'build-report.json').write_text(json.dumps(report, ensure_ascii=False, indent=2)+'\n', encoding='utf-8')

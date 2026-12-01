@@ -13,6 +13,7 @@ import math
 import struct
 
 from .native_memory import MemoryReadError, SnapshotChangedError
+from .game_data import read_game_json
 from .paths import RESOURCE_ROOT
 from .game_compatibility import native_rva, resolved_profile
 
@@ -101,7 +102,7 @@ def cumulative_xp(level, current_xp, config):
 
 @lru_cache(maxsize=1)
 def _profile():
-    return json.loads((RESOURCE_ROOT / 'data/experience-types.json').read_text(encoding='utf-8'))
+    return read_game_json(RESOURCE_ROOT / 'data/experience-types.json')
 
 
 def _snapshot(reader):

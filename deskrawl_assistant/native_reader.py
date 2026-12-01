@@ -17,6 +17,7 @@ import uuid
 
 from .catalog import load_catalog
 from .native_memory import MemoryReadError, ProcessMemory, SnapshotChangedError
+from .game_data import read_game_json
 from .paths import RESOURCE_ROOT
 
 BASE = RESOURCE_ROOT
@@ -62,12 +63,12 @@ class NativeReader:
         self.item_cache = {}
         self.snapshot_stamps = []
         self.on_compatibility = on_compatibility
-        self.catalog = load_catalog(BASE / "data/game-catalog.json")
-        self.profile = json.loads((BASE / "data/runtime-type-hints.json").read_text(encoding="utf-8"))
-        self.types = {entry["name"]: entry for entry in self.profile["types"] if not entry["namespace"]}
-        self.types.update({entry["name"]: entry for entry in json.loads((BASE / "data/ui-runtime-hints.json").read_text(encoding="utf-8"))})
-        self.stat_names = {entry["value"]: entry["name"] for entry in json.loads((BASE / "data/affix-groups-static.json").read_text(encoding="utf-8"))["enumConstants"]["StatType"]}
         try:
+            self.catalog = load_catalog(BASE / "data/game-catalog.json")
+            self.profile = read_game_json(BASE / "data/runtime-type-hints.json")
+            self.types = {entry["name"]: entry for entry in self.profile["types"] if not entry["namespace"]}
+            self.types.update({entry["name"]: entry for entry in read_game_json(BASE / "data/ui-runtime-hints.json")})
+            self.stat_names = {entry["value"]: entry["name"] for entry in json.loads((BASE / "data/affix-groups-static.json").read_text(encoding="utf-8"))["enumConstants"]["StatType"]}
             self._verify_build()
             self._locate_classes()
             self._verify_fields()

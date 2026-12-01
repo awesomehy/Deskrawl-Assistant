@@ -5,6 +5,7 @@ No direct CloudClient request, forged instance ID or automatic unlock is perform
 Opening and uploading use the supervised validation recorded in the build profile.
 """
 from __future__ import annotations
+from .profile_fields import field_offset
 
 from copy import deepcopy
 import json
@@ -150,7 +151,7 @@ class AuctionRuntime(CommodityAuctionMixin):
         if read.boolean(read.singleton('TownPortalSystem') + 76) or read.boolean(area + 176):
             raise GameBusyError('等待场景切换结束后处理拍卖行。')
         if not after:
-            if read.boolean(save + 193):
+            if read.boolean(save + field_offset(read, 'SaveSystem', 193)):
                 raise GameBusyError('等待物品操作完成后处理拍卖行。')
             self.actions._require_travel_ready(read)
         return read
@@ -392,7 +393,7 @@ class AuctionRuntime(CommodityAuctionMixin):
                 raise GameBusyError('同步期间角色或 Steam 账号已变化，未上传物品。')
             online = self.actions._online_state(current)
             idle = (not online['online_saving'] and not online['online_pending_requests']
-                    and not current.boolean(save + 193) and not now_state['busy']
+                    and not current.boolean(save + field_offset(current, 'SaveSystem', 193)) and not now_state['busy']
                     and not now_state['selection_occupied'])
             current.finish()
             now = time.monotonic()

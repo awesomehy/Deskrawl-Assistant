@@ -11,6 +11,8 @@ from .native_memory import MemoryReadError
 
 MAP_TYPE = 4
 PUMPKIN = 'WorldBossPumpkin'
+LEVIATHAN = 'WorldBossLeviathan'
+WORLD_BOSSES = (PUMPKIN, LEVIATHAN)
 DEFAULT_PUMPKIN = {'enabled': False, 'difficulty': 'current'}
 DAILY_LIMIT = 100
 RESET_OFFSET_SECONDS = 32400
@@ -19,32 +21,39 @@ WINDOW_TIMEZONE = timezone(timedelta(hours=-7))
 
 
 def is_world_boss(map_id):
-    return map_id == PUMPKIN
+    return map_id in WORLD_BOSSES
 
 
 def pumpkin_option(scene, difficulty):
     rows = (scene.get('maps_by_difficulty') or {}).get(difficulty, [])
-    return next((row for row in rows if row.get('map_id', row.get('id')) == PUMPKIN), None)
+    bosses = [row for row in rows if is_world_boss(row.get('map_id', row.get('id')))]
+    # Prefer the live event, even when its daily quota is already exhausted.
+    # An unread event gate must be resolved before choosing an expired event.
+    return next((row for row in bosses if (row.get('world_boss') or {}).get('open') is True),
+                next((row for row in bosses if (row.get('world_boss') or {}).get('open') is not False),
+                     bosses[0] if bosses else None))
 
 
-def pumpkin_status(scene, difficulty):
+def pumpkin_status(scene, difficulty, map_id=None):
     """Unknown availability waits; known quota/season/unlock gates fall back."""
-    row = pumpkin_option(scene, difficulty)
+    row = (pumpkin_option(scene, difficulty) if map_id is None else
+           next((row for row in (scene.get('maps_by_difficulty') or {}).get(difficulty, [])
+                 if row.get('map_id', row.get('id')) == map_id), None))
     if row is None:
-        return 'unknown', '南瓜王入场状态尚未确认，等待读取。'
+        return 'unknown', '世界首领入场状态尚未确认，等待读取。'
     state = row.get('world_boss') or {}
     if row.get('unlocked') is False:
-        return 'unavailable', row.get('entry_reason') or '南瓜王尚未解锁。'
+        return 'unavailable', row.get('entry_reason') or '世界首领尚未解锁。'
     if state.get('available') is not True:
-        return 'unknown', row.get('entry_reason') or '南瓜王每日次数尚未确认，等待读取。'
+        return 'unknown', row.get('entry_reason') or '世界首领每日次数尚未确认，等待读取。'
     remaining = state.get('remaining')
     if type(remaining) is not int or not 0 <= remaining <= DAILY_LIMIT:
-        return 'unknown', '南瓜王每日次数尚未确认，等待读取。'
+        return 'unknown', '世界首领每日次数尚未确认，等待读取。'
     if remaining == 0 or state.get('open') is False:
-        return 'unavailable', row.get('entry_reason') or state.get('reason') or '南瓜王今日入场次数已用尽。'
+        return 'unavailable', row.get('entry_reason') or state.get('reason') or '世界首领今日入场次数已用尽。'
     if row.get('can_enter') is True:
         return 'ready', ''
-    return 'unknown', row.get('entry_reason') or '南瓜王入场条件尚未确认，等待读取。'
+    return 'unknown', row.get('entry_reason') or '世界首领入场条件尚未确认，等待读取。'
 
 
 def entry_status(day, used, start='', end='', *, now=None):
@@ -63,8 +72,8 @@ def entry_status(day, used, start='', end='', *, now=None):
         except (TypeError, ValueError) as exc:
             raise MemoryReadError('世界首领活动时间未确认。') from exc
         opened = begin <= now < finish
-        if now < begin: reason = '南瓜王活动尚未开放。'
-        elif now >= finish: reason = '南瓜王活动已结束。'
+        if now < begin: reason = '世界首领活动尚未开放。'
+        elif now >= finish: reason = '世界首领活动已结束。'
     if opened and remaining == 0: reason = '世界首领今日入场次数已用尽，等待每日重置。'
     return {'available':True, 'open':opened, 'remaining':remaining, 'daily_limit':DAILY_LIMIT,
             'reset_at':datetime.fromtimestamp((current_day+1)*86400+RESET_OFFSET_SECONDS, timezone.utc).isoformat(),
@@ -104,7 +113,7 @@ def target_blocked(scene, map_id, difficulty):
     if not is_world_boss(map_id): return ''
     rows = (scene.get('maps_by_difficulty') or {}).get(difficulty, [])
     row = next((r for r in rows if r.get('map_id',r.get('id')) == map_id), None)
-    if row is None: return '南瓜王入场状态尚未确认，请刷新游戏状态后继续。'
+    if row is None: return '世界首领入场状态尚未确认，请刷新游戏状态后继续。'
     if row.get('can_enter') is not True:
-        return row.get('entry_reason') or '南瓜王尚未解锁、活动未开放或今日入场次数已用尽。'
+        return row.get('entry_reason') or '世界首领尚未解锁、活动未开放或今日入场次数已用尽。'
     return ''

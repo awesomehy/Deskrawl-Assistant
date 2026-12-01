@@ -5,6 +5,7 @@
   const open=get('settings-open'),steam=get('settings-steam'),hotkey=get('settings-hotkey'),save=get('settings-save');
   let snapshot=null,draft=null,busy=false,submitting=false,captureTimer=null,captureOriginal='',capturing=false,generation=0,captureVersion=0,captureRequests=Promise.resolve();
   const resetButtons=['settings-reset-rules','settings-reset-automation','settings-reset-cache'].map(get);
+  window.AssistantSettingsUI={isDirty:()=>!!snapshot&&!!draft&&(draft.steam_acceleration_enabled!==snapshot.steam_acceleration_enabled||draft.boss_hotkey!==snapshot.boss_hotkey)};
   function error(message=''){get('settings-error').textContent=message;get('settings-error').hidden=!message;}
   function paint(){
     steam.setAttribute('aria-checked',String(!!draft?.steam_acceleration_enabled));

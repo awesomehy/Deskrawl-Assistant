@@ -40,6 +40,7 @@ data/*
 !data/loot-item-ui.json
 !data/synthesis-catalog.json
 !data/steam-market-catalog.json
+!data/adaptation-trust.json
 
 # The Microsoft bootstrapper is fetched separately before packaging.
 packaging/*.exe
@@ -169,3 +170,6 @@ experiments/
 !docs/游戏1.1.11兼容性验证.md
 
 !docs/1.6.2验收说明.md
+
+!tools/build_adaptation_package.py
+!docs/游戏适配包说明.md

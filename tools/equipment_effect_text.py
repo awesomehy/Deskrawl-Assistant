@@ -32,7 +32,7 @@ def _string(data, offset):
     return data[offset + 4:end].decode('utf-8')
 
 
-def render_equipment_effect(kind, data, text, *, effect_key='', resolve=None):
+def render_equipment_effect(kind, data, text, *, effect_key='', resolve=None, source_hit_fraction=False):
     """Return resolved prose for supported effects, or '' for other classes.
 
     Layout mismatches and unresolved template tokens abort the export rather
@@ -83,12 +83,12 @@ def render_equipment_effect(kind, data, text, *, effect_key='', resolve=None):
         key = reader.string()
         if not key:
             return ''
-        values = {'chance': _number(chance, True), **damage_tokens(data)}
+        values = {'chance': _number(chance, True), **damage_tokens(data, source_hit_fraction=source_hit_fraction)}
     elif kind == 'EquipmentEffect_SelfStatusStackTriggerAbility':
         if len(data) != 32:
             raise ValueError('Unverified soul-impact effect layout')
         _, ability = linked_asset(data, 16, resolve, 'AbilityData')
-        values = damage_tokens(ability)
+        values = damage_tokens(ability, source_hit_fraction=source_hit_fraction)
     elif kind == 'EquipmentEffect_StatusOnCritTaken':
         if len(data) != 20:
             raise ValueError('Unverified on-crit status effect layout')
@@ -104,6 +104,14 @@ def render_equipment_effect(kind, data, text, *, effect_key='', resolve=None):
         values = {'ability': text(ability), 'status': text(status), 'damage': _number(damage, True)}
         if damage < 0 or not values['ability'] or not values['status']:
             raise ValueError('Invalid ability/status description')
+    elif kind == 'EquipmentEffect_AbilityCenterDamage':
+        if len(data) != 20:
+            raise ValueError('Unverified center-axis damage layout')
+        linked_asset(data, 0, resolve, 'AbilityData')
+        angle, damage = struct.unpack_from('<ff', data, 12)
+        if not 0 < angle <= 180 or not math.isfinite(damage) or damage < 0:
+            raise ValueError('Invalid center-axis damage parameters')
+        values = {'damage': _number(damage, True)}
     elif kind == 'EquipmentEffect_ProjectileTriggerProjectile':
         # The serialised projectile is inline; the native Desc reads only
         # ProcChance, before that managed record.

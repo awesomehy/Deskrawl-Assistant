@@ -6,6 +6,7 @@ import struct
 import time
 from .native_memory import MemoryReadError, GameBusyError
 from .container_transfer import FrozenSlotTransaction, NT, slot_fields, GC_MODE_RVA, GC_BITMAP_RVA, GAME_MANAGER_RVA, ensure_items_writable
+from .game_data import read_game_json
 from .paths import RESOURCE_ROOT
 from .activity_journal import operation_id
 from .game_compatibility import native_rva, assert_current
@@ -93,7 +94,7 @@ def read_carriage(reader):
     p=reader.memory
     profiles=getattr(reader,'_carriage_profiles',None)
     if profiles is None:
-        profiles={t['name']:t for t in json.loads((RESOURCE_ROOT/'data/carriage-types.json').read_text(encoding='utf-8'))}
+        profiles={t['name']:t for t in read_game_json(RESOURCE_ROOT/'data/carriage-types.json')}
     guards=[]
     def read(address,size):
         value=p.read(address,size);guards.append((address,value));return value

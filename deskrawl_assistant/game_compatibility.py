@@ -14,6 +14,7 @@ import time
 
 from .il2cpp_metadata import MetadataInspector
 from .native_memory import MemoryReadError
+from .game_data import read_game_json
 from .paths import RESOURCE_ROOT, runtime_dir
 
 PROFILE_FILES=('runtime-type-hints.json','ui-runtime-hints.json','container-transfer-types.json','carriage-types.json',
@@ -38,7 +39,7 @@ def file_hash(path):
 
 
 def profiles():
-    return {name:json.loads((RESOURCE_ROOT/'data'/name).read_text(encoding='utf-8')) for name in PROFILE_FILES}
+    return {name:read_game_json(RESOURCE_ROOT/'data'/name) for name in PROFILE_FILES}
 
 
 def type_rows(items):return items['types'] if isinstance(items,dict) else items
@@ -74,11 +75,21 @@ def match_profiles(inspector,originals):
             canonical=lambda name:aliases.get(name,name)
             if field_shape(fields,canonical)!=field_shape(t['fields']):raise CompatibilityError('装备或容器字段布局改变',key[1])
             indices[key]=n
-    for source in output.values():
+    for filename,source in output.items():
         for t in type_rows(source):
             key=(t.get('namespace',''),t['name']);n=indices[key]
             t.update({'name':defs[n]['name'],'logicalName':t.get('logicalName',key[1]),'typeDefinitionIndex':n,
                 'fields':deepcopy(inspector.fields(n)),'methods':deepcopy(inspector.methods(n))})
+            # A reviewed reader key may intentionally predate a field shift.
+            # Matching complete layouts permits names/tokens to change, never
+            # permits losing those stable keys or reusing an old offset.
+            old = next(row for row in type_rows(originals[filename])
+                       if (row.get('namespace',''), row['name']) == key)
+            for previous, fresh in zip(old['fields'], t['fields']):
+                if 'legacyOffset' in previous:
+                    fresh['legacyOffset'] = previous['legacyOffset']
+            for attr in ('byvalTypeIndex', 'isValueType'):
+                if attr in defs[n]: t[attr] = defs[n][attr]
         if isinstance(source,dict):
             if 'metadataSha256' in source:source['metadataSha256']=hashlib.sha256(inspector.meta).hexdigest()
             if 'gameAssemblySha256' in source:source['gameAssemblySha256']=hashlib.sha256(inspector.pe.data).hexdigest()
@@ -190,14 +201,28 @@ def detect_game_build(game):
 
 def resolve(game,assembly,progress=lambda state:None,*,force_inspection=False):
     """Return an in-memory profile only after complete static verification."""
+    from .game_data import active_package
+    package = active_package()
+    if package is not None:
+        from .adaptation_client import game_fingerprint
+        from .adaptation_format import PackageError
+        try:
+            expected = package.verified_game_files or package.manifest['game_files']
+            if game_fingerprint(game) != expected:
+                raise CompatibilityError('游戏文件已变化，请重新获取适配并核验接口')
+        except (OSError, PackageError) as exc:
+            raise CompatibilityError('无法核验所选适配包与游戏版本') from exc
     originals=profiles()
-    baseline=json.loads((RESOURCE_ROOT/'data/compatibility-baseline.json').read_text(encoding='utf-8'))
+    baseline=read_game_json(RESOURCE_ROOT/'data/compatibility-baseline.json')
     def stage(message):progress({'phase':'checking','message':message})
     stage('正在检测游戏文件和资源…')
     paths=[assembly,game/'Deskrawl_Data/il2cpp_data/Metadata/global-metadata.dat',*[game/'Deskrawl_Data'/n for n in baseline['assets']]]
+    if package is not None:
+        paths.extend([game/'UnityPlayer.dll', *(game/'Deskrawl_Data').glob('*.assets')])
     try:
         stamps={str(p):(p.stat().st_size,p.stat().st_mtime_ns) for p in paths}
-        check_assets(game,baseline)
+        if package is None or baseline.get('compatibility_policy') != 'verified-interfaces-v1':
+            check_assets(game,baseline)
         meta=paths[1].read_bytes();binary=assembly.read_bytes()
     except OSError as exc:
         raise CompatibilityError('无法读取游戏文件，请完成游戏更新后重新连接',str(exc)[:120]) from exc
@@ -217,14 +242,18 @@ def resolve(game,assembly,progress=lambda state:None,*,force_inspection=False):
     except (ValueError,KeyError,IndexError,struct.error,UnicodeError,RecursionError) as exc:
         raise CompatibilityError('无法确认新版本结构或逻辑',str(exc)[:180]) from exc
     build=detect_game_build(game)
+    minor = bool(package is not None and package.verified_game_files and
+                 package.verified_game_files != package.manifest['game_files'])
     result.update({'metadata':meta,'file_stamps':stamps,'status':{
-        'phase':'verified' if known else 'adapted','auto_adapted':not known,'game_build':build,
+        'phase':'verified' if known and not minor else 'adapted','auto_adapted':not known or minor,'game_build':build,
         'game_version':baseline['game_version'] if known else '',
-        'message':('已验证游戏兼容性' if known else '普通变化自动适配通过')+(' · build '+build if build else '')}})
+        'message':('小更新接口核验通过' if minor else '已验证游戏兼容性' if known else '普通变化自动适配通过')+(' · build '+build if build else '')}})
     # Saving a diagnostic report does not grant compatibility on future runs.
     try:
-        report={'schema_version':1,**result['status'],'hashes':hashes,'native_layout':result['native_layout'],
+        report={'schema_version':1,**result['status'],
             'checked_at':time.strftime('%Y-%m-%dT%H:%M:%SZ',time.gmtime())}
+        if package is None:
+            report['hashes'] = hashes  # Legacy maintainer diagnostics only.
         folder=runtime_dir();folder.mkdir(parents=True,exist_ok=True)
         (folder/'game-compatibility.json').write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
     except OSError:pass
@@ -247,7 +276,7 @@ def resolved_profile(reader,filename):
     if available is not None:
         if filename not in available:raise CompatibilityError('读取配置未经兼容性核验',filename)
         return available[filename]
-    profile=json.loads((RESOURCE_ROOT/'data'/filename).read_text(encoding='utf-8'))
+    profile=read_game_json(RESOURCE_ROOT/'data'/filename)
     if any(reader.profile.get(k)!=profile[k] for k in ('metadataSha256','gameAssemblySha256')):
         raise CompatibilityError('游戏版本与读取结构不一致',filename)
     return profile

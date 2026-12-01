@@ -38,8 +38,21 @@ test('independent boss switch works with original farming off and no selected ma
   assert.equal(managed.controlState({capabilities,control_available:true},settings,true).canStart,true);
   assert.equal(managed.controlState({capabilities,control_available:false},settings,true).canStart,false);
   assert.equal(managed.defaultFolds(settings).farming,true);
-  assert.match(managed.foldSummaries(settings,{}).farming.summary,/优先南瓜王/);
+  assert.match(managed.foldSummaries(settings,{}).farming.summary,/优先世界首领/);
   assert.equal(managed.normalizeSettings().pumpkin.enabled,false);
+});
+
+test('active world boss replaces expired event in labels and stays out of ordinary map lists',()=>{
+  const settings=managed.normalizeSettings({pumpkin:{enabled:true,difficulty:'Normal'}});
+  const expired={map_id:'WorldBossPumpkin',name:'南瓜王',map_type:4,
+    world_boss:{available:true,open:false,remaining:100,daily_limit:100}};
+  const active={map_id:'WorldBossLeviathan',name:'深渊利维坦',map_type:4,
+    world_boss:{available:true,open:true,remaining:50,daily_limit:100}};
+  const packet={maps_by_difficulty:{Normal:[expired,active,{id:'ExampleMap',name:'普通副本',map_type:0}]}};
+  assert.deepEqual(managed.availableMaps(packet,settings,'Normal').map(row=>row.id),['ExampleMap']);
+  assert.equal(managed.pumpkinLabel(packet,settings),'深渊利维坦 · 世界首领 · 今日剩余 50/100 次');
+  active.world_boss.remaining=0;
+  assert.equal(managed.pumpkinLabel(packet,settings),'深渊利维坦 · 世界首领 · 今日剩余 0/100 次');
 });
 
 test('boss unavailability gives a specific reason while preserving ordinary labels',()=>{

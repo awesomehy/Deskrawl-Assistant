@@ -21,6 +21,7 @@ import threading
 import time
 
 from .native_memory import MemoryReadError
+from .game_data import read_game_json
 from .paths import RESOURCE_ROOT
 from .action_log import record
 
@@ -126,7 +127,7 @@ def failure_details(calls, state, last_call):
 
 
 def load_profile():
-    return json.loads((RESOURCE_ROOT / 'data/game-actions-profile.json').read_text(encoding='utf-8'))
+    return read_game_json(RESOURCE_ROOT / 'data/game-actions-profile.json')
 
 
 def verify_profile(reader, profile):

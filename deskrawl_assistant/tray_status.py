@@ -5,7 +5,7 @@ import time
 import re
 
 from .mythic import MYTHIC, floor_number
-from .world_boss import PUMPKIN, DAILY_LIMIT
+from .world_boss import PUMPKIN, DAILY_LIMIT, is_world_boss
 
 DIFFICULTIES = {'Normal': '恶魔', 'Nightmare': '噩梦', 'Inferno': '炼狱'}
 SKULLS = {'Normal': 'Skull', 'Nightmare': 'SkullNightmare', 'Inferno': 'SkullInferno'}
@@ -30,12 +30,13 @@ def dungeon_text(control, *, fresh=True):
     map_id, difficulty = control.get('map_id'), control.get('difficulty')
     rows = (control.get('maps_by_difficulty') or {}).get(difficulty, control.get('maps', []))
     option = next((r for r in rows if r.get('map_id', r.get('id')) == map_id), {})
-    if map_id == PUMPKIN:
+    if is_world_boss(map_id):
         state = option.get('world_boss') or {}
         remaining = state.get('remaining')
         number = str(remaining) if (state.get('available') is True and type(remaining) is int
                                     and 0 <= remaining <= DAILY_LIMIT) else '未知'
-        return f'当前副本：南瓜王（今日剩余 {number}/{DAILY_LIMIT}）'
+        name = '南瓜王' if map_id == PUMPKIN else '深渊利维坦'
+        return f'当前副本：{name}（今日剩余 {number}/{DAILY_LIMIT}）'
     floor = floor_number(map_id)
     name = f'神话裂隙 · 第 {floor} 层' if floor else option.get('name') or option.get('stage') or map_id or '未知副本'
     skull_difficulty = control.get('mythic_entry_difficulty') if difficulty == MYTHIC else difficulty

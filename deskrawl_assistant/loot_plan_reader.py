@@ -15,6 +15,7 @@ from types import SimpleNamespace
 
 from .game_compatibility import CompatibilityError, assert_current
 from .native_memory import MemoryReadError, SnapshotChangedError
+from .game_data import read_game_json
 from .paths import RESOURCE_ROOT
 from .recommendation_reader import _Copy
 from .stat_display import preview_value
@@ -36,7 +37,7 @@ PLAN_NOTE = '波次掉落计划；实际获得以通关结算为准。宝箱内�
 
 @lru_cache(maxsize=1)
 def _profile():
-    return json.loads((RESOURCE_ROOT / 'data/loot-plan-types.json').read_text(encoding='utf-8'))
+    return read_game_json(RESOURCE_ROOT / 'data/loot-plan-types.json')
 
 
 @lru_cache(maxsize=1)
@@ -46,6 +47,7 @@ def _labels():
     catalog, equipment, items = load('game-catalog.json'), load('equipment-ui.json'), load('item-ui.json')
     loot_items = load('loot-item-ui.json')['items']
     enums = load('affix-groups-static.json')['enumConstants']
+    material_labels = {key: value for key, value in loot_items.items() if value.get('kind') == 'material'}
     return {'names': {key: value for table in catalog['tables'].values()
                       for key, value in table['entries'].items()},
             'stats': catalog['tables']['Stats']['entries'],
@@ -53,7 +55,7 @@ def _labels():
             'modifier_enums': {entry['name']: entry['value'] for entry in enums['ModifierType']},
             'rarity_enums': equipment['enums']['ItemRarity'],
             'equipment': equipment['equipment'], 'items': {**items['items'], **loot_items},
-            'collectibles': {**items['collectibles'], **_profile().get('materials', {})},
+            'collectibles': {**material_labels, **items['collectibles']},
             'maps': {m['map_id']: m['stage'] for m in load('recommendation-catalog.json')['maps']}}
 
 

@@ -10,9 +10,11 @@ import json
 import struct
 import time
 from .native_memory import K, MemoryReadError, SnapshotChangedError, GameBusyError
+from .game_data import read_game_json
 from .paths import RESOURCE_ROOT
 from .activity_journal import operation_id
 from .game_compatibility import native_rva, assert_current
+from .profile_fields import reader_field_offset
 
 NT = C.WinDLL('ntdll')
 GC_MODE_RVA = 0x3bc65fc
@@ -31,7 +33,7 @@ def ensure_items_writable(reader, save=None):
     """Respect the SaveSystem gate checked by 1.1.0a inventory/storage methods."""
     assert_current(reader)
     save = reader.singleton('SaveSystem') if save is None else save
-    blocked = reader.memory.read(save+194,1)
+    blocked = reader.memory.read(save+reader_field_offset(reader, 'SaveSystem', 194),1)
     if blocked == b'\1':
         raise GameBusyError('游戏暂时禁止物品操作，等待在线同步完成。')
     if blocked != b'\0':
@@ -141,7 +143,7 @@ def access_state(reader):
     p = reader.memory
     profiles = getattr(reader, '_transfer_profiles', None)
     if profiles is None:
-        profiles = {t['name']:t for t in json.loads((RESOURCE_ROOT/'data/container-transfer-types.json').read_text(encoding='utf-8'))}
+        profiles = {t['name']:t for t in read_game_json(RESOURCE_ROOT/'data/container-transfer-types.json')}
         reader._transfer_profiles = profiles
         reader._transfer_verified = set()
     guards = []
@@ -188,9 +190,9 @@ def access_state(reader):
         owned = observe(verify(dlc,'DlcState')+16,1) if dlc else b'\0'
         storage_pack = observe(dlc+18,1) if dlc else b'\0'
     else:
-        dlc = pointer(save+240)
+        dlc = pointer(save+reader_field_offset(reader, 'SaveSystem', 240))
         owned = observe(verify(dlc,'LocalDlcEntitlement')+28,1) if dlc else b'\0'
-        pack = pointer(save+248)
+        pack = pointer(save+reader_field_offset(reader, 'SaveSystem', 248))
         storage_pack = observe(verify(pack,'LocalDlcEntitlement')+28,1) if pack else b'\0'
     if owned not in (b'\0',b'\1') or storage_pack not in (b'\0',b'\1'):
         raise MemoryReadError('仓库扩展页状态异常')

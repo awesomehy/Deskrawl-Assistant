@@ -74,13 +74,17 @@ def managed_body(data, kind):
     return Reader(data, at + len(header))
 
 
-def damage_tokens(data):
+def damage_tokens(data, *, source_hit_fraction=False):
     reader = managed_body(data, 'DamageEffect')
     # AbilityEffect: two PPtrs, volume and pitch vectors; then DamageEffect.
     reader.pos += 40
     base_damage = reader.take('q')
     scaling, growth = reader.leveled()
     can_crit, direct, suppress, damage_type, stutter = reader.take('iiiif')
+    if source_hit_fraction:
+        fraction = reader.take('f')
+        if not math.isfinite(fraction) or fraction < 0:
+            raise ValueError('Invalid source-hit damage fraction')
     if (base_damage != 0 or growth != 0 or scaling < 0 or not math.isfinite(stutter)
             or any(v not in (0, 1) for v in (can_crit, direct, suppress)) or damage_type not in range(6)):
         raise ValueError('Unverified equipment damage description')

@@ -1,13 +1,5 @@
 {
   "schema_version": 1,
-  "metadata_sha256": "6637c2fcf57dc7d8b8d98ebb733b2b7f5054e355772fd82f1060c68e16f4ae45",
-  "game_assembly_sha256": "de0896d9f6a20ed7b4137198fef86ba6a029ce001e01617c9aae78c1682d4113",
-  "source": "Verified shipped MapData and Enemy assets; integrity-checked Obscured values. No player/save data.",
-  "asset_sha256": {
-    "resources.assets": "5f0565bfdc94074daf47d6a817246e25f1a33233a7d309949b180cb644481524",
-    "sharedassets0.assets": "035eaaadd68752f81c2baed41befe4d7126cce6bacd721067bfe5b5e117c0a25",
-    "globalgamemanagers.assets": "fbaef1c37bb36104836dedd0ff6d592fbeb9693ad6306855c6e826979b93174e"
-  },
   "config": {
     "XpPerBaseHealth": 1.0,
     "XpPerLevelScale": 0.10000000149011612,
@@ -111,7 +103,7 @@
       "boss_replaces_last_wave": true,
       "supported": true,
       "unsupported_reason": "",
-      "source_path_id": 64609
+      "source_path_id": 66074
     },
     {
       "map_id": "Beach2",
@@ -178,7 +170,7 @@
       "boss_replaces_last_wave": true,
       "supported": true,
       "unsupported_reason": "",
-      "source_path_id": 64610
+      "source_path_id": 66075
     },
     {
       "map_id": "Beach3",
@@ -245,7 +237,7 @@
       "boss_replaces_last_wave": true,
       "supported": true,
       "unsupported_reason": "",
-      "source_path_id": 64611
+      "source_path_id": 66076
     },
     {
       "map_id": "Beach4",
@@ -308,7 +300,7 @@
       "boss_replaces_last_wave": true,
       "supported": true,
       "unsupported_reason": "",
-      "source_path_id": 64612
+      "source_path_id": 66077
     },
     {
       "map_id": "Beach5",
@@ -360,7 +352,7 @@
       "boss_replaces_last_wave": true,
       "supported": true,
       "unsupported_reason": "",
-      "source_path_id": 64613
+      "source_path_id": 66078
     },
     {
       "map_id": "Beach6",
@@ -422,7 +414,7 @@
       "boss_replaces_last_wave": true,
       "supported": true,
       "unsupported_reason": "",
-      "source_path_id": 64614
+      "source_path_id": 66079
     },
     {
       "map_id": "Beach7",
@@ -516,7 +508,7 @@
       "boss_replaces_last_wave": true,
       "supported": true,
       "unsupported_reason": "",
-      "source_path_id": 64615
+      "source_path_id": 66080
     },
     {
       "map_id": "CorruptForest1",
@@ -568,7 +560,7 @@
       "boss_replaces_last_wave": true,
       "supported": true,
       "unsupported_reason": "",
-      "source_path_id": 64616
+      "source_path_id": 66081
     },
     {
       "map_id": "CorruptForest2",
@@ -635,7 +627,7 @@
       "boss_replaces_last_wave": true,
       "supported": true,
       "unsupported_reason": "",
-      "source_path_id": 64617
+      "source_path_id": 66082
     },
     {
       "map_id": "CorruptForest3",
@@ -702,7 +694,7 @@
       "boss_replaces_last_wave": true,
       "supported": true,
       "unsupported_reason": "",
-      "source_path_id": 64618
+      "source_path_id": 66083
     },
     {
       "map_id": "CorruptForest4",
@@ -790,7 +782,7 @@
       "boss_replaces_last_wave": true,
       "supported": true,
       "unsupported_reason": "",
-      "source_path_id": 64619
+      "source_path_id": 66084
     },
     {
       "map_id": "CorruptForest5",
@@ -862,7 +854,7 @@
       "boss_replaces_last_wave": true,
       "supported": true,
       "unsupported_reason": "",
-      "source_path_id": 64620
+      "source_path_id": 66085
     },
     {
       "map_id": "CorruptForest6",
@@ -934,7 +926,7 @@
       "boss_replaces_last_wave": true,
       "supported": true,
       "unsupported_reason": "",
-      "source_path_id": 64621
+      "source_path_id": 66086
     },
     {
       "map_id": "CorruptForest7",
@@ -1033,7 +1025,7 @@
       "boss_replaces_last_wave": true,
       "supported": true,
       "unsupported_reason": "",
-      "source_path_id": 64622
+      "source_path_id": 66087
     },
     {
       "map_id": "DefiledKeep1",
@@ -1090,7 +1082,7 @@
       "boss_replaces_last_wave": true,
       "supported": true,
       "unsupported_reason": "",
-      "source_path_id": 64623
+      "source_path_id": 66088
     },
     {
       "map_id": "DefiledKeep2",
@@ -1147,7 +1139,7 @@
       "boss_replaces_last_wave": true,
       "supported": true,
       "unsupported_reason": "",
-      "source_path_id": 64624
+      "source_path_id": 66089
     },
     {
       "map_id": "DefiledKeep3",
@@ -1214,7 +1206,7 @@
       "boss_replaces_last_wave": true,
       "supported": true,
       "unsupported_reason": "",
-      "source_path_id": 64625
+      "source_path_id": 66090
     },
     {
       "map_id": "DefiledKeep4",
@@ -1292,7 +1284,7 @@
       "boss_replaces_last_wave": true,
       "supported": true,
       "unsupported_reason": "",
-      "source_path_id": 64626
+      "source_path_id": 66091
     },
     {
       "map_id": "DefiledKeep5",
@@ -1354,7 +1346,7 @@
       "boss_replaces_last_wave": true,
       "supported": true,
       "unsupported_reason": "",
-      "source_path_id": 64627
+      "source_path_id": 66092
     },
     {
       "map_id": "DefiledKeep6",
@@ -1416,7 +1408,7 @@
       "boss_replaces_last_wave": true,
       "supported": true,
       "unsupported_reason": "",
-      "source_path_id": 64628
+      "source_path_id": 66093
     },
     {
       "map_id": "DefiledKeep7",
@@ -1495,7 +1487,7 @@
       "boss_replaces_last_wave": true,
       "supported": true,
       "unsupported_reason": "",
-      "source_path_id": 64629
+      "source_path_id": 66094
     },
     {
       "map_id": "Desert1",
@@ -1547,7 +1539,7 @@
       "boss_replaces_last_wave": true,
       "supported": true,
       "unsupported_reason": "",
-      "source_path_id": 64630
+      "source_path_id": 66095
     },
     {
       "map_id": "Desert2",
@@ -1614,7 +1606,7 @@
       "boss_replaces_last_wave": true,
       "supported": true,
       "unsupported_reason": "",
-      "source_path_id": 64631
+      "source_path_id": 66096
     },
     {
       "map_id": "Desert3",
@@ -1681,7 +1673,7 @@
       "boss_replaces_last_wave": true,
       "supported": true,
       "unsupported_reason": "",
-      "source_path_id": 64632
+      "source_path_id": 66097
     },
     {
       "map_id": "Desert4",
@@ -1754,7 +1746,7 @@
       "boss_replaces_last_wave": true,
       "supported": true,
       "unsupported_reason": "",
-      "source_path_id": 64633
+      "source_path_id": 66098
     },
     {
       "map_id": "Desert5",
@@ -1821,7 +1813,7 @@
       "boss_replaces_last_wave": true,
       "supported": true,
       "unsupported_reason": "",
-      "source_path_id": 64634
+      "source_path_id": 66099
     },
     {
       "map_id": "Desert6",
@@ -1893,7 +1885,7 @@
       "boss_replaces_last_wave": true,
       "supported": true,
       "unsupported_reason": "",
-      "source_path_id": 64635
+      "source_path_id": 66100
     },
     {
       "map_id": "Desert7",
@@ -1992,7 +1984,96 @@
       "boss_replaces_last_wave": true,
       "supported": true,
       "unsupported_reason": "",
-      "source_path_id": 64636
+      "source_path_id": 66101
+    },
+    {
+      "map_id": "DesertHeroic",
+      "stage": "塔赞荒漠 (英雄)",
+      "family": "DesertHeroic",
+      "map_type": 5,
+      "min_level": 70,
+      "max_level": 70,
+      "waves": 22,
+      "prerequisite": "Desert7",
+      "requirements": [],
+      "locked_in_demo": false,
+      "unavailable": false,
+      "elite_chance": 0.20000000298023224,
+      "normal_pool": [
+        {
+          "weight": 1.0,
+          "enemies": [
+            {
+              "enemy_id": "DesertKoboldThief",
+              "count": 2,
+              "row": 0
+            },
+            {
+              "enemy_id": "DesertKoboldWarrior",
+              "count": 2,
+              "row": 0
+            }
+          ]
+        },
+        {
+          "weight": 1.0,
+          "enemies": [
+            {
+              "enemy_id": "DesertWasp",
+              "count": 4,
+              "row": 0
+            }
+          ]
+        },
+        {
+          "weight": 1.0,
+          "enemies": [
+            {
+              "enemy_id": "DesertKoboldThief",
+              "count": 2,
+              "row": 0
+            },
+            {
+              "enemy_id": "DesertWasp",
+              "count": 3,
+              "row": 0
+            }
+          ]
+        }
+      ],
+      "boss_encounter": {
+        "weight": 1.0,
+        "enemies": [
+          {
+            "enemy_id": "DesertHarpyH",
+            "count": 1,
+            "row": 0
+          }
+        ]
+      },
+      "boss": true,
+      "mini_boss": false,
+      "heroic_first_boss_wave": 11,
+      "heroic_second_boss": {
+        "weight": 1.0,
+        "enemies": [
+          {
+            "enemy_id": "DesertKoboldWarrior",
+            "count": 2,
+            "row": 0
+          },
+          {
+            "enemy_id": "DesertManticoraBossH",
+            "count": 1,
+            "row": 1
+          }
+        ]
+      },
+      "heroic_health_multiplier": 3.299999952316284,
+      "boss_replaces_last_wave": true,
+      "supported": false,
+      "unsupported_reason": "特殊/神话关卡生成路径尚未验证",
+      "source_path_id": 66102
     },
     {
       "map_id": "Dungeon1",
@@ -2059,7 +2140,7 @@
       "boss_replaces_last_wave": true,
       "supported": true,
       "unsupported_reason": "",
-      "source_path_id": 64638
+      "source_path_id": 66104
     },
     {
       "map_id": "Dungeon2",
@@ -2136,7 +2217,7 @@
       "boss_replaces_last_wave": true,
       "supported": true,
       "unsupported_reason": "",
-      "source_path_id": 64639
+      "source_path_id": 66105
     },
     {
       "map_id": "Dungeon3",
@@ -2213,7 +2294,7 @@
       "boss_replaces_last_wave": true,
       "supported": true,
       "unsupported_reason": "",
-      "source_path_id": 64640
+      "source_path_id": 66106
     },
     {
       "map_id": "Dungeon4",
@@ -2301,7 +2382,7 @@
       "boss_replaces_last_wave": true,
       "supported": true,
       "unsupported_reason": "",
-      "source_path_id": 64641
+      "source_path_id": 66107
     },
     {
       "map_id": "DungeonL1",
@@ -2368,7 +2449,7 @@
       "boss_replaces_last_wave": true,
       "supported": true,
       "unsupported_reason": "",
-      "source_path_id": 64642
+      "source_path_id": 66108
     },
     {
       "map_id": "DungeonL2",
@@ -2435,7 +2516,7 @@
       "boss_replaces_last_wave": true,
       "supported": true,
       "unsupported_reason": "",
-      "source_path_id": 64643
+      "source_path_id": 66109
     },
     {
       "map_id": "DungeonL3",
@@ -2529,7 +2610,7 @@
       "boss_replaces_last_wave": true,
       "supported": true,
       "unsupported_reason": "",
-      "source_path_id": 64644
+      "source_path_id": 66110
     },
     {
       "map_id": "Forest1",
@@ -2581,7 +2662,7 @@
       "boss_replaces_last_wave": true,
       "supported": true,
       "unsupported_reason": "",
-      "source_path_id": 64648
+      "source_path_id": 66114
     },
     {
       "map_id": "Forest2",
@@ -2633,7 +2714,7 @@
       "boss_replaces_last_wave": true,
       "supported": true,
       "unsupported_reason": "",
-      "source_path_id": 64649
+      "source_path_id": 66115
     },
     {
       "map_id": "Forest3",
@@ -2695,7 +2776,7 @@
       "boss_replaces_last_wave": true,
       "supported": true,
       "unsupported_reason": "",
-      "source_path_id": 64650
+      "source_path_id": 66116
     },
     {
       "map_id": "Forest4",
@@ -2753,7 +2834,7 @@
       "boss_replaces_last_wave": true,
       "supported": true,
       "unsupported_reason": "",
-      "source_path_id": 64651
+      "source_path_id": 66117
     },
     {
       "map_id": "Forest5",
@@ -2815,7 +2896,7 @@
       "boss_replaces_last_wave": true,
       "supported": true,
       "unsupported_reason": "",
-      "source_path_id": 64652
+      "source_path_id": 66118
     },
     {
       "map_id": "Forest6",
@@ -2867,7 +2948,7 @@
       "boss_replaces_last_wave": true,
       "supported": true,
       "unsupported_reason": "",
-      "source_path_id": 64653
+      "source_path_id": 66119
     },
     {
       "map_id": "Forest7",
@@ -2946,7 +3027,7 @@
       "boss_replaces_last_wave": true,
       "supported": true,
       "unsupported_reason": "",
-      "source_path_id": 64654
+      "source_path_id": 66120
     },
     {
       "map_id": "ForestHeroic",
@@ -2959,7 +3040,7 @@
       "prerequisite": "Forest7",
       "requirements": [],
       "locked_in_demo": false,
-      "unavailable": false,
+      "unavailable": true,
       "elite_chance": 0.20000000298023224,
       "normal_pool": [
         {
@@ -3015,7 +3096,7 @@
       "boss_replaces_last_wave": true,
       "supported": false,
       "unsupported_reason": "特殊/神话关卡生成路径尚未验证",
-      "source_path_id": 64655
+      "source_path_id": 66121
     },
     {
       "map_id": "LockedMap",
@@ -3077,7 +3158,7 @@
       "boss_replaces_last_wave": true,
       "supported": true,
       "unsupported_reason": "",
-      "source_path_id": 5749
+      "source_path_id": 5822
     },
     {
       "map_id": "MythicDungeon",
@@ -3146,7 +3227,7 @@
       "boss_replaces_last_wave": true,
       "supported": false,
       "unsupported_reason": "特殊/神话关卡生成路径尚未验证",
-      "source_path_id": 64657
+      "source_path_id": 66123
     },
     {
       "map_id": "RedDesert1",
@@ -3198,7 +3279,7 @@
       "boss_replaces_last_wave": true,
       "supported": true,
       "unsupported_reason": "",
-      "source_path_id": 64658
+      "source_path_id": 66124
     },
     {
       "map_id": "RedDesert2",
@@ -3265,7 +3346,7 @@
       "boss_replaces_last_wave": true,
       "supported": true,
       "unsupported_reason": "",
-      "source_path_id": 64659
+      "source_path_id": 66125
     },
     {
       "map_id": "RedDesert3",
@@ -3337,7 +3418,7 @@
       "boss_replaces_last_wave": true,
       "supported": true,
       "unsupported_reason": "",
-      "source_path_id": 64660
+      "source_path_id": 66126
     },
     {
       "map_id": "RedDesert4",
@@ -3415,7 +3496,7 @@
       "boss_replaces_last_wave": true,
       "supported": true,
       "unsupported_reason": "",
-      "source_path_id": 64661
+      "source_path_id": 66127
     },
     {
       "map_id": "RedDesert5",
@@ -3482,7 +3563,7 @@
       "boss_replaces_last_wave": true,
       "supported": true,
       "unsupported_reason": "",
-      "source_path_id": 64662
+      "source_path_id": 66128
     },
     {
       "map_id": "RedDesert6",
@@ -3559,7 +3640,7 @@
       "boss_replaces_last_wave": true,
       "supported": true,
       "unsupported_reason": "",
-      "source_path_id": 64663
+      "source_path_id": 66129
     },
     {
       "map_id": "RedDesert7",
@@ -3668,7 +3749,7 @@
       "boss_replaces_last_wave": true,
       "supported": true,
       "unsupported_reason": "",
-      "source_path_id": 64664
+      "source_path_id": 66130
     },
     {
       "map_id": "RedForest1",
@@ -3720,7 +3801,7 @@
       "boss_replaces_last_wave": true,
       "supported": true,
       "unsupported_reason": "",
-      "source_path_id": 64665
+      "source_path_id": 66131
     },
     {
       "map_id": "RedForest2",
@@ -3772,7 +3853,7 @@
       "boss_replaces_last_wave": true,
       "supported": true,
       "unsupported_reason": "",
-      "source_path_id": 64666
+      "source_path_id": 66132
     },
     {
       "map_id": "RedForest3",
@@ -3834,7 +3915,7 @@
       "boss_replaces_last_wave": true,
       "supported": true,
       "unsupported_reason": "",
-      "source_path_id": 64667
+      "source_path_id": 66133
     },
     {
       "map_id": "RedForest4",
@@ -3907,7 +3988,7 @@
       "boss_replaces_last_wave": true,
       "supported": true,
       "unsupported_reason": "",
-      "source_path_id": 64668
+      "source_path_id": 66134
     },
     {
       "map_id": "RedForest5",
@@ -3979,7 +4060,7 @@
       "boss_replaces_last_wave": true,
       "supported": true,
       "unsupported_reason": "",
-      "source_path_id": 64669
+      "source_path_id": 66135
     },
     {
       "map_id": "RedForest6",
@@ -4046,7 +4127,7 @@
       "boss_replaces_last_wave": true,
       "supported": true,
       "unsupported_reason": "",
-      "source_path_id": 64670
+      "source_path_id": 66136
     },
     {
       "map_id": "RedForest7",
@@ -4125,7 +4206,7 @@
       "boss_replaces_last_wave": true,
       "supported": true,
       "unsupported_reason": "",
-      "source_path_id": 64671
+      "source_path_id": 66137
     },
     {
       "map_id": "SnowHill1",
@@ -4177,7 +4258,7 @@
       "boss_replaces_last_wave": true,
       "supported": true,
       "unsupported_reason": "",
-      "source_path_id": 64672
+      "source_path_id": 66138
     },
     {
       "map_id": "SnowHill2",
@@ -4229,7 +4310,7 @@
       "boss_replaces_last_wave": true,
       "supported": true,
       "unsupported_reason": "",
-      "source_path_id": 64673
+      "source_path_id": 66139
     },
     {
       "map_id": "SnowHill3",
@@ -4291,7 +4372,7 @@
       "boss_replaces_last_wave": true,
       "supported": true,
       "unsupported_reason": "",
-      "source_path_id": 64674
+      "source_path_id": 66140
     },
     {
       "map_id": "SnowHill4",
@@ -4369,7 +4450,7 @@
       "boss_replaces_last_wave": true,
       "supported": true,
       "unsupported_reason": "",
-      "source_path_id": 64675
+      "source_path_id": 66141
     },
     {
       "map_id": "SnowHill5",
@@ -4436,7 +4517,7 @@
       "boss_replaces_last_wave": true,
       "supported": true,
       "unsupported_reason": "",
-      "source_path_id": 64676
+      "source_path_id": 66142
     },
     {
       "map_id": "SnowHill6",
@@ -4503,7 +4584,7 @@
       "boss_replaces_last_wave": true,
       "supported": true,
       "unsupported_reason": "",
-      "source_path_id": 64677
+      "source_path_id": 66143
     },
     {
       "map_id": "SnowHill7",
@@ -4587,7 +4668,7 @@
       "boss_replaces_last_wave": true,
       "supported": true,
       "unsupported_reason": "",
-      "source_path_id": 64678
+      "source_path_id": 66144
     },
     {
       "map_id": "TrainingGrounds",
@@ -4624,7 +4705,7 @@
       "boss_replaces_last_wave": true,
       "supported": false,
       "unsupported_reason": "特殊/神话关卡生成路径尚未验证",
-      "source_path_id": 64680
+      "source_path_id": 66146
     },
     {
       "map_id": "TreasureBarrens",
@@ -4733,7 +4814,7 @@
       "boss_replaces_last_wave": true,
       "supported": false,
       "unsupported_reason": "特殊/神话关卡生成路径尚未验证",
-      "source_path_id": 64681
+      "source_path_id": 66147
     },
     {
       "map_id": "TreasureForest",
@@ -4842,7 +4923,7 @@
       "boss_replaces_last_wave": true,
       "supported": false,
       "unsupported_reason": "特殊/神话关卡生成路径尚未验证",
-      "source_path_id": 64682
+      "source_path_id": 66148
     },
     {
       "map_id": "TreasureKeep",
@@ -4951,7 +5032,7 @@
       "boss_replaces_last_wave": true,
       "supported": false,
       "unsupported_reason": "特殊/神话关卡生成路径尚未验证",
-      "source_path_id": 64683
+      "source_path_id": 66149
     },
     {
       "map_id": "TreasureVolcano",
@@ -5050,7 +5131,7 @@
       "boss_replaces_last_wave": true,
       "supported": false,
       "unsupported_reason": "特殊/神话关卡生成路径尚未验证",
-      "source_path_id": 64684
+      "source_path_id": 66150
     },
     {
       "map_id": "Volcano1",
@@ -5102,7 +5183,7 @@
       "boss_replaces_last_wave": true,
       "supported": true,
       "unsupported_reason": "",
-      "source_path_id": 64685
+      "source_path_id": 66151
     },
     {
       "map_id": "Volcano2",
@@ -5154,7 +5235,7 @@
       "boss_replaces_last_wave": true,
       "supported": true,
       "unsupported_reason": "",
-      "source_path_id": 64686
+      "source_path_id": 66152
     },
     {
       "map_id": "Volcano3",
@@ -5216,7 +5297,7 @@
       "boss_replaces_last_wave": true,
       "supported": true,
       "unsupported_reason": "",
-      "source_path_id": 64687
+      "source_path_id": 66153
     },
     {
       "map_id": "Volcano4",
@@ -5299,7 +5380,7 @@
       "boss_replaces_last_wave": true,
       "supported": true,
       "unsupported_reason": "",
-      "source_path_id": 64688
+      "source_path_id": 66154
     },
     {
       "map_id": "Volcano5",
@@ -5356,7 +5437,7 @@
       "boss_replaces_last_wave": true,
       "supported": true,
       "unsupported_reason": "",
-      "source_path_id": 64689
+      "source_path_id": 66155
     },
     {
       "map_id": "Volcano6",
@@ -5418,7 +5499,7 @@
       "boss_replaces_last_wave": true,
       "supported": true,
       "unsupported_reason": "",
-      "source_path_id": 64690
+      "source_path_id": 66156
     },
     {
       "map_id": "Volcano7",
@@ -5507,7 +5588,80 @@
       "boss_replaces_last_wave": true,
       "supported": true,
       "unsupported_reason": "",
-      "source_path_id": 64691
+      "source_path_id": 66157
+    },
+    {
+      "map_id": "WorldBossLeviathan",
+      "stage": "深渊利维坦",
+      "family": "WorldBossLeviathan",
+      "map_type": 4,
+      "min_level": 70,
+      "max_level": 70,
+      "waves": 6,
+      "prerequisite": "Volcano7",
+      "requirements": [],
+      "locked_in_demo": true,
+      "unavailable": false,
+      "elite_chance": 0.0,
+      "normal_pool": [
+        {
+          "weight": 1.0,
+          "enemies": [
+            {
+              "enemy_id": "BeachSquid",
+              "count": 7,
+              "row": 0
+            }
+          ]
+        },
+        {
+          "weight": 1.0,
+          "enemies": [
+            {
+              "enemy_id": "BeachSerpent",
+              "count": 2,
+              "row": 0
+            }
+          ]
+        },
+        {
+          "weight": 1.0,
+          "enemies": [
+            {
+              "enemy_id": "BeachNaga",
+              "count": 3,
+              "row": 0
+            },
+            {
+              "enemy_id": "BeachSerpent",
+              "count": 1,
+              "row": 1
+            }
+          ]
+        }
+      ],
+      "boss_encounter": {
+        "weight": 1.0,
+        "enemies": [
+          {
+            "enemy_id": "WorldBossLeviathan",
+            "count": 1,
+            "row": 1
+          }
+        ]
+      },
+      "boss": true,
+      "mini_boss": false,
+      "heroic_first_boss_wave": 3,
+      "heroic_second_boss": {
+        "weight": 1.0,
+        "enemies": []
+      },
+      "heroic_health_multiplier": 1.0,
+      "boss_replaces_last_wave": true,
+      "supported": false,
+      "unsupported_reason": "特殊/神话关卡生成路径尚未验证",
+      "source_path_id": 66158
     },
     {
       "map_id": "WorldBossPumpkin",
@@ -5580,7 +5734,7 @@
       "boss_replaces_last_wave": true,
       "supported": false,
       "unsupported_reason": "特殊/神话关卡生成路径尚未验证",
-      "source_path_id": 64692
+      "source_path_id": 66159
     }
   ],
   "enemies": {
@@ -5595,7 +5749,7 @@
       "attack_speed": 1.5,
       "high_difficulty_health": 0,
       "high_difficulty_damage": 0,
-      "source_path_id": 65337
+      "source_path_id": 66813
     },
     "DefiledKeepScarab": {
       "enemy_id": "DefiledKeepScarab",
@@ -5608,7 +5762,7 @@
       "attack_speed": 1.25,
       "high_difficulty_health": 0,
       "high_difficulty_damage": 0,
-      "source_path_id": 65413
+      "source_path_id": 66890
     },
     "DefiledKeepDragon": {
       "enemy_id": "DefiledKeepDragon",
@@ -5621,7 +5775,7 @@
       "attack_speed": 0.75,
       "high_difficulty_health": 6500,
       "high_difficulty_damage": 38,
-      "source_path_id": 65395
+      "source_path_id": 66872
     },
     "DefiledKeepOoze": {
       "enemy_id": "DefiledKeepOoze",
@@ -5634,7 +5788,7 @@
       "attack_speed": 0.75,
       "high_difficulty_health": 0,
       "high_difficulty_damage": 0,
-      "source_path_id": 65356
+      "source_path_id": 66832
     },
     "DefiledKeepReaper": {
       "enemy_id": "DefiledKeepReaper",
@@ -5647,7 +5801,7 @@
       "attack_speed": 0.75,
       "high_difficulty_health": 7500,
       "high_difficulty_damage": 38,
-      "source_path_id": 65367
+      "source_path_id": 66843
     },
     "DefiledKeepAxemaster": {
       "enemy_id": "DefiledKeepAxemaster",
@@ -5660,7 +5814,7 @@
       "attack_speed": 0.75,
       "high_difficulty_health": 0,
       "high_difficulty_damage": 0,
-      "source_path_id": 65339
+      "source_path_id": 66815
     },
     "VolcanoCinderlash": {
       "enemy_id": "VolcanoCinderlash",
@@ -5673,7 +5827,7 @@
       "attack_speed": 0.75,
       "high_difficulty_health": 0,
       "high_difficulty_damage": 0,
-      "source_path_id": 66887
+      "source_path_id": 68382
     },
     "VolcanoEmberBat": {
       "enemy_id": "VolcanoEmberBat",
@@ -5686,7 +5840,7 @@
       "attack_speed": 1.25,
       "high_difficulty_health": 0,
       "high_difficulty_damage": 0,
-      "source_path_id": 66834
+      "source_path_id": 68329
     },
     "VolcanoMagmaGolem": {
       "enemy_id": "VolcanoMagmaGolem",
@@ -5699,7 +5853,7 @@
       "attack_speed": 0.6000000238418579,
       "high_difficulty_health": 0,
       "high_difficulty_damage": 0,
-      "source_path_id": 65401
+      "source_path_id": 66878
     },
     "VolcanoDemonLord": {
       "enemy_id": "VolcanoDemonLord",
@@ -5712,7 +5866,7 @@
       "attack_speed": 0.75,
       "high_difficulty_health": 11000,
       "high_difficulty_damage": 38,
-      "source_path_id": 66467
+      "source_path_id": 67958
     },
     "VolcanoDragon": {
       "enemy_id": "VolcanoDragon",
@@ -5725,7 +5879,7 @@
       "attack_speed": 0.6000000238418579,
       "high_difficulty_health": 7000,
       "high_difficulty_damage": 34,
-      "source_path_id": 65875
+      "source_path_id": 67355
     },
     "OrcWarrior": {
       "enemy_id": "OrcWarrior",
@@ -5738,7 +5892,20 @@
       "attack_speed": 0.6700000166893005,
       "high_difficulty_health": 0,
       "high_difficulty_damage": 0,
-      "source_path_id": 65986
+      "source_path_id": 67470
+    },
+    "WorldBossLeviathan": {
+      "enemy_id": "WorldBossLeviathan",
+      "base_level": 1,
+      "base_health": 150000,
+      "base_damage": 21,
+      "move_speed": 2.0,
+      "crit_chance": 0.15000000596046448,
+      "crit_multiplier": 1.5,
+      "attack_speed": 0.6700000166893005,
+      "high_difficulty_health": 0,
+      "high_difficulty_damage": 0,
+      "source_path_id": 67472
     },
     "TreasureForestDragon": {
       "enemy_id": "TreasureForestDragon",
@@ -5751,7 +5918,7 @@
       "attack_speed": 1.5,
       "high_difficulty_health": 0,
       "high_difficulty_damage": 0,
-      "source_path_id": 65988
+      "source_path_id": 67473
     },
     "SnowHillFrostDragon": {
       "enemy_id": "SnowHillFrostDragon",
@@ -5764,7 +5931,7 @@
       "attack_speed": 0.75,
       "high_difficulty_health": 6000,
       "high_difficulty_damage": 30,
-      "source_path_id": 65989
+      "source_path_id": 67474
     },
     "Wolf": {
       "enemy_id": "Wolf",
@@ -5777,7 +5944,7 @@
       "attack_speed": 0.6700000166893005,
       "high_difficulty_health": 0,
       "high_difficulty_damage": 0,
-      "source_path_id": 65990
+      "source_path_id": 67475
     },
     "Dragon": {
       "enemy_id": "Dragon",
@@ -5790,7 +5957,7 @@
       "attack_speed": 0.6700000166893005,
       "high_difficulty_health": 0,
       "high_difficulty_damage": 0,
-      "source_path_id": 65991
+      "source_path_id": 67476
     },
     "RedDesertImp": {
       "enemy_id": "RedDesertImp",
@@ -5803,7 +5970,7 @@
       "attack_speed": 0.6499999761581421,
       "high_difficulty_health": 0,
       "high_difficulty_damage": 0,
-      "source_path_id": 65992
+      "source_path_id": 67477
     },
     "TreasureBarrensDragonBoss": {
       "enemy_id": "TreasureBarrensDragonBoss",
@@ -5816,7 +5983,7 @@
       "attack_speed": 1.5,
       "high_difficulty_health": 0,
       "high_difficulty_damage": 0,
-      "source_path_id": 65993
+      "source_path_id": 67478
     },
     "TreasureVolcanoShellbackBoss": {
       "enemy_id": "TreasureVolcanoShellbackBoss",
@@ -5829,7 +5996,7 @@
       "attack_speed": 1.5,
       "high_difficulty_health": 0,
       "high_difficulty_damage": 0,
-      "source_path_id": 65994
+      "source_path_id": 67479
     },
     "TreasureVolcanoShellback": {
       "enemy_id": "TreasureVolcanoShellback",
@@ -5842,7 +6009,7 @@
       "attack_speed": 1.5,
       "high_difficulty_health": 0,
       "high_difficulty_damage": 0,
-      "source_path_id": 65995
+      "source_path_id": 67480
     },
     "BeachCrabBoss": {
       "enemy_id": "BeachCrabBoss",
@@ -5855,7 +6022,7 @@
       "attack_speed": 0.6700000166893005,
       "high_difficulty_health": 0,
       "high_difficulty_damage": 0,
-      "source_path_id": 65996
+      "source_path_id": 67481
     },
     "DesertEagle": {
       "enemy_id": "DesertEagle",
@@ -5868,7 +6035,7 @@
       "attack_speed": 1.25,
       "high_difficulty_health": 0,
       "high_difficulty_damage": 0,
-      "source_path_id": 65997
+      "source_path_id": 67482
     },
     "BeachSerpent": {
       "enemy_id": "BeachSerpent",
@@ -5881,7 +6048,7 @@
       "attack_speed": 0.6700000166893005,
       "high_difficulty_health": 0,
       "high_difficulty_damage": 0,
-      "source_path_id": 65998
+      "source_path_id": 67483
     },
     "RedForestHobgoblin": {
       "enemy_id": "RedForestHobgoblin",
@@ -5894,7 +6061,7 @@
       "attack_speed": 1.0,
       "high_difficulty_health": 0,
       "high_difficulty_damage": 0,
-      "source_path_id": 65999
+      "source_path_id": 67484
     },
     "SnowHillZombieWarrior": {
       "enemy_id": "SnowHillZombieWarrior",
@@ -5907,7 +6074,7 @@
       "attack_speed": 0.6000000238418579,
       "high_difficulty_health": 0,
       "high_difficulty_damage": 0,
-      "source_path_id": 66000
+      "source_path_id": 67485
     },
     "Boar": {
       "enemy_id": "Boar",
@@ -5920,7 +6087,7 @@
       "attack_speed": 0.6700000166893005,
       "high_difficulty_health": 0,
       "high_difficulty_damage": 0,
-      "source_path_id": 66001
+      "source_path_id": 67486
     },
     "TreasureKeepDragonBoss": {
       "enemy_id": "TreasureKeepDragonBoss",
@@ -5933,7 +6100,7 @@
       "attack_speed": 1.5,
       "high_difficulty_health": 0,
       "high_difficulty_damage": 0,
-      "source_path_id": 66002
+      "source_path_id": 67487
     },
     "SnowHillRockElemental": {
       "enemy_id": "SnowHillRockElemental",
@@ -5946,7 +6113,20 @@
       "attack_speed": 0.6000000238418579,
       "high_difficulty_health": 0,
       "high_difficulty_damage": 0,
-      "source_path_id": 66003
+      "source_path_id": 67488
+    },
+    "DesertManticoraBossH": {
+      "enemy_id": "DesertManticoraBossH",
+      "base_level": 1,
+      "base_health": 50000,
+      "base_damage": 63,
+      "move_speed": 2.200000047683716,
+      "crit_chance": 0.15000000596046448,
+      "crit_multiplier": 2.0,
+      "attack_speed": 0.6700000166893005,
+      "high_difficulty_health": 0,
+      "high_difficulty_damage": 0,
+      "source_path_id": 67489
     },
     "SkeletonArcher": {
       "enemy_id": "SkeletonArcher",
@@ -5959,7 +6139,7 @@
       "attack_speed": 0.8299999833106995,
       "high_difficulty_health": 0,
       "high_difficulty_damage": 0,
-      "source_path_id": 66004
+      "source_path_id": 67490
     },
     "WerewolfH": {
       "enemy_id": "WerewolfH",
@@ -5972,7 +6152,7 @@
       "attack_speed": 0.6700000166893005,
       "high_difficulty_health": 0,
       "high_difficulty_damage": 0,
-      "source_path_id": 66005
+      "source_path_id": 67491
     },
     "RedDesertRockGolem": {
       "enemy_id": "RedDesertRockGolem",
@@ -5985,7 +6165,7 @@
       "attack_speed": 1.0,
       "high_difficulty_health": 0,
       "high_difficulty_damage": 0,
-      "source_path_id": 66006
+      "source_path_id": 67492
     },
     "BeachHermitCrab_BossMinion": {
       "enemy_id": "BeachHermitCrab_BossMinion",
@@ -5998,7 +6178,7 @@
       "attack_speed": 0.6700000166893005,
       "high_difficulty_health": 0,
       "high_difficulty_damage": 0,
-      "source_path_id": 66007
+      "source_path_id": 67493
     },
     "DesertHarpy": {
       "enemy_id": "DesertHarpy",
@@ -6011,7 +6191,7 @@
       "attack_speed": 0.6700000166893005,
       "high_difficulty_health": 0,
       "high_difficulty_damage": 0,
-      "source_path_id": 66008
+      "source_path_id": 67494
     },
     "RedForestGiant": {
       "enemy_id": "RedForestGiant",
@@ -6024,7 +6204,7 @@
       "attack_speed": 0.75,
       "high_difficulty_health": 0,
       "high_difficulty_damage": 0,
-      "source_path_id": 66009
+      "source_path_id": 67495
     },
     "Ogre": {
       "enemy_id": "Ogre",
@@ -6037,7 +6217,7 @@
       "attack_speed": 0.6700000166893005,
       "high_difficulty_health": 0,
       "high_difficulty_damage": 0,
-      "source_path_id": 66010
+      "source_path_id": 67496
     },
     "Stumplin": {
       "enemy_id": "Stumplin",
@@ -6050,7 +6230,7 @@
       "attack_speed": 0.6700000166893005,
       "high_difficulty_health": 0,
       "high_difficulty_damage": 0,
-      "source_path_id": 66011
+      "source_path_id": 67497
     },
     "ZombieWolf": {
       "enemy_id": "ZombieWolf",
@@ -6063,7 +6243,7 @@
       "attack_speed": 1.25,
       "high_difficulty_health": 0,
       "high_difficulty_damage": 0,
-      "source_path_id": 66012
+      "source_path_id": 67498
     },
     "RedDesertSatyr": {
       "enemy_id": "RedDesertSatyr",
@@ -6076,7 +6256,7 @@
       "attack_speed": 1.5,
       "high_difficulty_health": 0,
       "high_difficulty_damage": 0,
-      "source_path_id": 66013
+      "source_path_id": 67499
     },
     "DarkElfMage": {
       "enemy_id": "DarkElfMage",
@@ -6089,7 +6269,7 @@
       "attack_speed": 0.6700000166893005,
       "high_difficulty_health": 4000,
       "high_difficulty_damage": 26,
-      "source_path_id": 66014
+      "source_path_id": 67500
     },
     "DesertWasp": {
       "enemy_id": "DesertWasp",
@@ -6102,7 +6282,7 @@
       "attack_speed": 0.6700000166893005,
       "high_difficulty_health": 0,
       "high_difficulty_damage": 0,
-      "source_path_id": 66015
+      "source_path_id": 67501
     },
     "ForestSpiderKing": {
       "enemy_id": "ForestSpiderKing",
@@ -6115,7 +6295,7 @@
       "attack_speed": 0.6700000166893005,
       "high_difficulty_health": 0,
       "high_difficulty_damage": 0,
-      "source_path_id": 66016
+      "source_path_id": 67502
     },
     "BeachHermitCrab": {
       "enemy_id": "BeachHermitCrab",
@@ -6128,7 +6308,7 @@
       "attack_speed": 0.6700000166893005,
       "high_difficulty_health": 0,
       "high_difficulty_damage": 0,
-      "source_path_id": 66017
+      "source_path_id": 67503
     },
     "SnowHillWhelp": {
       "enemy_id": "SnowHillWhelp",
@@ -6141,7 +6321,7 @@
       "attack_speed": 1.0,
       "high_difficulty_health": 0,
       "high_difficulty_damage": 0,
-      "source_path_id": 66018
+      "source_path_id": 67504
     },
     "RedForestTiger": {
       "enemy_id": "RedForestTiger",
@@ -6154,7 +6334,7 @@
       "attack_speed": 1.25,
       "high_difficulty_health": 0,
       "high_difficulty_damage": 0,
-      "source_path_id": 66019
+      "source_path_id": 67505
     },
     "RedForestBear": {
       "enemy_id": "RedForestBear",
@@ -6167,7 +6347,7 @@
       "attack_speed": 0.75,
       "high_difficulty_health": 0,
       "high_difficulty_damage": 0,
-      "source_path_id": 66020
+      "source_path_id": 67506
     },
     "SkeletonWarrior": {
       "enemy_id": "SkeletonWarrior",
@@ -6180,7 +6360,7 @@
       "attack_speed": 0.6700000166893005,
       "high_difficulty_health": 0,
       "high_difficulty_damage": 0,
-      "source_path_id": 66021
+      "source_path_id": 67507
     },
     "BeachTurtleBoss": {
       "enemy_id": "BeachTurtleBoss",
@@ -6193,7 +6373,7 @@
       "attack_speed": 0.4000000059604645,
       "high_difficulty_health": 0,
       "high_difficulty_damage": 0,
-      "source_path_id": 66022
+      "source_path_id": 67508
     },
     "Raptor": {
       "enemy_id": "Raptor",
@@ -6206,7 +6386,7 @@
       "attack_speed": 0.6700000166893005,
       "high_difficulty_health": 4000,
       "high_difficulty_damage": 24,
-      "source_path_id": 66023
+      "source_path_id": 67509
     },
     "RedDesertAirWarlord": {
       "enemy_id": "RedDesertAirWarlord",
@@ -6219,7 +6399,7 @@
       "attack_speed": 1.0,
       "high_difficulty_health": 0,
       "high_difficulty_damage": 0,
-      "source_path_id": 66024
+      "source_path_id": 67510
     },
     "RedForestDragon": {
       "enemy_id": "RedForestDragon",
@@ -6232,7 +6412,20 @@
       "attack_speed": 0.75,
       "high_difficulty_health": 0,
       "high_difficulty_damage": 0,
-      "source_path_id": 66025
+      "source_path_id": 67511
+    },
+    "DesertHarpyH": {
+      "enemy_id": "DesertHarpyH",
+      "base_level": 1,
+      "base_health": 40000,
+      "base_damage": 58,
+      "move_speed": 2.0,
+      "crit_chance": 0.15000000596046448,
+      "crit_multiplier": 2.0,
+      "attack_speed": 0.6700000166893005,
+      "high_difficulty_health": 0,
+      "high_difficulty_damage": 0,
+      "source_path_id": 67512
     },
     "Spider": {
       "enemy_id": "Spider",
@@ -6245,7 +6438,7 @@
       "attack_speed": 0.6700000166893005,
       "high_difficulty_health": 0,
       "high_difficulty_damage": 0,
-      "source_path_id": 66026
+      "source_path_id": 67513
     },
     "DesertManticoraBoss": {
       "enemy_id": "DesertManticoraBoss",
@@ -6258,7 +6451,7 @@
       "attack_speed": 0.6700000166893005,
       "high_difficulty_health": 0,
       "high_difficulty_damage": 0,
-      "source_path_id": 66027
+      "source_path_id": 67514
     },
     "BeachNaga": {
       "enemy_id": "BeachNaga",
@@ -6271,7 +6464,7 @@
       "attack_speed": 0.6700000166893005,
       "high_difficulty_health": 0,
       "high_difficulty_damage": 0,
-      "source_path_id": 66028
+      "source_path_id": 67515
     },
     "TreasureForestDragonBoss": {
       "enemy_id": "TreasureForestDragonBoss",
@@ -6284,7 +6477,7 @@
       "attack_speed": 1.5,
       "high_difficulty_health": 0,
       "high_difficulty_damage": 0,
-      "source_path_id": 66029
+      "source_path_id": 67516
     },
     "BeachSquid": {
       "enemy_id": "BeachSquid",
@@ -6297,7 +6490,7 @@
       "attack_speed": 0.6700000166893005,
       "high_difficulty_health": 0,
       "high_difficulty_damage": 0,
-      "source_path_id": 66030
+      "source_path_id": 67517
     },
     "WorldBossPumpkin": {
       "enemy_id": "WorldBossPumpkin",
@@ -6310,7 +6503,7 @@
       "attack_speed": 0.6700000166893005,
       "high_difficulty_health": 0,
       "high_difficulty_damage": 0,
-      "source_path_id": 66031
+      "source_path_id": 67518
     },
     "GoblinWarrior": {
       "enemy_id": "GoblinWarrior",
@@ -6323,7 +6516,7 @@
       "attack_speed": 0.6700000166893005,
       "high_difficulty_health": 0,
       "high_difficulty_damage": 0,
-      "source_path_id": 66033
+      "source_path_id": 67520
     },
     "BigTreant": {
       "enemy_id": "BigTreant",
@@ -6336,7 +6529,7 @@
       "attack_speed": 0.6700000166893005,
       "high_difficulty_health": 0,
       "high_difficulty_damage": 0,
-      "source_path_id": 66034
+      "source_path_id": 67521
     },
     "Werewolf": {
       "enemy_id": "Werewolf",
@@ -6349,7 +6542,7 @@
       "attack_speed": 0.6700000166893005,
       "high_difficulty_health": 4400,
       "high_difficulty_damage": 28,
-      "source_path_id": 66035
+      "source_path_id": 67522
     },
     "DesertKoboldWarrior": {
       "enemy_id": "DesertKoboldWarrior",
@@ -6362,7 +6555,7 @@
       "attack_speed": 1.25,
       "high_difficulty_health": 0,
       "high_difficulty_damage": 0,
-      "source_path_id": 66036
+      "source_path_id": 67523
     },
     "PoisonSpider": {
       "enemy_id": "PoisonSpider",
@@ -6375,7 +6568,7 @@
       "attack_speed": 0.6700000166893005,
       "high_difficulty_health": 0,
       "high_difficulty_damage": 0,
-      "source_path_id": 66037
+      "source_path_id": 67524
     },
     "TreasureForestDragon2": {
       "enemy_id": "TreasureForestDragon2",
@@ -6388,7 +6581,7 @@
       "attack_speed": 1.5,
       "high_difficulty_health": 0,
       "high_difficulty_damage": 0,
-      "source_path_id": 66038
+      "source_path_id": 67525
     },
     "RedDesertCrocodile": {
       "enemy_id": "RedDesertCrocodile",
@@ -6401,7 +6594,7 @@
       "attack_speed": 1.25,
       "high_difficulty_health": 0,
       "high_difficulty_damage": 0,
-      "source_path_id": 66039
+      "source_path_id": 67526
     },
     "SnowHillIceHound": {
       "enemy_id": "SnowHillIceHound",
@@ -6414,7 +6607,7 @@
       "attack_speed": 1.25,
       "high_difficulty_health": 0,
       "high_difficulty_damage": 0,
-      "source_path_id": 66040
+      "source_path_id": 67527
     },
     "RedForestFaeDragon": {
       "enemy_id": "RedForestFaeDragon",
@@ -6427,7 +6620,7 @@
       "attack_speed": 1.0,
       "high_difficulty_health": 0,
       "high_difficulty_damage": 0,
-      "source_path_id": 66041
+      "source_path_id": 67528
     },
     "RaptorH": {
       "enemy_id": "RaptorH",
@@ -6440,7 +6633,7 @@
       "attack_speed": 0.6700000166893005,
       "high_difficulty_health": 0,
       "high_difficulty_damage": 0,
-      "source_path_id": 66042
+      "source_path_id": 67529
     },
     "SnowHillSlime": {
       "enemy_id": "SnowHillSlime",
@@ -6453,7 +6646,7 @@
       "attack_speed": 0.75,
       "high_difficulty_health": 0,
       "high_difficulty_damage": 0,
-      "source_path_id": 66043
+      "source_path_id": 67530
     },
     "DesertKoboldThief": {
       "enemy_id": "DesertKoboldThief",
@@ -6466,7 +6659,7 @@
       "attack_speed": 1.25,
       "high_difficulty_health": 0,
       "high_difficulty_damage": 0,
-      "source_path_id": 66044
+      "source_path_id": 67531
     },
     "RedDesertSerparmat": {
       "enemy_id": "RedDesertSerparmat",
@@ -6479,7 +6672,7 @@
       "attack_speed": 1.25,
       "high_difficulty_health": 0,
       "high_difficulty_damage": 0,
-      "source_path_id": 66045
+      "source_path_id": 67532
     },
     "VolcanoHellguard": {
       "enemy_id": "VolcanoHellguard",
@@ -6492,12 +6685,8 @@
       "attack_speed": 0.75,
       "high_difficulty_health": 0,
       "high_difficulty_damage": 0,
-      "source_path_id": 66272
+      "source_path_id": 67761
     }
-  },
-  "evidence": {
-    "assets": "MapData and Enemy references and values are read from the exact hashed assets above.",
-    "formulas": "Constants retain the previously reviewed model. Obfuscated method names and RVAs from older builds are not reused as current-build evidence."
   },
   "limitations": [
     "特殊/神话图未参与理论排序",

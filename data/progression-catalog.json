@@ -1,11 +1,6 @@
 {
   "schema_version": 1,
-  "build": "Deskrawl 1.1.11a / Steam 26606215",
-  "sha256": {
-    "GameAssembly.dll": "de0896d9f6a20ed7b4137198fef86ba6a029ce001e01617c9aae78c1682d4113",
-    "UnityPlayer.dll": "9feedb4527a30fae4762bff45d204f8e85b90851b2c8ae8d24f436f7d474667b",
-    "Deskrawl_Data/il2cpp_data/Metadata/global-metadata.dat": "6637c2fcf57dc7d8b8d98ebb733b2b7f5054e355772fd82f1060c68e16f4ae45"
-  },
+  "build": "Deskrawl 1.2.0 / Steam 27046220",
   "soul_maximum": 2000,
   "shop": [
     {
@@ -1107,7 +1102,7 @@
         {
           "id": "WarriorSpecial6",
           "name": "熔铸之力",
-          "description": "点燃体内熔炉：立即恢复{rage}最大法力值，并在{duration}内使[强力攻击]伤害提高{damage}，技能法力消耗降低{costReduction}。",
+          "description": "点燃体内熔炉：立即恢复{rage}最大法力值，并在{duration}内使[强力攻击]造成{more}更多伤害，技能法力消耗降低{costReduction}。",
           "tags": [
             2,
             8,
@@ -3740,7 +3735,7 @@
         {
           "id": "MonkTalent42",
           "name": "雷霆降临",
-          "description": "[闪电]技能命中拥有 5 层[静电]的敌人时，消耗这些层数并召唤一道落雷，造成 {damage} 武器伤害的闪电伤害",
+          "description": "[闪电]技能暴击时有 {applyChance} 几率施加 1 层[静电]，或有 {chance} 几率消耗 1 层[静电]并召唤一道落雷，造成该次暴击伤害 {damage} 的闪电伤害。",
           "max_points": 1,
           "point_requirement": 60,
           "prerequisite": null,

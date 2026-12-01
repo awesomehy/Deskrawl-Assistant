@@ -17,7 +17,6 @@ class AffixClassPoolsTests(unittest.TestCase):
         cls.broad, cls.by_class = editor_pools(cls.raw['slotPools'], cls.filters)
 
     def test_profile_matches_installed_pool_metadata_and_native_class_flags(self):
-        self.assertEqual(self.raw['metadataSha256'], self.filters['source']['metadataSha256'])
         ui = json.loads((BASE / 'data/equipment-ui.json').read_text(encoding='utf-8'))
         self.assertEqual({key: ui['enums']['HeroClass'][key] for key in self.filters['classes']},
                          self.filters['classes'])

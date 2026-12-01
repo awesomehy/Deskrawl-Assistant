@@ -23,7 +23,8 @@ import uuid
 from PyInstaller.archive.readers import CArchiveReader
 
 ROOT = Path(__file__).resolve().parents[1]
-NAME = 'Deskrawl装备助手-v1.6.11'
+sys.path.insert(0, str(ROOT))
+NAME = 'Deskrawl装备助手-v2.0.0'
 OPENER = urllib.request.build_opener(urllib.request.ProxyHandler({}))
 
 
@@ -44,7 +45,7 @@ def main():
     normalized = {n.replace('\\','/'):n for n in names}
     icons = {n for n in normalized if n.startswith('deskrawl_assistant/web/icons/')}
     loot_items = json.loads(archive.extract(normalized['data/loot-item-ui.json']))['items']
-    assert len(icons) == len(loot_items) == 674
+    assert len(icons) == len(loot_items) == 689
     import ssl
     if 'codex-rejected-cas.pem' in Path(ssl.__file__).read_text(encoding='utf-8'):
         assert 'codex-rejected-cas.pem' in names
@@ -63,9 +64,13 @@ def main():
     assert all(i['effect_groups'] for i in item_ui['items'].values())
     assert not any('lock-rules.json' in n or 'latest-snapshot.json' in n or 'assistant-actions.jsonl' in n for n in names)
     assert not any('activity.sqlite3' in n or 'experience.sqlite3' in n for n in names)
-    assert 'data/experience-types.json' in normalized
-    assert 'data/recommendation-types.json' in normalized
-    assert 'data/loot-plan-types.json' in normalized
+    from deskrawl_assistant.adaptation_format import DATA_FILES
+    assert not any('data/' + name in normalized for name in DATA_FILES)
+    assert 'data/adaptation-trust.json' in normalized
+    assert 'data/transfer-extra-types.json' not in normalized
+    for name in normalized:
+        assert not name.lower().endswith(('.drap', '.dpapi', '.sqlite3'))
+    assert 'id="adaptation-open"' in archive.extract(normalized['deskrawl_assistant/web/index.html']).decode('utf-8')
     assert 'data/recommendation-catalog.json' in normalized
     assert not any('recommendations.sqlite3' in n for n in names)
     assert any('_sqlite3' in n for n in names)
@@ -109,14 +114,9 @@ def main():
     assert managed_page.count('data-managed-fold="') == 11
     assert 'id="managed-reconnect"' in managed_page and 'id="managed-reconnect-index"' in managed_page
     assert 'deskrawl_assistant/update_replace.ps1' in normalized
-    assert 'data/compatibility-baseline.json' in normalized
-    actions_profile = json.loads(archive.extract(normalized['data/game-actions-profile.json']))
-    assert set(actions_profile['verified_kinds']) == {
-        'return_town','enter_map','switch_difficulty','equip','sell','salvage','open_chest','collect_ground',
-        'allocate_talent','merchant_open','merchant_buy','merchant_close','merchant_refresh',
-        'synthesize_gems','synthesize_runes','auction_open','auction_upload'}
     growth = json.loads(archive.extract(normalized['data/progression-catalog.json']))
-    assert set(actions_profile['enabled_kinds']) == {'learn_life_skill', 'set_skill', 'synthesize_equipment'}
+    for module in ('adaptation_client', 'adaptation_format', 'adaptation_service', 'game_data'):
+        assert 'deskrawl_assistant.' + module in bundled_modules.toc
     assert set(growth['heroes']) == {'1','2','4','8'}
     growth_icons = {n for n in normalized if n.startswith('deskrawl_assistant/web/progression-icons/')}
     assert len(growth_icons) == 338
@@ -154,7 +154,7 @@ def main():
                 result = {'schema': 1, 'client_id': payload['client_id'], 'token': 'a' * 64}
             elif self.path == '/v1/report':
                 assert self.headers.get('Authorization') == 'Bearer ' + 'a' * 64
-                assert payload['version'] == '1.6.11'
+                assert payload['version'] == '2.0.0'
                 result = {'accepted': True, 'report_id': payload['report_id'],
                           'sequence': payload['sequence'], 'accepted_at': datetime.now(timezone.utc).isoformat()}
             else:
@@ -222,7 +222,7 @@ def main():
             try:
                 assert request('/api/ping')['app'] == 'deskrawl-local-assistant'
                 assert request('/api/ping')['desktop'] is args.desktop
-                assert request('/api/state')['app_version'] == '1.6.11'
+                assert request('/api/state')['app_version'] == '2.0.0'
                 token = request('/api/session')['token']
                 if args.desktop:
                     while time.monotonic()<deadline:
@@ -326,13 +326,13 @@ def main():
         auto = request('/api/state')['automation']['settings']
         assert [auto[k]['pages'] for k in ('pressure','runes','gems')] == [[1,2,3],[4],[5]]
         assert not managed['warehouse_ready']
-        assert 'data/game-actions-profile.json' in normalized
+        assert 'data/game-actions-profile.json' not in normalized
         assert request('/automation-tools.js') and request('/managed-mode.js')
         assert '托管模式' in request('/').decode('utf-8')
         assert '符合筛选规则的角色装备' in request('/').decode('utf-8')
         assert '符合筛选规则的仆从装备' in request('/').decode('utf-8')
         assert 'managed-minion-legendary_match' not in request('/').decode('utf-8')
-        report['checks'].append('托管页面与动作配置内置；新用户装备1/2/3、符文4、宝石5；断线不误报解锁，托管默认停止')
+        report['checks'].append('托管页面内置、接口适配从服务器获取；新用户装备1/2/3、符文4、宝石5；断线不误报解锁，托管默认停止')
         report['checks'].append('全部托管、商人、天赋、生活技能与技能切换入口正常开放；实机验证状态单独记录，未连接时不执行动作')
         assert managed['settings']['merchant']['trigger_percent'] == 85
         assert managed['settings']['merchant']['spend_to_percent'] == 0
@@ -396,11 +396,11 @@ def main():
         check_reporting_disabled()
         report['checks'].append('停用的报告接口返回410，不创建经验或推荐数据库')
         catalog = request('/api/catalog')
-        assert len(catalog['equipment']) == 240
+        assert len(catalog['equipment']) == 244
         assert set(catalog['class_pools']) == {'1', '2', '4', '8'}
         assert [len(catalog['class_pools'][c]['Weapon']['primary']) for c in ('1','2','4','8')] == [17,19,19,15]
         report['checks'].append('四职业传说随机词条池配置与模块已内置，打包版接口返回对应候选')
-        assert sum(i['legendary'] for i in catalog['equipment']) == 75
+        assert sum(i['legendary'] for i in catalog['equipment']) == 79
         assert {i['key'] for i in catalog['equipment'] if i['slot'] == 'Minion'} == {
             'LegendaryMinionGear1', 'RareMinionGear1', 'RareMinionGear2', 'RareMinionGear3'}
         for item in catalog['equipment']:
@@ -409,7 +409,7 @@ def main():
             for text in [item.get('description', ''),
                 *(group.get('text', '') for group in item.get('effect_groups', []))]]
         assert not any(re.search(r'\{[A-Za-z_][A-Za-z_0-9]*\}', text) for text in descriptions)
-        report['checks'].append('页面脚本、样式、240 张装备图标与 75 件传说装备词典正常读取，含四种仆从装备')
+        report['checks'].append('页面脚本、样式、244 张装备图标与 79 件传说装备词典正常读取，含四种仆从装备')
         for item in item_ui['items'].values():
             assert request(item['icon']).startswith(b'\x89PNG')
         report['checks'].append('42 张宝石、241 张符文图标及效果说明全部内置并可读取')

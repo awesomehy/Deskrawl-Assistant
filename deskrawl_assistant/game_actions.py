@@ -6,6 +6,7 @@ other paths require an explicit supervised validation run.
 An invocation acknowledgement is not claimed to be an online-save receipt.
 """
 from __future__ import annotations
+from .profile_fields import field_offset
 
 from datetime import datetime, timezone
 import hashlib
@@ -34,6 +35,19 @@ CAPABILITIES = {'travel': ('return_town', 'enter_map'), 'equip': ('equip',), 'se
     'life_skills': ('learn_life_skill',), 'skills': ('set_skill',), 'merchant': ('merchant_open', 'merchant_buy', 'merchant_close', 'merchant_refresh'),
     'gem_synthesis': ('synthesize_gems',), 'rune_synthesis': ('synthesize_runes',),
     'equipment_synthesis': ('synthesize_equipment',), 'auction_upload': AUCTION_ACTIONS}
+
+
+def _chest_arguments(method, index):
+    parameters = method.get('parameters', [])
+    if ([row.get('resolvedType') for row in parameters[:2]] != ['System.Int32', 'System.Boolean']
+            or len(parameters) not in (2, 3)):
+        raise NativeActionError('原生开箱参数未经适配核验，未提交开箱')
+    args = (Argument.integer(index), Argument.boolean(False))
+    if len(parameters) == 3:
+        if method.get('optional_null_parameters') != [2]:
+            raise NativeActionError('原生开箱上下文未经适配核验，未提交开箱')
+        args += (Argument.reference(0),)
+    return args
 
 
 def normalise_run(run, completed, dead=False, completion_visible=None):
@@ -256,13 +270,13 @@ class GameActions:
             raise NativeActionError('当前场景类型未核验')
         save = read.singleton('SaveSystem')
         read.read(save+32, 8)  # mode and character slot cannot change
-        if read.boolean(save+194) and not allow_busy:
+        if read.boolean(save + field_offset(read, 'SaveSystem', 194)) and not allow_busy:
             raise GameBusyError('游戏暂时禁止物品操作，等待在线同步完成。')
         return read, manager, area, scene
 
     def _online_state(self, read):
         save = read.singleton('SaveSystem')
-        saving = read.boolean(save+194)
+        saving = read.boolean(save + field_offset(read, 'SaveSystem', 194))
         pending = 0
         if read.integer(save+32) == 1:
             cloud = read.singleton('CloudClient')
@@ -927,13 +941,13 @@ class GameActions:
         # Match the settlement ReplayButton path, keeping source-plan, UI and
         # ground-list guards until the main-thread job actually runs.
         run = state.get('run') or {}
-        if (scene != 0 or payload.get('map_id') != world_boss.PUMPKIN
-                or state.get('map_id') != world_boss.PUMPKIN or state.get('dead') is True
+        if (scene != 0 or not world_boss.is_world_boss(payload.get('map_id'))
+                or state.get('map_id') != payload.get('map_id') or state.get('dead') is True
                 or not payload.get('source_run_id') or run.get('id') != payload['source_run_id']
                 or run.get('status') != 'success'):
-            raise SnapshotChangedError('南瓜王结算关卡已变化，重新读取后再复刷。')
+            raise SnapshotChangedError('世界首领结算关卡已变化，重新读取后再复刷。')
         if not self._completion_state(read).get('CombatMapCompletionUI'):
-            raise GameBusyError('等待南瓜王结算界面就绪后复刷。')
+            raise GameBusyError('等待世界首领结算界面就绪后复刷。')
         if read.boolean(manager + 248):
             raise GameBusyError('游戏正在重开关卡，等待完成。')
         from .recommendation_reader import _Copy, _campaign_run
@@ -941,7 +955,7 @@ class GameActions:
         current = _campaign_run(copy, manager, state['difficulty'], allow_settled_world_boss=True)
         if (not current or current['id'] != payload['source_run_id']
                 or current.get('finished') is not True or current.get('enemy_count') != 0):
-            raise SnapshotChangedError('南瓜王本局尚未结算或已经复刷，重新核验。')
+            raise SnapshotChangedError('世界首领本局尚未结算或已经复刷，重新核验。')
         copy.finish()
         read.guards.extend(copy.guards)
         if self._ground(read, manager):
@@ -1267,7 +1281,7 @@ class GameActions:
                     raise NativeActionError('原生开箱入口只接受已确认的宝箱')
                 consumable = read.singleton('ConsumableItemSystem')
                 calls = [Invocation('ConsumableItemSystem.eyu', consumable,
-                    (Argument.integer(index), Argument.boolean(False)), require_true=True)]
+                    _chest_arguments(self.profile['methods']['ConsumableItemSystem.eyu'], index), require_true=True)]
             elif kind == 'equip':
                 if divine_equipment(selected):
                     raise NativeActionError('神圣装备禁止自动穿戴，保留交易资格。')

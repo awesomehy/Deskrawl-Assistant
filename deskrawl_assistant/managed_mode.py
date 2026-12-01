@@ -16,7 +16,7 @@ from .high_value_loot import HighValueDrops
 from .item_protection import divine_equipment, mandatory_storage, disposal_protection, is_rune, is_minion_equipment, town_rewards_clear
 from .storage_preferences import DEFAULT_STORAGE_PAGES, validate_available_storage_pages
 from .mythic import MYTHIC, floor_number
-from .world_boss import (PUMPKIN, DEFAULT_PUMPKIN, is_world_boss, pumpkin_status,
+from .world_boss import (PUMPKIN, DEFAULT_PUMPKIN, is_world_boss, pumpkin_option, pumpkin_status,
                          target_blocked as boss_target_blocked)
 from .equipment_requirements import equip_eligibility
 from .chests import is_chest
@@ -146,7 +146,7 @@ def validate_settings(raw, *, equipment_keys=None, available_pages=None, allow_e
     e, f, c = result['auto_equip'], result['farming'], result['cleanup']
     if (type(result['pumpkin']['enabled']) is not bool
             or result['pumpkin']['difficulty'] not in ('current', *DIFFICULTIES)):
-        raise ValidationError('南瓜王开关或难度配置无效。')
+        raise ValidationError('世界首领开关或难度配置无效。')
     result['synthesis'] = validate_synthesis(result['synthesis'])
     result['reconnect'] = validate_reconnect(result['reconnect'])
     f['stargazing'] = validate_stargazing(f['stargazing'])
@@ -994,7 +994,7 @@ class ManagedMode:
         if not self.settings['farming']['enabled']:
             self.target_dungeon = observation.get('scene', {}).get('dungeon_id')
         if self.settings['pumpkin']['enabled'] and is_world_boss(observation.get('scene', {}).get('dungeon_id')):
-            self._activate_pumpkin()
+            self._activate_pumpkin(observation['scene']['dungeon_id'])
             # Finish an already paid entry even if its difficulty differs
             # from the preference for future entries.
             self.target_difficulty = observation['scene'].get('difficulty') or self.pumpkin_difficulty
@@ -1092,25 +1092,26 @@ class ManagedMode:
                 'merchant_counts': deepcopy(self.merchant_counts), 'push_failed': self.push_failed,
                 'repeat_index':self.repeat_index,'repeat_completed':self.repeat_completed,
                 'repeat_maps':deepcopy(self.repeat_maps),'statistics': self.metrics.state(),
-                'pumpkin': {'active': self.pumpkin_active, 'completed': self.pumpkin_completed, 'reason': self.pumpkin_reason},
+                'pumpkin': {'map_id': self.target_dungeon if self.pumpkin_active else None, 'active': self.pumpkin_active, 'completed': self.pumpkin_completed, 'reason': self.pumpkin_reason},
                 'stargazing': deepcopy(self.stargazing_state)}
 
-    def _activate_pumpkin(self):
+    def _activate_pumpkin(self, map_id=PUMPKIN):
         if not self.pumpkin_active:
             self.pumpkin_fallback = (self.target_dungeon, self.target_difficulty)
         self.pumpkin_active = True
-        self.target_dungeon, self.target_difficulty = PUMPKIN, self.pumpkin_difficulty
+        self.target_dungeon, self.target_difficulty = map_id, self.pumpkin_difficulty
 
     def _select_farming_target(self, observation):
         """Pick only after town cleanup; never abandon a paid boss entry."""
         if self.settings['pumpkin']['enabled']:
             if self.pumpkin_difficulty not in DIFFICULTIES:
-                self.status = '等待读取南瓜王目标难度。'; return False
+                self.status = '等待读取世界首领目标难度。'; return False
             state, self.pumpkin_reason = pumpkin_status(observation.get('scene', {}), self.pumpkin_difficulty)
             if state == 'unknown':
                 self.status = self.pumpkin_reason; return False
             if state == 'ready':
-                self._activate_pumpkin(); return True
+                row = pumpkin_option(observation.get('scene', {}), self.pumpkin_difficulty)
+                self._activate_pumpkin(row.get('map_id', row.get('id'))); return True
         if self.pumpkin_active:
             self.target_dungeon, self.target_difficulty = self.pumpkin_fallback
             self.pumpkin_active = False
@@ -1542,10 +1543,10 @@ class ManagedMode:
         scene = observation.get('scene') or {}
         run = run_record(scene.get('run'))
         if (not self.pumpkin_active or not self.settings['pumpkin']['enabled'] or self.finishing
-                or scene.get('in_town') is True or scene.get('dungeon_id') != PUMPKIN
-                or self.target_dungeon != PUMPKIN or scene.get('difficulty') != self.target_difficulty
+                or scene.get('in_town') is True or scene.get('dungeon_id') != self.target_dungeon
+                or not is_world_boss(self.target_dungeon) or scene.get('difficulty') != self.target_difficulty
                 or run.get('status') != 'success' or not run.get('id') or scene.get('dead') is True):
-            return False, '南瓜王关卡或托管目标已变化，重新规划。'
+            return False, '世界首领关卡或托管目标已变化，重新规划。'
         if self._bag_chest_count(observation_items(observation)) >= CHEST_BATCH_LIMIT:
             return False, '背包宝箱达到批量处理门槛，回城整理。'
         if self._bag_free(observation) < self.settings['farming']['free_threshold']:
@@ -1556,7 +1557,7 @@ class ManagedMode:
                 return False, '等待读取灵魂碎片容量后再决定是否复刷。'
             if self.merchant_pending or self._merchant_triggered(state):
                 return False, '已触发神秘商人消费，回城整理。'
-        status, reason = pumpkin_status(scene, self.target_difficulty)
+        status, reason = pumpkin_status(scene, self.target_difficulty, self.target_dungeon)
         return status == 'ready', reason
 
     def completion_replay_ready(self, observation):
@@ -1573,7 +1574,7 @@ class ManagedMode:
             return False, '本局或复刷目标已变化，重新规划。'
         if (self.settings['pumpkin']['enabled']
                 and pumpkin_status(scene, self.pumpkin_difficulty)[0] == 'ready'):
-            return False, '南瓜王已有可用次数，回城整理后优先挑战。'
+            return False, '世界首领已有可用次数，回城整理后优先挑战。'
         if self._bag_chest_count(observation_items(observation)) >= CHEST_BATCH_LIMIT:
             return False, '背包宝箱达到批量处理门槛，回城整理。'
         if self._bag_free(observation) < farming['free_threshold']:
@@ -1913,7 +1914,7 @@ class ManagedMode:
                 reason='主城整理完成，切换到'+DIFFICULTY_LABELS[entry_difficulty]+'难度。')
         return self._action('enter_dungeon', dungeon_id=self.target_dungeon,difficulty=self.target_difficulty,
                             source_run_id=run_record(scene.get('run')).get('id'),
-                            reason='奖励整理完成，优先挑战南瓜王。' if self.pumpkin_active else '奖励整理完成，返回目标关卡。')
+                            reason='奖励整理完成，优先挑战世界首领。' if self.pumpkin_active else '奖励整理完成，返回目标关卡。')
 
     @staticmethod
     def _run_counter(run):
@@ -2274,9 +2275,9 @@ class ManagedMode:
                     self.phase = 'returning'
                     return self._return_town(observation, all_items, reason='背包剩余空格低于门槛，自动回城整理。')
                 if run_record(scene.get('run')).get('status') in ('success', 'failed'):
-                    if (self.pumpkin_active and scene.get('dungeon_id') == PUMPKIN
+                    if (self.pumpkin_active and scene.get('dungeon_id') == self.target_dungeon and is_world_boss(self.target_dungeon)
                             and run_record(scene.get('run')).get('status') == 'success'):
-                        state, reason = pumpkin_status(scene, self.target_difficulty)
+                        state, reason = pumpkin_status(scene, self.target_difficulty, self.target_dungeon)
                         if state == 'unknown':
                             self.status = reason
                             return None
@@ -2285,13 +2286,13 @@ class ManagedMode:
                             if not ready:
                                 return action
                             if not (scene.get('completion_visible') or {}).get('CombatMapCompletionUI'):
-                                self.status = '等待南瓜王结算界面就绪，收完奖励后继续复刷。'
+                                self.status = '等待世界首领结算界面就绪，收完奖励后继续复刷。'
                                 return None
                             self.phase = 'farming'
-                            return self._action('enter_dungeon', dungeon_id=PUMPKIN,
+                            return self._action('enter_dungeon', dungeon_id=self.target_dungeon,
                                 difficulty=self.target_difficulty, source_run_id=scene['run']['id'],
                                 reason_code='pumpkin_replay', protect_completion_rewards=True,
-                                reason='南瓜王本局奖励已收完，继续原生复刷。')
+                                reason='世界首领本局奖励已收完，继续原生复刷。')
                     if self.completion_replay_ready(observation)[0]:
                         return self._completion_replay_action(observation, all_items)
                     # Failed runs, target rotations and unavailable entry materials
@@ -2326,7 +2327,7 @@ class ManagedMode:
             action = self._background_organize(observation, all_items)
             if action: return action
             self.status = self.growth_wait or (self.stargazing_state['reason'] if stargazing_enabled(self.settings)
-                and self.stargazing_state['reason'] and not self.pumpkin_active else '正在刷南瓜王，等待本局完成与奖励。' if self.pumpkin_active else '正在刷图，等待奖励或更好的装备。' if self.settings['farming']['enabled'] else '正在监控装备与成长目标。')
+                and self.stargazing_state['reason'] and not self.pumpkin_active else '正在刷世界首领，等待本局完成与奖励。' if self.pumpkin_active else '正在刷图，等待奖励或更好的装备。' if self.settings['farming']['enabled'] else '正在监控装备与成长目标。')
             return None
         except (ValidationError, KeyError, TypeError, ValueError) as exc:
             return self._pause('托管读取未确认，已暂停：' + str(exc))

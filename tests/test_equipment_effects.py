@@ -1,6 +1,7 @@
 """Fixed-scene equipment effect boundaries, without native calls or UnityPy."""
 from copy import deepcopy
 import unittest
+from unittest.mock import patch
 
 from deskrawl_assistant.equipment_effects import apply_equipment_effect_changes, effect_catalog, effects_supported
 
@@ -65,8 +66,17 @@ class EquipmentEffectBoundaryTests(unittest.TestCase):
         value=model();value['equipment_effects_verified']=False
         with self.assertRaisesRegex(ValueError,'构建'):
             apply_equipment_effect_changes(value,[],[gear('LegendaryRing7')],2)
-        catalog=effect_catalog()
-        self.assertTrue(effects_supported({'metadataSha256':catalog['metadata'],
-                                          'gameAssemblySha256':catalog['assembly']}))
-        self.assertFalse(effects_supported({'metadataSha256':catalog['metadata'],
-                                           'gameAssemblySha256':'another-build'}))
+        # Synthetic interface hashes; public business data has no fingerprints.
+        catalog = dict(effect_catalog(), game_version='test-version')
+        profile = {'metadataSha256': 'a' * 64, 'gameAssemblySha256': 'b' * 64}
+        def resource(path):
+            return {'game_version': 'test-version'} if path.name == 'compatibility-baseline.json' else profile
+        with patch('deskrawl_assistant.equipment_effects.effect_catalog', return_value=catalog), patch(
+                'deskrawl_assistant.equipment_effects.read_game_json', side_effect=resource):
+            self.assertTrue(effects_supported(dict(profile)))
+            self.assertFalse(effects_supported(dict(profile, gameAssemblySha256='another-build')))
+            catalog['game_version'] = 'another-version'
+            self.assertFalse(effects_supported(dict(profile)))
+        with patch('deskrawl_assistant.equipment_effects.effect_catalog', return_value=catalog), patch(
+                'deskrawl_assistant.equipment_effects.read_game_json', side_effect=ValueError('unavailable')):
+            self.assertFalse(effects_supported(profile))

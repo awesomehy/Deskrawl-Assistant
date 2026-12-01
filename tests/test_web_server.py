@@ -61,6 +61,22 @@ class HttpTests(unittest.TestCase):
         self.assertEqual(headers['Content-Type'],'text/javascript; charset=utf-8')
         self.assertIn(b'async function api',body)
 
+    def test_adaptation_endpoints_require_session_origin_and_strict_actions(self):
+        self.service.adaptation_state = Mock(return_value={'phase':'idle'})
+        self.service.adaptation_start = Mock(return_value={'phase':'checking'})
+        headers = {'Origin':self.url,'X-Assistant-Token':'test-session-token'}
+        self.assertEqual(self.request('/api/adaptations')[0],403)
+        self.assertEqual(self.request('/api/adaptations',headers=headers)[0],200)
+        self.assertEqual(self.request('/api/adaptations?extra=1',headers=headers)[0],400)
+        self.assertEqual(self.request('/api/adaptations',{'action':'check'},{'Origin':self.url})[0],403)
+        self.assertEqual(self.request('/api/adaptations',{'action':'check'},headers)[0],200)
+        self.service.adaptation_start.assert_called_once_with('check',None)
+        for value in ({'action':'switch'}, {'action':'check','id':'p'}, {'action':'check','url':'http://other'}):
+            self.assertEqual(self.request('/api/adaptations',value,headers)[0],400)
+        code,_,body=self.request('/game-adaptation.js')
+        self.assertEqual(code,200)
+        self.assertIn(b'adaptations',body)
+
     def test_local_steam_avatar_is_versioned_no_store_and_never_a_file_lookup(self):
         from deskrawl_assistant.steam_client_profile import ClientIdentity, SteamClientProfile
         from tests.test_steam_client_profile import png

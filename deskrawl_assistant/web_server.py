@@ -63,6 +63,11 @@ def make_handler(service, token):
                     if getattr(self.server,'desktop',None) is None: value['can_install'] = False
                     return self.reply(value)
                 if path=='/api/session': return self.reply({'token':token})
+                if path=='/api/adaptations':
+                    if self.headers.get('X-Assistant-Token') != token:
+                        return self.reply({'error':'请重新打开助手页面。','session_expired':True},403)
+                    if urlsplit(self.path).query: raise ValueError('适配接口不接受查询参数。')
+                    return self.reply(service.adaptation_state())
                 if path=='/api/settings':
                     if self.headers.get('X-Assistant-Token') != token:
                         return self.reply({'error':'请重新打开助手页面。','session_expired':True},403)
@@ -168,6 +173,11 @@ def make_handler(service, token):
                 if getattr(service,'updating',False) is True and path not in ('/api/stop','/api/shutdown'):
                     raise ValueError('正在替换程序，请稍候。')
                 if path=='/api/action': service.start(data.get('kind'),data)
+                elif path=='/api/adaptations':
+                    if urlsplit(self.path).query or set(data) - {'action','id'} or 'action' not in data:
+                        raise ValueError('适配参数无效。')
+                    if (data['action']=='switch') != ('id' in data): raise ValueError('适配参数无效。')
+                    return self.reply(service.adaptation_start(data['action'],data.get('id')))
                 elif path=='/api/settings':
                     if urlsplit(self.path).query: raise ValueError('助手设置不接受查询参数。')
                     return self.reply(service.save_assistant_settings(data,getattr(self.server,'desktop',None)))

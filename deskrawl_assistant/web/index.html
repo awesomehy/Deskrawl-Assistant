@@ -12,6 +12,7 @@
   <link rel="stylesheet" href="/inventory-auction.css">
   <link rel="stylesheet" href="/steam-market.css">
   <link rel="stylesheet" href="/assistant-settings.css">
+  <link rel="stylesheet" href="/game-adaptation.css">
   <link rel="stylesheet" href="/steam-profile.css">
   <script src="/inventory-tools.js" defer></script>
   <script src="/automation-tools.js" defer></script>
@@ -24,6 +25,7 @@
   <script src="/steam-profile.js" defer></script>
   <script src="/app.js" defer></script>
   <script src="/assistant-settings.js" defer></script>
+  <script src="/game-adaptation.js" defer></script>
   <script src="/rule-tools.js" defer></script>
 </head>
 <body>
@@ -36,11 +38,25 @@
       </div>
       <div class="game-control"><span id="game-state" class="game-state" role="status">检测游戏中…</span><button id="game-start" class="button ghost" type="button" disabled>Steam 启动</button><button id="game-close" class="button ghost" type="button" hidden disabled>关闭游戏</button></div>
       <div class="connection"><span id="connection-state" class="status-pill"><i></i>未连接游戏</span><button id="connect" class="button primary">连接游戏</button><button id="disconnect" class="button ghost" hidden>断开</button></div>
+      <button id="adaptation-open" class="button ghost adaptation-open" type="button" aria-haspopup="dialog" aria-controls="adaptation-dialog" aria-expanded="false" data-status="loading"><i aria-hidden="true"></i><span>游戏适配</span><small id="adaptation-status">加载中…</small></button>
       <button id="settings-open" class="button ghost settings-open" type="button" aria-haspopup="dialog" aria-controls="settings-dialog" aria-expanded="false"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="m9 3-.6 2.4-2 1.2L4 6l-2 3.5 1.8 1.7v2.2L2 15l2 3.5 2.4-.6 2 1.2L9 21h6l.6-1.9 2-1.2 2.4.6 2-3.5-1.8-1.6v-2.2L22 9.5 20 6l-2.4.6-2-1.2L15 3Z"/><circle cx="12" cy="12" r="3.2"/></svg>设置</button>
       <div class="project-support"><a id="github-link" class="github-link" href="https://github.com/awesomehy/Deskrawl-Assistant" target="_blank" rel="noopener noreferrer" title="在浏览器中打开 GitHub 项目">GitHub <span aria-hidden="true">↗</span></a><small>如果觉得本软件对你有帮助，欢迎点亮 Star。</small></div>
       <button id="exit" class="icon-button" aria-label="退出助手" title="退出助手并停止监控"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2v10M6.2 5.8a9 9 0 1 0 11.6 0"/></svg></button>
     </div>
   </header>
+  <section id="adaptation-notice" class="adaptation-notice" aria-label="游戏适配提醒" role="status" aria-live="polite" hidden><span id="adaptation-notice-message"></span><button id="adaptation-notice-open" class="button ghost" type="button">查看适配</button></section>
+  <dialog id="adaptation-dialog" class="assistant-settings-dialog adaptation-dialog" aria-labelledby="adaptation-title">
+    <div class="settings-heading"><div class="settings-heading-copy"><div><h2 id="adaptation-title">游戏适配</h2><p>下载、切换与回退适配包</p></div></div><button id="adaptation-close" class="icon-button" type="button" aria-label="关闭游戏适配">×</button></div>
+    <div class="settings-body"><div class="settings-group" id="game-adaptation">
+      <div class="settings-row"><div><h3>当前适配</h3><p id="adaptation-current">正在读取当前适配…</p></div><button id="adaptation-check" class="button ghost" type="button">检查适配</button></div>
+      <p class="settings-footnote">启动时自动获取，每 5 分钟检查新包。小更新可在接口核验通过后继续使用；新包不会自动替换运行中的适配。下载数据只在内存保留，退出后清除。</p>
+      <label class="settings-footnote" for="adaptation-select">可用适配包</label>
+      <select id="adaptation-select" aria-label="选择游戏适配包"><option value="">尚未检查</option></select>
+      <p id="adaptation-note" class="settings-footnote" role="status"></p>
+      <div class="adaptation-actions"><button id="adaptation-switch" class="button ghost" type="button" disabled>下载并切换</button><button id="adaptation-previous" class="button ghost" type="button" disabled>回退上一套</button><button id="adaptation-builtin" class="button ghost" type="button" disabled>恢复内置适配</button></div>
+      <p class="settings-footnote">切换前请停止托管、监控和自动整理，切换后重新连接游戏。装备资料与玩家配置保持不变。</p>
+    </div></div>
+  </dialog>
   <dialog id="settings-dialog" class="assistant-settings-dialog" aria-labelledby="settings-title">
     <form id="settings-form">
       <div class="settings-heading"><div class="settings-heading-copy"><img src="/mark.svg" width="42" height="42" alt=""><div><h2 id="settings-title">助手设置</h2><p>按你的习惯使用助手</p></div></div><button id="settings-close" class="icon-button" type="button" aria-label="关闭设置">×</button></div>
@@ -179,10 +195,10 @@
             <summary class="managed-fold-heading"><div class="managed-fold-title"><span class="eyebrow">02 · 选择刷图方式</span><h2>自动刷图 / 推图</h2><p data-managed-fold-summary="farming"></p></div><span class="managed-fold-status" data-managed-fold-status="farming">待读取</span><span class="managed-fold-caret" aria-hidden="true">⌄</span><span class="managed-fold-hint" aria-hidden="true"></span></summary>
             <div class="managed-fold-content">
             <div class="managed-pumpkin-options">
-              <div class="managed-pumpkin-fields"><label>南瓜王难度<select id="managed-pumpkin-difficulty"><option value="current">沿用启动时当前难度</option><option value="Normal">普通</option><option value="Nightmare">噩梦</option><option value="Inferno">炼狱</option></select></label><p id="managed-pumpkin-status" class="managed-card-note">连接游戏后读取南瓜王每日次数</p></div>
-              <label class="managed-toggle"><input id="managed-pumpkin" type="checkbox">优先刷南瓜王</label>
+              <div class="managed-pumpkin-fields"><label>世界首领难度<select id="managed-pumpkin-difficulty"><option value="current">沿用启动时当前难度</option><option value="Normal">普通</option><option value="Nightmare">噩梦</option><option value="Inferno">炼狱</option></select></label><p id="managed-pumpkin-status" class="managed-card-note">连接游戏后读取世界首领每日次数</p></div>
+              <label class="managed-toggle"><input id="managed-pumpkin" type="checkbox">优先刷世界首领</label>
             </div>
-            <p class="managed-footnote">优先刷完南瓜王每日入场次数；次数用尽、活动结束或尚未解锁时，继续下方原副本配置。未开启原副本刷图时等待每日重置。</p>
+            <p class="managed-footnote">优先刷完世界首领每日入场次数；次数用尽、活动结束或尚未解锁时，继续下方原副本配置。未开启原副本刷图时等待每日重置。</p>
             <div class="managed-module-enable"><label class="managed-toggle"><input id="managed-farming" type="checkbox">启用原副本自动刷图 / 推图</label></div>
             <div class="managed-farming-fields">
               <label class="managed-map-field">刷图模式<select id="managed-farm-mode"><option value="push">自动推图</option><option value="repeat">重复刷图</option></select></label>

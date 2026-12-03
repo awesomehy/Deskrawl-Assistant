@@ -53,7 +53,7 @@ exe = EXE(
     a.binaries,
     a.datas,
     [],
-    name='Deskrawl装备助手-v2.0.1',
+    name='Deskrawl装备助手-v2.0.2',
     debug=False,
     bootloader_ignore_signals=False,
     strip=False,

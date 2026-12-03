@@ -162,45 +162,43 @@ class AdaptationServiceMixin:
         # Validate provenance before even temporarily selecting a package or
         # closing the current idle connection. commit() checks it again.
         self.adaptations.assert_verified(package)
-        coordinator = getattr(self, 'auction_coordinator', None)
-        trading = getattr(coordinator, 'trading', None)
-        operation = getattr(trading, '_operation', None)
-        if operation is not None and not operation.acquire(blocking=False):
-            raise ValidationError('Steam 操作尚未完成，请稍后切换。')
+        # Steam has no dependency on the selected game interface data. Its
+        # network/transaction lock must never gate the foundational adapter.
+        # Game mutations are excluded by the service busy slot and pending
+        # receipt checks; RuntimeClient.close serializes its native reader.
+        # Existing Steam POSTs keep their own journal/identity guards, while
+        # unsent game-dependent sales must revalidate after disconnection.
         old = self.adaptations.active
-        try:
-            # Close only this service's idle connection. Pending receipts are
-            # rejected before reaching this method; no reconnect or write here.
-            self.client.close()
-            with self.recommendation_guard:
-                select_package(package)
-                try:
-                    self._load_adaptation_resources()
-                    if prepared is None:
-                        self.adaptations.commit(package, remember=remember)
-                    else:
-                        self.adaptations.commit(package, remember=remember, prepared=prepared)
-                except Exception:
-                    select_package(old)
-                    raise
-                # A prior connection failure belongs to the old interface set.
-                # A successful switch still requires a fresh connection check.
-                self.client.compatibility = {'phase': 'idle', 'message': '适配已切换，请重新连接游戏核验。'}
-                self.adaptation_official_download = False
-                self.managed_control = {}
-                self.managed_capabilities = {}
-                self.managed_growth = {'available': False, 'reason': '切换适配后请重新连接游戏。'}
-                self.snapshot = None
-                self.character = {'available': False, 'reason': '切换适配后请重新连接游戏。', 'equipment': []}
-                self.loot_state = None
-                self.carriage = {'available': False, 'count': 0, 'items': []}
-                self._inventory_projection_cache.clear()
-                self._character_projection_cache.clear()
-                self.revision += 1
-                self.message = '适配已切换，请重新连接游戏；通过只读核验后才可操作。'
-        finally:
-            if operation is not None:
-                operation.release()
+        # Close only this service's idle connection. Pending receipts are
+        # rejected before reaching this method; no reconnect or write here.
+        self.client.close()
+        self.pending_trade_context = {}
+        with self.recommendation_guard:
+            select_package(package)
+            try:
+                self._load_adaptation_resources()
+                if prepared is None:
+                    self.adaptations.commit(package, remember=remember)
+                else:
+                    self.adaptations.commit(package, remember=remember, prepared=prepared)
+            except Exception:
+                select_package(old)
+                raise
+            # A prior connection failure belongs to the old interface set.
+            # A successful switch still requires a fresh connection check.
+            self.client.compatibility = {'phase': 'idle', 'message': '适配已切换，请重新连接游戏核验。'}
+            self.adaptation_official_download = False
+            self.managed_control = {}
+            self.managed_capabilities = {}
+            self.managed_growth = {'available': False, 'reason': '切换适配后请重新连接游戏。'}
+            self.snapshot = None
+            self.character = {'available': False, 'reason': '切换适配后请重新连接游戏。', 'equipment': []}
+            self.loot_state = None
+            self.carriage = {'available': False, 'count': 0, 'items': []}
+            self._inventory_projection_cache.clear()
+            self._character_projection_cache.clear()
+            self.revision += 1
+            self.message = '适配已切换，请重新连接游戏；通过只读核验后才可操作。'
 
     def _adaptation_connect_failed(self):
         """The connect worker calls without guard; busy still owns its slot."""

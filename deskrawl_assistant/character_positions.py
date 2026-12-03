@@ -1,17 +1,16 @@
 """Read Unity transform positions externally, without invoking engine methods.
 
-The native Component -> GameObject -> first Transform and hierarchy layout
-are verified from UnityPlayer's Component.get_transform (0xba320) and position
-getters (0x66d820 / 0x58a80). An unfamiliar engine refuses this feature.
+The native transform hierarchy is used only with the engine identity supplied
+by the selected, verified server package. An unfamiliar engine refuses this
+feature.
 """
 from functools import lru_cache
 import hashlib
 import math
 from pathlib import Path
 import struct
+from .game_data import active_package
 from .native_memory import MemoryReadError
-
-ENGINE_SHA256 = '9feedb4527a30fae4762bff45d204f8e85b90851b2c8ae8d24f436f7d474667b'
 
 
 @lru_cache(maxsize=4)
@@ -37,8 +36,12 @@ class Positions:
         path = Path(module['path'])
         if path.parent != copy.reader.memory.path.parent:
             raise MemoryReadError('Unity 引擎模块不在游戏目录。')
+        package = active_package()
+        expected = (package.manifest.get('game_files') or {}).get('UnityPlayer.dll') if package else None
+        if not isinstance(expected, str) or len(expected) != 64 or any(v not in '0123456789abcdef' for v in expected):
+            raise MemoryReadError('角色距离读取需要服务端适配包提供已验证的 Unity 引擎。')
         stamp = path.stat()
-        if _engine_hash(str(path), stamp.st_size, stamp.st_mtime_ns) != ENGINE_SHA256:
+        if _engine_hash(str(path), stamp.st_size, stamp.st_mtime_ns) != expected:
             raise MemoryReadError('Unity 引擎已变化，角色距离条件需要维护。')
         self.path, self.stamp = path, (stamp.st_size, stamp.st_mtime_ns)
 

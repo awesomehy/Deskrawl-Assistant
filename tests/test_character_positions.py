@@ -1,5 +1,6 @@
 """Distance bonuses must use verified, finite world coordinates."""
 import math
+import hashlib
 from pathlib import Path
 import struct
 import tempfile
@@ -32,7 +33,32 @@ class PositionTests(unittest.TestCase):
             path=Path(tmp)/'UnityPlayer.dll';path.write_bytes(b'unknown engine')
             c=Mock();c.reader.memory.modules={'unityplayer.dll':{'path':str(path)}}
             c.reader.memory.path=Path(tmp)/'Deskrawl.exe'
-            with self.assertRaisesRegex(MemoryReadError,'引擎已变化'):Positions(c)
+            package=SimpleNamespace(manifest={'game_files':{'UnityPlayer.dll':'0'*64}},
+                verified_game_files={'UnityPlayer.dll':hashlib.sha256(path.read_bytes()).hexdigest()})
+            with patch('deskrawl_assistant.character_positions.active_package',return_value=package):
+                with self.assertRaisesRegex(MemoryReadError,'引擎已变化'):Positions(c)
+            c.read.assert_not_called()
+
+    def test_engine_identity_comes_from_selected_package(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path=Path(tmp)/'UnityPlayer.dll';path.write_bytes(b'synthetic engine')
+            c=Mock();c.reader.memory.modules={'unityplayer.dll':{'path':str(path)}}
+            c.reader.memory.path=Path(tmp)/'Deskrawl.exe'
+            package=SimpleNamespace(manifest={'game_files':{
+                'UnityPlayer.dll':hashlib.sha256(path.read_bytes()).hexdigest()}})
+            with patch('deskrawl_assistant.character_positions.active_package',return_value=package):
+                self.assertEqual(path,Positions(c).path)
+            c.read.assert_not_called()
+
+    def test_missing_engine_identity_has_no_local_fallback(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path=Path(tmp)/'UnityPlayer.dll';path.write_bytes(b'synthetic engine')
+            c=Mock();c.reader.memory.modules={'unityplayer.dll':{'path':str(path)}}
+            c.reader.memory.path=Path(tmp)/'Deskrawl.exe'
+            for package in (None,SimpleNamespace(manifest={}),
+                    SimpleNamespace(manifest={'game_files':{'UnityPlayer.dll':'not a digest'}})):
+                with patch('deskrawl_assistant.character_positions.active_package',return_value=package):
+                    with self.assertRaisesRegex(MemoryReadError,'需要服务端适配包'):Positions(c)
             c.read.assert_not_called()
 
     def test_native_hierarchy_and_cycle_rejection(self):

@@ -208,22 +208,3 @@ def validate_bindings(manifest, files):
             or runtime.get('gameAssemblySha256') != fingerprints['GameAssembly.dll']
             or runtime.get('metadataSha256') != fingerprints['Deskrawl_Data/il2cpp_data/Metadata/global-metadata.dat']):
         raise PackageError('包内接口、资源与游戏版本指纹不一致。')
-
-
-def create_archive(manifest, files, private_key, key_id):
-    """Maintainer-side only. This function never writes private material."""
-    manifest = dict(manifest, files={name: {'size': len(data), 'sha256': hashlib.sha256(data).hexdigest()}
-                                     for name, data in files.items()})
-    validate_manifest(manifest)
-    validate_bindings(manifest, files)
-    signature = {'key_id': identifier(key_id),
-                 'signature': base64.b64encode(private_key.sign(canonical(manifest))).decode('ascii')}
-    output = io.BytesIO()
-    with zipfile.ZipFile(output, 'w', zipfile.ZIP_DEFLATED) as archive:
-        archive.writestr('manifest.json', canonical(manifest))
-        archive.writestr('signature.json', canonical(signature))
-        for name, data in sorted(files.items()):
-            archive.writestr('data/' + name, data)
-    if len(output.getvalue()) > MAX_ARCHIVE:
-        raise PackageError('适配包过大。')
-    return output.getvalue()

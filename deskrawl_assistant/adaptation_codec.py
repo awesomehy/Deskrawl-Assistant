@@ -55,33 +55,3 @@ def _decode_files(files):
         else:
             raise PackageError('适配包类型结构无效。')
     return data
-
-
-def encode_files(data):
-    """Deduplicate types and omit the unused full metadata method listings."""
-    data = deepcopy(data)
-    pool, indices = [], {}
-
-    def reference(t):
-        t = dict(t)
-        # Native action specifications live in the separate methods table.
-        # Readers need fields, not every method exported by their classes.
-        t.pop('methods', None)
-        key = canonical(t)
-        if key not in indices:
-            indices[key] = len(pool)
-            pool.append(t)
-        return {'type_ref': indices[key]}
-
-    for name in sorted(TYPE_FILES):
-        source = data[name]
-        if name == 'game-actions-profile.json':
-            source['types'] = {key: reference(t) for key, t in source['types'].items()}
-        elif isinstance(source, dict):
-            source['types'] = [reference(t) for t in source['types']]
-        else:
-            data[name] = [reference(t) for t in source]
-    data['compatibility-baseline.json'].update(encoding=CODEC, shared_types=pool)
-    files = {name: canonical(value) for name, value in data.items()}
-    decode_files(files)  # Validate bounds before signing.
-    return files

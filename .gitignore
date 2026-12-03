@@ -28,15 +28,7 @@ data/*
 !data/equipment-ui.json
 !data/affix-groups-static.json
 !data/affix-class-filters.json
-!data/runtime-type-hints.json
-!data/ui-runtime-hints.json
-!data/transfer-extra-types.json
-!data/container-transfer-types.json
-!data/carriage-types.json
 !data/item-ui.json
-!data/compatibility-baseline.json
-!data/game-actions-profile.json
-!data/loot-plan-types.json
 !data/loot-item-ui.json
 !data/synthesis-catalog.json
 !data/steam-market-catalog.json
@@ -48,8 +40,6 @@ packaging/*.exe
 # Keep the development tools used to build, extract or test this version.
 tools/*
 !tools/build_exe.py
-!tools/build_compatibility_baseline.py
-!tools/verify_auto_compatibility.py
 !tools/smoke_exe.py
 !tools/runtime_probe.py
 !tools/extract_catalog.py
@@ -60,7 +50,6 @@ tools/*
 !tools/equipment_effect_text.py
 !tools/equipment_description_assets.py
 !tools/inspect_affix_groups.py
-!tools/inspect_runtime_types.py
 !tools/inspect_install.py
 !tools/probe_transfer_state.py
 !tools/verify_container_transfer.py
@@ -90,11 +79,9 @@ docs/*
 !docs/拍卖行与Steam市场验收说明.md
 
 !docs/经验收益说明.md
-!data/experience-types.json
 !docs/experience-reader-verification.md
 
 !data/recommendation-catalog.json
-!data/recommendation-types.json
 !tools/extract_recommendation_catalog.py
 !docs/刷图推荐说明.md
 !docs/recommendation-model.md
@@ -102,7 +89,6 @@ docs/*
 
 !data/progression-catalog.json
 !tools/extract_progression_catalog.py
-!tools/verify_progression_profile.py
 !tools/preview_growth_ui.py
 !tools/preview_auction_ui.py
 !tools/managed_test_settings.py
@@ -171,5 +157,28 @@ experiments/
 
 !docs/1.6.2验收说明.md
 
-!tools/build_adaptation_package.py
 !docs/游戏适配包说明.md
+
+# Private adaptation authoring and protocol fixtures never belong in public source.
+tools/build_adaptation_package.py
+tools/build_compatibility_baseline.py
+tools/inspect_runtime_types.py
+tools/verify_auto_compatibility.py
+tools/verify_progression_profile.py
+tests/test_adaptations.py
+tests/test_adaptation_compatibility.py
+tests/test_adaptation_distribution_client.py
+tests/test_adaptation_fallback_concurrency.py
+tests/test_adaptation_service_detection.py
+tests/test_game_data_sources.py
+data/runtime-type-hints.json
+data/ui-runtime-hints.json
+data/transfer-extra-types.json
+data/container-transfer-types.json
+data/carriage-types.json
+data/experience-types.json
+data/recommendation-types.json
+data/loot-plan-types.json
+data/compatibility-baseline.json
+data/game-actions-profile.json
+tests/test_adaptation_steam_busy.py

@@ -20,22 +20,7 @@
 
 v1.2.0 的静态目录已从 Deskrawl 1.0.2a / Steam build 25842017 重新提取，76张地图、65种怪物、难度与计算配置均与贡献版本相同。提取工具先校验当前基准的两个 hash，再按已验证序列化布局读取资源。连接读取沿用统一适配保护；新资源或逻辑变化需要维护。
 
-- metadata SHA256：`57627070d0fe8a00f82e373100768f529c4829f02d6aeb8ac3057aaab13cacfc`
-- GameAssembly SHA256：`d46f0a321e8e07646cca37c7460e58fbfecc47ade5027ea2e00fc71f0fec0565`
-
-下面方法地址和47级观测来自贡献者在 1.0.2 / build 25817367 的原始核验，作为历史证据保留；静态目录的 `evidence` 字段同样记录旧构建方法地址，读取器不会使用这些地址。新版入口从本次连接的程序字节重新定位。
-
-| 规则 | 已核验原生方法 RVA |
-| --- | --- |
-| 敌人基础经验、等级线性缩放 | Enemy.cmg `0x73BC80` |
-| 正数计划经验直接发放；非正数fallback | GameManager死亡奖励 `0x77DFC0`；fallback `0x77E080` |
-| 普通地图难度经验倍率 | MapData.cha `0x711870` |
-| 普通敌人等级范围；高难度等级70 | MapData.cgt/cgu `0x7114F0/0x711590` |
-| 血量/伤害分段增长 | GameConfig.ccv `0x707D50`；Enemy.bjv `0x744320` |
-| 高难度正数基础血量/伤害覆盖 | Spawn coroutine `0x76AFD1`，血量写入 `0x76B017` |
-| Boss替换末波 | WaveManager.esn `0x7F5420` |
-| 每个非Boss波独立精英抽签 | WaveManager.eso `0x7F59E0` |
-| 遭遇池权重选择 | WaveManager.esp `0x7F5BF0` |
+计算规则按已核验的游戏行为建模，接口定位由官方适配服务维护。
 
 基础奖励为 `max(1, round_even(baseHP × XPperBaseHP × (1 + float32((enemyLevel-1) × scale))))`。HP与外层乘积为double，等级乘法为float32。fallback再依次做float32等级惩罚、角色经验倍率、难度经验倍率的乘法，最后round-even并至少给1。等级惩罚为 `clamp((6 - (playerLevel-enemyLevel))/6, 0, 1)`。低等级怪惩罚到零时原生仍给1，不自行改成0。
 

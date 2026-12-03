@@ -13,7 +13,6 @@ from deskrawl_assistant import adaptation_identity as identity
 from deskrawl_assistant.adaptation_client import (AdaptationClient, OfficialClientRequired,
                                                 SERVICE_URL, fetch)
 from deskrawl_assistant.adaptation_format import PackageError, canonical
-from tests.test_adaptations import fixture
 
 
 class ExecutableIdentityTests(unittest.TestCase):
@@ -97,80 +96,5 @@ class ExecutableIdentityTests(unittest.TestCase):
             with self.assertRaisesRegex(PackageError, '发生变化'):
                 identity.executable_sha256()
         self.assertIsNone(identity._cached_sha)
-
-
-class IdentityFetchTests(unittest.TestCase):
-    @staticmethod
-    def response(raw=b'{}'):
-        response = io.BytesIO(raw); response.status = 200; response.headers = {}
-        return response
-
-    def test_identity_header_sent_without_path_or_secret(self):
-        opener = Mock(); opener.open.return_value = self.response()
-        with patch('deskrawl_assistant.adaptation_client.build_opener', return_value=opener), \
-             patch.object(identity, 'executable_sha256', return_value='1' * 64):
-            self.assertEqual(fetch(SERVICE_URL + '/catalogue-v2', 100), b'{}')
-        request = opener.open.call_args.args[0]
-        headers = {name.lower(): value for name, value in request.header_items()}
-        self.assertEqual(headers['x-deskrawl-executable-sha256'], '1' * 64)
-        self.assertEqual(set(headers), {'user-agent', 'accept', 'x-deskrawl-executable-sha256'})
-
-    def test_source_and_invalid_identity_never_make_anonymous_requests(self):
-        for digest in (None, '', 'invalid', 'A' * 64, 'a' * 63):
-            for route in ('/catalogue', '/catalogue-v2', '/packages/test-v1'):
-                with self.subTest(digest=digest, route=route), \
-                     patch('deskrawl_assistant.adaptation_client.build_opener') as opener, \
-                     patch.object(identity, 'executable_sha256', return_value=digest):
-                    with self.assertRaises(OfficialClientRequired) as rejected:
-                        fetch(SERVICE_URL + route, 100)
-                    self.assertIn('客户端资源不匹配', str(rejected.exception))
-                    self.assertNotRegex(str(rejected.exception), r'(?i)sha256|digest|摘要')
-                    opener.assert_not_called()
-
-    def test_unidentifiable_executable_shows_official_download_guidance(self):
-        with patch('deskrawl_assistant.adaptation_client.build_opener') as opener, \
-             patch.object(identity, 'executable_sha256', side_effect=PackageError('无法确认客户端分发文件')):
-            with self.assertRaisesRegex(OfficialClientRequired, '客户端资源不匹配.*官方仓库'):
-                fetch(SERVICE_URL + '/catalogue-v2', 100)
-            opener.assert_not_called()
-
-    def test_official_rejection_is_clear_and_does_not_downgrade_or_clear_package(self):
-        error = HTTPError(SERVICE_URL + '/catalogue-v2', 403, 'Forbidden', {},
-                          io.BytesIO(canonical({'code': 'official_client_required'})))
-        opener = Mock(); opener.open.side_effect = error
-        with tempfile.TemporaryDirectory() as temporary:
-            _, package, keys, _ = fixture()
-            client = AdaptationClient(Path(temporary) / 'selection.json', trusted_keys=keys)
-            client.active = package
-            with patch('deskrawl_assistant.adaptation_client.build_opener', return_value=opener), \
-                 patch.object(identity, 'executable_sha256', return_value='a' * 64):
-                with self.assertRaises(OfficialClientRequired) as rejected:
-                    client.check()
-                self.assertEqual(str(rejected.exception), '客户端资源不匹配，请前往 GitHub 官方仓库下载原版助手。')
-                self.assertNotRegex(str(rejected.exception), r'(?i)sha256|digest|403|摘要')
-            self.assertEqual(opener.open.call_count, 1)
-            self.assertIs(client.active, package)
-            self.assertFalse(client.verifications)
-
-    def test_other_403_is_not_misreported_as_official_rejection(self):
-        error = HTTPError(SERVICE_URL + '/catalogue-v2', 403, 'Forbidden', {},
-                          io.BytesIO(canonical({'code': 'different_reason'})))
-        opener = Mock(); opener.open.side_effect = error
-        with patch('deskrawl_assistant.adaptation_client.build_opener', return_value=opener), \
-             patch.object(identity, 'executable_sha256', return_value='a' * 64):
-            with self.assertRaises(HTTPError): fetch(SERVICE_URL + '/catalogue-v2', 100)
-
-    def test_startup_identity_rejection_does_not_cycle_through_packages(self):
-        with tempfile.TemporaryDirectory() as temporary:
-            client = AdaptationClient(Path(temporary) / 'selection.json', trusted_keys={})
-            rows = [dict(id=name, eligible=True, verification_status='pending', exact_match=True,
-                         recommended=True, revision=revision, game_build='1')
-                    for name, revision in [('first', 1), ('second', 2)]]
-            with patch.object(client, 'check', return_value={'items': rows}), \
-                 patch.object(client, 'download', side_effect=OfficialClientRequired('请使用 GitHub 官方版本')) as download:
-                with self.assertRaises(OfficialClientRequired): client.startup_package()
-            self.assertEqual(download.call_count, 1)
-            self.assertFalse(client.verifications)
-
 
 if __name__ == '__main__': unittest.main()

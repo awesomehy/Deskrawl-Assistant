@@ -112,29 +112,6 @@ def _type_at_reference(signatures, rva):
     return signatures.i.type_at(index)['resolvedType']
 
 
-def compact_data(data, inspector):
-    """Maintainer-only generation from reviewed profiles and their exact binary."""
-    from .adaptation_codec import encode_files
-    data = deepcopy(data)
-    aliases = logical_aliases(sources(data))
-    signatures = InterfaceSignatures(inspector, aliases)
-    actions = data['game-actions-profile.json']
-    for spec in actions['methods'].values():
-        index = signatures.defs[spec['declaring_type']]
-        key = signatures.method_ids[index, int(spec['token'], 16) & 0xffffff]
-        if signatures.method_pointers[key] - signatures.pe.base != spec['rva']:
-            raise CompatibilityError('待签名动作定位与游戏文件不一致')
-        spec['signature_id'] = key
-    actions['type_locations'] = {
-        'statics': {key: _type_at_reference(signatures, rva) for key, rva in actions['statics'].items()},
-        'panel_log': _type_at_reference(signatures, actions['panel_log']['class_rva'])}
-    baseline = data['compatibility-baseline.json']
-    baseline['compatibility_policy'] = POLICY
-    baseline['native_contract'] = scoped_contract(signatures, data)
-    baseline.pop('native_methods', None)
-    return encode_files(data)
-
-
 def relocate_actions(signatures, original, adapted, game):
     """Use only verified semantic identities, never a nearest-name/RVA guess."""
     result = deepcopy(original)
